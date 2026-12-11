@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+    <name>com_greetings</name>
+    <author>Dazzlink</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>(C) 2026 Dazzlink</copyright>
+    <license>GPL-2.0-or-later</license>
+    <version>1.0.0</version>
+    <description>COM_GREETINGS_XML_DESCRIPTION</description>
+    <namespace path="src">Dazzlink\Component\Greetings</namespace>
+
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8mb4">sql/install.mysql.utf8mb4.sql</file>
+        </sql>
+    </install>
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8mb4">sql/uninstall.mysql.utf8mb4.sql</file>
+        </sql>
+    </uninstall>
+    <update>
+        <schemas>
+            <schemapath type="mysql">sql/updates/mysql</schemapath>
+        </schemas>
+    </update>
+
+    <!-- Public part: only the unsubscribe link of the e-mails. -->
+    <files folder="site">
+        <folder>src</folder>
+    </files>
+
+    <media destination="com_greetings" folder="media">
+        <folder>css</folder>
+    </media>
+
+    <administration>
+        <menu img="class:envelope">COM_GREETINGS</menu>
+        <submenu>
+            <menu link="option=com_greetings&amp;view=dashboard">COM_GREETINGS_MENU_DASHBOARD</menu>
+            <menu link="option=com_greetings&amp;view=campaigns">COM_GREETINGS_MENU_CAMPAIGNS</menu>
+            <menu link="option=com_greetings&amp;view=namedays">COM_GREETINGS_MENU_NAMEDAYS</menu>
+            <menu link="option=com_greetings&amp;view=contacts">COM_GREETINGS_MENU_CONTACTS</menu>
+            <menu link="option=com_greetings&amp;view=messages">COM_GREETINGS_MENU_MESSAGES</menu>
+            <menu link="option=com_greetings&amp;view=settings">COM_GREETINGS_MENU_SETTINGS</menu>
+        </submenu>
+        <files folder="admin">
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+            <folder>language</folder>
+            <folder>services</folder>
+            <folder>sql</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+        </files>
+    </administration>
+</extension>

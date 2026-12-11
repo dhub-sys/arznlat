@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="package" method="upgrade">
+    <name>Ευχές &amp; Αποστολές</name>
+    <packagename>greetings</packagename>
+    <author>Dazzlink</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>(C) 2026 Dazzlink</copyright>
+    <license>GPL-2.0-or-later</license>
+    <version>1.0.0</version>
+    <description>Μαζικές ευχές και αποστολές με έτοιμα πρότυπα, αυτόματες ευχές ονομαστικής εορτής και ουρά email για Joomla 5 / 6. Περιλαμβάνει το component «Ευχές &amp; Αποστολές» και τη χρονοπρογραμματισμένη εργασία του.</description>
+    <scriptfile>script.php</scriptfile>
+    <blockChildUninstall>true</blockChildUninstall>
+    <files folder="packages">
+        <file type="component" id="com_greetings">com_greetings.zip</file>
+        <file type="plugin" id="greetings" group="task">plg_task_greetings.zip</file>
+    </files>
+</extension>

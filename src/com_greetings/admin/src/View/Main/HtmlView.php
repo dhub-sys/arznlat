@@ -1,0 +1,197 @@
+<?php
+namespace Dazzlink\Component\Greetings\Administrator\View\Main;
+
+\defined('_JEXEC') or die;
+
+use Dazzlink\Component\Greetings\Administrator\Helper\Greetings;
+use Dazzlink\Component\Greetings\Administrator\Helper\Ui;
+use Joomla\CMS\Factory;
+use Joomla\CMS\MVC\View\HtmlView as BaseHtmlView;
+use Joomla\CMS\Toolbar\ToolbarHelper;
+
+/** All screens of Ευχές & Αποστολές (the layout is the screen). */
+class HtmlView extends BaseHtmlView
+{
+    public const SCREENS = ['dashboard', 'contacts', 'contact', 'campaigns', 'campaign', 'namedays', 'messages', 'message', 'settings'];
+
+    public const TITLES = [
+        'dashboard' => 'Επισκόπηση', 'contacts' => 'Επαφές', 'contact' => 'Επαφή', 'campaigns' => 'Αποστολές', 'campaign' => 'Αποστολή',
+        'namedays' => 'Ονομαστικές εορτές', 'messages' => 'Ιστορικό μηνυμάτων', 'message' => 'Μήνυμα', 'settings' => 'Ρυθμίσεις',
+    ];
+
+    public array $rows = [];
+    public array $filters = [];
+    public array $counts = [];
+    public array $contactCounts = [];
+    public ?object $selected = null;
+    public ?object $preset = null;
+    public array $preview = [];
+    public array $previewEn = [];
+    public array $namedays = [];
+    public array $contacts = [];
+    public array $groups = [];
+    public array $messages = [];
+    public array $scheduler = [];
+    public int $total = 0;
+    public int $page = 1;
+    public bool $canAdmin = false;
+    public bool $dashboardAvailable = false;
+
+    public function display($tpl = null): void
+    {
+        $app = Factory::getApplication();
+        $in = $app->getInput();
+        $screen = $this->getLayout();
+        if (!in_array($screen, self::SCREENS, true)) {
+            $screen = 'dashboard';
+            $this->setLayout($screen);
+        }
+        $id = $in->getInt('id', 0);
+        $this->canAdmin = $app->getIdentity()->authorise('core.admin', Greetings::OPTION);
+        $this->counts = Greetings::messageCounts();
+        Greetings::rememberSiteRoot();
+
+        switch ($screen) {
+            case 'dashboard':
+                $this->contactCounts = Greetings::contactCounts();
+                $this->namedays = Greetings::upcomingNamedays(30);
+                $this->rows = array_slice(Greetings::campaigns(), 0, 6);
+                $this->scheduler = Greetings::schedulerInfo();
+                break;
+
+            case 'contacts':
+                $this->filters = ['search' => trim($in->getString('q', '')), 'status' => $in->getCmd('status', ''), 'group' => trim($in->getString('group', '')),
+                    'lang' => $in->getCmd('lang', ''), 'unsubscribed' => $in->getCmd('unsubscribed', '')];
+                $this->rows = Greetings::contacts($this->filters);
+                $this->groups = Greetings::allGroups();
+                $this->dashboardAvailable = $this->canAdmin && $this->hasDashboard();
+                break;
+
+            case 'contact':
+                $this->selected = $id ? Greetings::contact($id) : null;
+                $this->groups = Greetings::allGroups();
+                if ($this->selected) {
+                    [$this->messages] = Greetings::messages(['contact_id' => $id], 1, 20);
+                }
+                break;
+
+            case 'campaigns':
+                $this->rows = Greetings::campaigns();
+                break;
+
+            case 'campaign':
+                $this->contacts = Greetings::contacts(['status' => 'active']);
+                $this->groups = Greetings::allGroups();
+                $this->selected = $id ? Greetings::campaign($id) : null;
+                $presets = Greetings::campaignPresets();
+                $preset = $in->getCmd('preset', '');
+                if (!$this->selected && isset($presets[$preset])) {
+                    [, $subject, $body, $date, $subjectEn, $bodyEn] = $presets[$preset];
+                    $this->preset = (object) ['key' => $preset, 'subject' => $subject, 'body' => $body, 'subject_en' => $subjectEn, 'body_en' => $bodyEn, 'send_date' => $date, 'send_time' => $date !== '' ? '09:30' : ''];
+                }
+                if ($this->selected) {
+                    $me = $this->me();
+                    [$subject, $body] = Greetings::buildCampaign($this->selected, $me);
+                    $this->preview = ['subject' => $subject, 'body' => $body];
+                    if (trim((string) $this->selected->subject_en) !== '' && trim((string) $this->selected->body_en) !== '') {
+                        [$subject, $body] = Greetings::buildCampaign($this->selected, (object) (['lang' => 'en'] + (array) $me));
+                        $this->previewEn = ['subject' => $subject, 'body' => $body];
+                    }
+                    $aud = json_decode((string) $this->selected->audience, true) ?: ['mode' => 'all'];
+                    $this->total = $this->selected->status === 'queued' ? (int) $this->selected->recipients : count(Greetings::audience($aud));
+                }
+                break;
+
+            case 'namedays':
+                $this->namedays = Greetings::upcomingNamedays(366);
+                break;
+
+            case 'messages':
+                $this->filters = ['kind' => $in->getCmd('kind', ''), 'status' => $in->getCmd('status', ''), 'campaign_id' => $in->getInt('campaign_id', 0),
+                    'contact_id' => $in->getInt('contact_id', 0), 'search' => trim($in->getString('q', ''))];
+                $this->page = max(1, $in->getInt('p', 1));
+                [$this->rows, $this->total] = Greetings::messages($this->filters, $this->page, 50);
+                break;
+
+            case 'message':
+                $this->selected = $id ? Greetings::message($id) : null;
+                break;
+
+            case 'settings':
+                if (!$this->canAdmin) {
+                    $app->enqueueMessage($app->getLanguage()->_('JERROR_ALERTNOAUTHOR'), 'error');
+                    $app->redirect(Ui::url('view=dashboard', false));
+                    return;
+                }
+                $this->scheduler = Greetings::schedulerInfo();
+                if ($in->getCmd('preview', '') === 'nameday') {
+                    // A contact of the next name days (or the one asked for), else the administrator.
+                    $contact = $in->getInt('contact', 0) ? Greetings::contact($in->getInt('contact', 0)) : null;
+                    if (!$contact) {
+                        $next = Greetings::upcomingNamedays(366);
+                        $contact = $next ? $next[0]['contact'] : $this->me();
+                    }
+                    $preview = (object) (['id' => 0] + (array) $contact);
+                    [$subject, $body] = Greetings::buildNameday($preview);
+                    $this->preview = ['to' => Greetings::contactLabel($contact) . ' <' . $contact->email . '>', 'subject' => $subject, 'body' => $body];
+                    if (($contact->lang ?? 'el') !== 'en') {
+                        [$subject, $body] = Greetings::buildNameday((object) (['lang' => 'en'] + (array) $preview));
+                        $this->previewEn = ['subject' => $subject, 'body' => $body];
+                    }
+                }
+                break;
+        }
+
+        if ($id && !$this->selected && in_array($screen, ['contact', 'campaign', 'message'], true)) {
+            $app->enqueueMessage('Η εγγραφή δεν βρέθηκε.', 'warning');
+            $app->redirect(Ui::url('view=' . ($screen === 'message' ? 'messages' : $screen . 's'), false));
+            return;
+        }
+
+        $this->addToolbar($screen);
+        $app->getDocument()->getWebAssetManager()->registerAndUseStyle('com_greetings.admin', 'com_greetings/admin.css');
+        parent::display($tpl);
+    }
+
+    private function me(): object
+    {
+        $u = Factory::getApplication()->getIdentity();
+        return (object) ['id' => 0, 'name' => (string) $u->name, 'company' => '', 'email' => (string) $u->email, 'salutation' => '', 'status' => 'active', 'lang' => 'el', 'unsubscribed_at' => null];
+    }
+
+    private function hasDashboard(): bool
+    {
+        try {
+            $db = Factory::getContainer()->get('DatabaseDriver');
+            return in_array(strtolower($db->getPrefix() . 'supportplans_clients'), array_map('strtolower', $db->getTableList()), true);
+        } catch (\Throwable $e) {
+            return false;
+        }
+    }
+
+    private function addToolbar(string $screen): void
+    {
+        ToolbarHelper::title('Ευχές & Αποστολές: ' . self::TITLES[$screen], 'envelope');
+        switch ($screen) {
+            case 'contacts':
+                ToolbarHelper::link(Ui::url('view=contact', false), 'Νέα επαφή', 'new');
+                break;
+            case 'campaigns':
+            case 'dashboard':
+                ToolbarHelper::link(Ui::url('view=campaign', false), 'Νέα αποστολή', 'new');
+                break;
+            case 'contact':
+                ToolbarHelper::link(Ui::url('view=contacts', false), 'Επαφές', 'arrow-left');
+                break;
+            case 'campaign':
+                ToolbarHelper::link(Ui::url('view=campaigns', false), 'Αποστολές', 'arrow-left');
+                break;
+            case 'message':
+                ToolbarHelper::link(Ui::url('view=messages', false), 'Ιστορικό', 'arrow-left');
+                break;
+        }
+        if ($this->canAdmin) {
+            ToolbarHelper::preferences(Greetings::OPTION);
+        }
+    }
+}

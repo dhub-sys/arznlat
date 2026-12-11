@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="task" method="upgrade">
+    <name>plg_task_greetings</name>
+    <author>Dazzlink</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>(C) 2026 Dazzlink</copyright>
+    <license>GPL-2.0-or-later</license>
+    <version>1.0.0</version>
+    <description>PLG_TASK_GREETINGS_XML_DESCRIPTION</description>
+    <namespace path="src">Dazzlink\Plugin\Task\Greetings</namespace>
+    <files>
+        <folder plugin="greetings">services</folder>
+        <folder>src</folder>
+        <folder>language</folder>
+    </files>
+</extension>

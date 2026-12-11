@@ -1,0 +1,68 @@
+<?php
+/**
+ * Package installer of Ευχές & Αποστολές: enables the task plugin and, on a new installation,
+ * creates the Scheduled Task "Ευχές & Αποστολές" (every 5 minutes) when there is none.
+ */
+\defined('_JEXEC') or die;
+
+use Joomla\CMS\Factory;
+
+class Pkg_GreetingsInstallerScript
+{
+    public function preflight($type, $parent): bool
+    {
+        if ($type !== 'uninstall' && version_compare(PHP_VERSION, '8.1', '<')) {
+            Factory::getApplication()->enqueueMessage('Ευχές & Αποστολές: απαιτείται PHP 8.1 ή νεότερη.', 'error');
+            return false;
+        }
+        return true;
+    }
+
+    public function postflight($type, $parent): bool
+    {
+        if ($type === 'uninstall') {
+            return true;
+        }
+        $db = Factory::getContainer()->get('DatabaseDriver');
+        try {
+            $q = (method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true))
+                ->update($db->quoteName('#__extensions'))->set($db->quoteName('enabled') . '=1')
+                ->where($db->quoteName('type') . '=' . $db->quote('plugin'))
+                ->where($db->quoteName('folder') . '=' . $db->quote('task'))
+                ->where($db->quoteName('element') . '=' . $db->quote('greetings'));
+            $db->setQuery($q)->execute();
+        } catch (\Throwable $e) {
+        }
+        $this->ensureTask($db);
+        return true;
+    }
+
+    /** One Scheduled Task of type greetings.run, every 5 minutes (created through com_scheduler's own model). */
+    private function ensureTask($db): void
+    {
+        $app = Factory::getApplication();
+        try {
+            $q = (method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true))
+                ->select('COUNT(*)')->from($db->quoteName('#__scheduler_tasks'))->where($db->quoteName('type') . '=' . $db->quote('greetings.run'));
+            if ((int) $db->setQuery($q)->loadResult() > 0) {
+                return;
+            }
+            $model = $app->bootComponent('com_scheduler')->getMVCFactory()->createModel('Task', 'Administrator', ['ignore_request' => true]);
+            $ok = $model && $model->save([
+                'id' => 0,
+                'title' => 'Ευχές & Αποστολές',
+                'type' => 'greetings.run',
+                'state' => 1,
+                'execution_rules' => ['rule-type' => 'interval-minutes', 'interval-minutes' => '5', 'exec-day' => gmdate('d'), 'exec-time' => gmdate('H:i')],
+                'params' => ['individual_log' => false, 'log_file' => '', 'notifications' => ['success_mail' => '0', 'failure_mail' => '0', 'fatal_failure_mail' => '1', 'orphan_mail' => '1']],
+                'note' => 'Προγραμματισμένες αποστολές, ευχές ονομαστικής εορτής και ουρά email.',
+            ]);
+            if ($ok) {
+                $app->enqueueMessage('Ευχές & Αποστολές: δημιουργήθηκε η χρονοπρογραμματισμένη εργασία «Ευχές & Αποστολές» (κάθε 5 λεπτά).');
+                return;
+            }
+        } catch (\Throwable $e) {
+        }
+        $app->enqueueMessage('Ευχές & Αποστολές: δημιουργήστε μια χρονοπρογραμματισμένη εργασία τύπου «Ευχές & Αποστολές – Αποστολή email» με επανάληψη κάθε 5 λεπτά (Σύστημα → Χρονοπρογραμματισμένες εργασίες).', 'warning');
+    }
+}
