@@ -49,6 +49,12 @@ final class Greetings
             'from_name' => '', 'from_email' => '', 'reply_to' => '',
             // Central archive: a hidden copy of every message to the contacts (not the tests).
             'archive_email' => '',
+            // How the e-mails leave: joomla | brevo_api | smtp (see Brevo::TRANSPORTS).
+            'mail_transport' => 'joomla',
+            'brevo_tags' => 'greetings', 'brevo_sandbox' => 0,
+            'smtp_host' => 'smtp-relay.brevo.com', 'smtp_port' => 587, 'smtp_secure' => 'tls', 'smtp_user' => '',
+            // Webhook of Brevo: what bounces / complaints change on the contact.
+            'brevo_sync_unsubscribes' => 1, 'brevo_deactivate_bounces' => 1,
             // Salutation of the e-mails when the contact has none of their own.
             'greeting' => 'Αγαπητέ/ή πελάτη',
             // Sending.
@@ -1166,7 +1172,10 @@ final class Greetings
         }
 
         $error = '';
-        try {
+        $providerId = '';
+        if (Brevo::transport() === 'brevo_api') {
+            [$ok, $error, $providerId] = Brevo::send(self::brevoMail($m, $contact));
+        } else try {
             // Tests go to the administrator only; everything sent to contacts is copied to the archive.
             $mailer = self::senderMailer($m->kind !== 'test');
             if (in_array($m->kind, ['campaign', 'greeting'], true) && (string) $m->unsub_url !== '') {
@@ -1182,18 +1191,49 @@ final class Greetings
             $ok = $mailer->Send();
             if ($ok !== true) {
                 $error = (string) ($mailer->ErrorInfo ?? '') ?: 'Η αποστολή απέτυχε.';
+            } elseif (Brevo::transport() === 'smtp') {
+                // The Message-ID header: Brevo reports the SMTP messages with it in its webhook.
+                $id = method_exists($mailer, 'getLastMessageID') ? (string) $mailer->getLastMessageID() : '';
+                $providerId = $id;
             }
         } catch (\Throwable $e) {
             $error = $e->getMessage() ?: get_class($e);
         }
 
         if ($error === '') {
-            $set(['status' => 'sent', 'sent' => self::now(), 'last_error' => null]);
+            $set(['status' => 'sent', 'sent' => self::now(), 'last_error' => null, 'provider_id' => $providerId !== '' ? mb_substr($providerId, 0, 190) : null,
+                'provider_status' => $providerId !== '' ? 'sent' : null]);
             return true;
         }
         $retry = (int) $m->attempts < self::MAX_ATTEMPTS && $m->kind !== 'test';
         $set(['status' => $retry ? 'queued' : 'failed', 'last_error' => mb_substr($error, 0, 1000), 'scheduled' => self::now(900 * max(1, (int) $m->attempts))]);
         return false;
+    }
+
+    /** One queued message as the Brevo API wants it. */
+    private static function brevoMail(object $m, ?object $contact): array
+    {
+        $headers = [];
+        if (in_array($m->kind, ['campaign', 'greeting'], true) && (string) $m->unsub_url !== '') {
+            $headers['List-Unsubscribe'] = '<' . $m->unsub_url . '>';
+            $headers['List-Unsubscribe-Post'] = 'List-Unsubscribe=One-Click';
+        }
+        $archive = trim((string) self::setting('archive_email'));
+        $replyTo = trim((string) self::setting('reply_to'));
+        $tags = Brevo::tags();
+        $tags[] = $m->kind;
+        return [
+            'from' => self::senderOf(),
+            'to' => (string) $m->to_email,
+            'to_name' => $contact && $m->kind !== 'test' ? trim(preg_replace('/[\r\n"<>]+/', '', (string) $contact->name)) : '',
+            'reply_to' => filter_var($replyTo, FILTER_VALIDATE_EMAIL) ? $replyTo : '',
+            'bcc' => $m->kind !== 'test' && filter_var($archive, FILTER_VALIDATE_EMAIL) && strcasecmp($archive, (string) $m->to_email) !== 0 ? $archive : '',
+            'subject' => preg_replace('/[\r\n]+/', ' ', (string) $m->subject),
+            'html' => (string) $m->body,
+            'text' => self::toText((string) $m->body),
+            'headers' => $headers,
+            'tags' => array_values(array_unique($tags)),
+        ];
     }
 
     /** [name, email] the messages are sent from (for display). */
@@ -1239,9 +1279,46 @@ final class Greetings
     {
         $container = Factory::getContainer();
         if (interface_exists(MailerFactoryInterface::class) && $container->has(MailerFactoryInterface::class)) {
-            return $container->get(MailerFactoryInterface::class)->createMailer();
+            $mailer = $container->get(MailerFactoryInterface::class)->createMailer();
+        } else {
+            $mailer = clone Factory::getMailer();
         }
-        return Factory::getMailer();
+        if (Brevo::transport() === 'smtp') {
+            // SMTP server of the settings instead of the one of the Global Configuration.
+            $user = trim((string) self::setting('smtp_user'));
+            $pass = (string) self::params()->get('smtp_pass', '');
+            $secure = (string) self::setting('smtp_secure');
+            $mailer->useSmtp($user !== '', trim((string) self::setting('smtp_host')), $user, $pass, in_array($secure, ['tls', 'ssl'], true) ? $secure : null, (int) self::setting('smtp_port') ?: 587);
+            if ($secure === 'none') {
+                $mailer->SMTPAutoTLS = false;
+            }
+            $mailer->Timeout = 30;
+            if ((int) self::setting('brevo_sandbox') === 1) {
+                $mailer->addCustomHeader('X-Sib-Sandbox', 'drop');
+            }
+            $tags = Brevo::tags();
+            if ($tags) {
+                $mailer->addCustomHeader('X-Mailin-Tag', implode(',', $tags));
+            }
+        }
+        return $mailer;
+    }
+
+    /** Opens and closes an SMTP connection with the settings: '' when it works, else the error. */
+    public static function smtpCheck(): string
+    {
+        try {
+            $mailer = self::mailer();
+            if (Brevo::transport() !== 'smtp') {
+                return '';
+            }
+            $ok = $mailer->smtpConnect();
+            $err = $ok ? '' : ((string) ($mailer->ErrorInfo ?? '') ?: 'Η σύνδεση SMTP απέτυχε.');
+            $mailer->smtpClose();
+            return $err;
+        } catch (\Throwable $e) {
+            return $e->getMessage() ?: get_class($e);
+        }
     }
 
     /** Last checks before sending: a queued message may no longer be appropriate. */

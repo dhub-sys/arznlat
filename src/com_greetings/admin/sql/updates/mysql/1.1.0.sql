@@ -1,0 +1,1 @@
+-- 1.1.0: Brevo columns of #__greetings_messages (provider_id, provider_status) are added by the package installer when missing.

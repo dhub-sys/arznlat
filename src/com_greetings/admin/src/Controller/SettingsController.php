@@ -3,6 +3,7 @@ namespace Dazzlink\Component\Greetings\Administrator\Controller;
 
 \defined('_JEXEC') or die;
 
+use Dazzlink\Component\Greetings\Administrator\Helper\Brevo;
 use Dazzlink\Component\Greetings\Administrator\Helper\Greetings;
 use Dazzlink\Component\Greetings\Administrator\Helper\Markup;
 
@@ -31,6 +32,16 @@ class SettingsController extends AbstractTaskController
             'font_outlook' => isset(Greetings::OUTLOOK_FONTS[$post->getCmd('font_outlook', '')]) ? $post->getCmd('font_outlook') : 'aptos',
             'from_name' => $this->str('from_name'), 'from_email' => $this->email('from_email'), 'reply_to' => $this->email('reply_to'),
             'archive_email' => $this->email('archive_email'),
+            // Sending method (Joomla, Brevo API or SMTP).
+            'mail_transport' => isset(Brevo::TRANSPORTS[$post->getCmd('mail_transport', '')]) ? $post->getCmd('mail_transport') : 'joomla',
+            'brevo_tags' => mb_substr(trim(preg_replace('/[^\p{L}\p{N} _.,;-]+/u', '', (string) $post->getString('brevo_tags', ''))), 0, 255),
+            'brevo_sandbox' => $post->getInt('brevo_sandbox', 0) ? 1 : 0,
+            'brevo_sync_unsubscribes' => $post->getInt('brevo_sync_unsubscribes', 0) ? 1 : 0,
+            'brevo_deactivate_bounces' => $post->getInt('brevo_deactivate_bounces', 0) ? 1 : 0,
+            'smtp_host' => preg_replace('/[^a-z0-9.\-]+/i', '', $this->str('smtp_host', 190)),
+            'smtp_port' => max(1, min(65535, $post->getInt('smtp_port', 587))),
+            'smtp_secure' => in_array($post->getCmd('smtp_secure', ''), ['tls', 'ssl', 'none'], true) ? $post->getCmd('smtp_secure') : 'tls',
+            'smtp_user' => $this->str('smtp_user', 190),
             'greeting' => rtrim($this->str('greeting'), ' ,'),
             'timezone' => in_array($tz, \DateTimeZone::listIdentifiers(), true) ? $tz : '',
             'send_time' => preg_match('/^([01]?\d|2[0-3]):([0-5]\d)$/', trim((string) $post->getString('send_time', '')), $tm) ? sprintf('%02d:%02d', (int) $tm[1], (int) $tm[2]) : '',
@@ -46,12 +57,26 @@ class SettingsController extends AbstractTaskController
             'nameday_image' => $this->saveImage('nameday_upload') ?? mb_substr(trim((string) $post->getString('nameday_image', '')), 0, 500),
         ] + Greetings::englishValues(['greeting', 'nameday_subject', 'nameday_body']);
         // E-mail logo: an uploaded PNG/JPG/GIF, else the path typed (or cleared).
+        // Secrets: an empty field keeps the saved value (it is never shown again); the checkbox clears it.
+        foreach (['brevo_api_key', 'smtp_pass'] as $secret) {
+            $typed = trim((string) $post->get($secret, '', 'raw'));
+            if ($post->getInt($secret . '_clear', 0)) {
+                $values[$secret] = '';
+            } elseif ($typed !== '') {
+                $values[$secret] = mb_substr(preg_replace('/[\r\n]+/', '', $typed), 0, 500);
+            }
+        }
         $logo = $this->saveImage('email_logo_upload', 'logo', 1);
         $values['email_logo'] = $logo ?? mb_substr(trim((string) $post->getString('email_logo', '')), 0, 500);
         Markup::saveParams($values);
         $this->msg('Οι ρυθμίσεις αποθηκεύτηκαν.');
 
         $after = $post->getCmd('after', '');
+        if (in_array($after, ['transport_check', 'transport_test', 'brevo_webhook'], true)) {
+            $this->transportAction($after);
+            $this->go('view=settings#gr-transport');
+            return;
+        }
         if ($after === 'nameday_test') {
             $me = $this->me();
             [$subject, $body] = Greetings::buildNameday($me);
@@ -68,5 +93,38 @@ class SettingsController extends AbstractTaskController
             return;
         }
         $this->go('view=settings');
+    }
+
+    /** Buttons of «Τρόπος αποστολής»: connection check, test e-mail, Brevo webhook. */
+    private function transportAction(string $after): void
+    {
+        $transport = Brevo::transport();
+        if ($after === 'brevo_webhook') {
+            [$ok, $text] = Brevo::createWebhook();
+            $this->msg($text, $ok ? 'message' : 'error');
+            return;
+        }
+        if ($after === 'transport_check') {
+            if ($transport === 'brevo_api') {
+                [$ok, $lines] = Brevo::check();
+                $this->msg(implode('<br>', array_map([\Dazzlink\Component\Greetings\Administrator\Helper\Ui::class, 'e'], $lines)), $ok ? 'message' : 'warning');
+            } elseif ($transport === 'smtp') {
+                $err = Greetings::smtpCheck();
+                $this->msg($err === '' ? 'Η σύνδεση με τον SMTP server ' . Greetings::setting('smtp_host') . ' πέτυχε.' : 'Η σύνδεση SMTP απέτυχε: ' . $err, $err === '' ? 'message' : 'error');
+            } else {
+                $this->msg('Χρησιμοποιούνται οι ρυθμίσεις email της Γενικής Διαμόρφωσης του Joomla· στείλτε ένα δοκιμαστικό για έλεγχο.', 'info');
+            }
+            return;
+        }
+        $me = $this->me();
+        if ($me->email === '') {
+            $this->msg('Ο λογαριασμός σας δεν έχει email.', 'error');
+            return;
+        }
+        $label = Brevo::TRANSPORTS[$transport];
+        $body = Greetings::wrap('<p>Δοκιμαστικό μήνυμα από τις «Ευχές &amp; Αποστολές».</p><p>Τρόπος αποστολής: <b>' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '</b>'
+            . ((int) Greetings::setting('brevo_sandbox') === 1 && $transport !== 'joomla' ? '<br>Δοκιμαστική λειτουργία Brevo: το μήνυμα ελέγχεται αλλά δεν παραδίδεται.' : '') . '</p>');
+        $ok = Greetings::sendTest($me->email, 'Δοκιμή αποστολής – ' . $label, $body);
+        $this->msg($ok ? 'Το δοκιμαστικό εστάλη στο ' . $me->email . ' μέσω «' . $label . '».' : 'Η δοκιμαστική αποστολή απέτυχε — δείτε το σφάλμα στο Ιστορικό.', $ok ? 'message' : 'error');
     }
 }

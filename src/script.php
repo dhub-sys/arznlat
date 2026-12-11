@@ -25,6 +25,7 @@ class Pkg_GreetingsInstallerScript
         }
         $db = Factory::getContainer()->get('DatabaseDriver');
         $this->ensureTables($db);
+        $this->ensureColumns($db);
         try {
             $q = (method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true))
                 ->update($db->quoteName('#__extensions'))->set($db->quoteName('enabled') . '=1')
@@ -54,6 +55,34 @@ class Pkg_GreetingsInstallerScript
                 $db->setQuery($sql)->execute();
             } catch (\Throwable $e) {
                 Factory::getApplication()->enqueueMessage('Ευχές & Αποστολές: ' . $e->getMessage(), 'error');
+            }
+        }
+    }
+
+    /** Columns added after 1.0.1 (an ALTER that runs only when the column is missing). */
+    private function ensureColumns($db): void
+    {
+        $add = [
+            '#__greetings_messages' => [
+                'provider_id' => 'ADD COLUMN `provider_id` varchar(190) NULL, ADD KEY `idx_provider_id` (`provider_id`)',
+                'provider_status' => 'ADD COLUMN `provider_status` varchar(20) NULL',
+            ],
+        ];
+        foreach ($add as $table => $columns) {
+            try {
+                $have = array_change_key_case($db->getTableColumns($table, false));
+            } catch (\Throwable $e) {
+                continue;
+            }
+            foreach ($columns as $name => $sql) {
+                if (isset($have[$name])) {
+                    continue;
+                }
+                try {
+                    $db->setQuery('ALTER TABLE ' . $db->quoteName($table) . ' ' . $sql)->execute();
+                } catch (\Throwable $e) {
+                    Factory::getApplication()->enqueueMessage('Ευχές & Αποστολές: ' . $e->getMessage(), 'error');
+                }
             }
         }
     }

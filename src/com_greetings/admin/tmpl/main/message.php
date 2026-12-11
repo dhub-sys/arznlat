@@ -17,9 +17,10 @@ $campaign = (int) $m->campaign_id ? Greetings::campaign((int) $m->campaign_id) :
  <dl class="gr-meta">
   <dt>Προς</dt><dd><?php echo $e($m->to_email); ?><?php if ($contact): ?> · <a href="<?php echo Ui::url('view=contact&id=' . (int) $contact->id); ?>"><?php echo $e(Greetings::contactLabel($contact)); ?></a><?php endif; ?></dd>
   <dt>Είδος</dt><dd><?php echo $e(Greetings::KINDS[$m->kind] ?? $m->kind); ?><?php if ($campaign): ?> · <a href="<?php echo Ui::url('view=campaign&id=' . (int) $campaign->id); ?>"><?php echo $e($campaign->subject); ?></a><?php endif; ?><?php echo (int) $m->manual ? ' · χειροκίνητα' : ''; ?></dd>
-  <dt>Κατάσταση</dt><dd><?php echo Ui::status($m->status, Greetings::MESSAGE_STATUSES); ?> <?php echo (int) $m->attempts; ?> προσπάθειες</dd>
+  <dt>Κατάσταση</dt><dd><?php echo Ui::status($m->status, Greetings::MESSAGE_STATUSES); ?><?php echo Ui::provider($m->provider_status ?? ''); ?> <?php echo (int) $m->attempts; ?> προσπάθειες</dd>
   <dt>Δημιουργία</dt><dd><?php echo $e(Greetings::datetimeGr($m->created)); ?></dd>
   <dt>Αποστολή</dt><dd><?php echo $m->sent ? $e(Greetings::datetimeGr($m->sent)) : ($m->status === 'queued' ? 'σε αναμονή από ' . $e(Greetings::datetimeGr($m->scheduled)) : '—'); ?></dd>
+  <?php if (!empty($m->provider_id)): ?><dt>Brevo message-id</dt><dd><code><?php echo $e($m->provider_id); ?></code></dd><?php endif; ?>
   <?php if ($m->last_error): ?><dt>Σφάλμα</dt><dd class="text-danger"><?php echo $e($m->last_error); ?></dd><?php endif; ?>
  </dl>
  <div class="gr-actions">

@@ -43,7 +43,7 @@ $contact = $f['contact_id'] ? Greetings::contact((int) $f['contact_id']) : null;
     <td class="small"><?php echo $e(Greetings::KINDS[$m->kind] ?? $m->kind); ?></td>
     <td><?php echo $e($m->to_email); ?><?php if ($m->contact_name): ?><br><small class="text-muted"><?php echo $e($m->contact_name); ?></small><?php endif; ?></td>
     <td><a href="<?php echo Ui::url('view=message&id=' . (int) $m->id); ?>"><?php echo $e($m->subject); ?></a><?php if ($m->last_error && $m->status !== 'sent'): ?><br><small class="text-danger"><?php echo $e(mb_substr((string) $m->last_error, 0, 160)); ?></small><?php endif; ?></td>
-    <td><?php echo Ui::status($m->status, Greetings::MESSAGE_STATUSES); ?><?php if ((int) $m->attempts > 1): ?> <small class="text-muted"><?php echo (int) $m->attempts; ?> προσπ.</small><?php endif; ?></td>
+    <td><?php echo Ui::status($m->status, Greetings::MESSAGE_STATUSES); ?><?php echo Ui::provider($m->provider_status ?? ''); ?><?php if ((int) $m->attempts > 1): ?> <small class="text-muted"><?php echo (int) $m->attempts; ?> προσπ.</small><?php endif; ?></td>
     <td class="text-nowrap small"><?php echo $m->sent ? $e(Greetings::datetimeGr($m->sent)) : ($m->status === 'queued' ? 'από ' . $e(Greetings::datetimeGr($m->scheduled)) : '—'); ?></td>
    </tr>
   <?php endforeach; ?>

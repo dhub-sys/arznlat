@@ -1,6 +1,7 @@
 <?php
 \defined('_JEXEC') or die;
 
+use Dazzlink\Component\Greetings\Administrator\Helper\Brevo;
 use Dazzlink\Component\Greetings\Administrator\Helper\Greetings;
 use Dazzlink\Component\Greetings\Administrator\Helper\Markup;
 use Dazzlink\Component\Greetings\Administrator\Helper\Ui;
@@ -83,8 +84,76 @@ $tzOwn = $v('timezone');
  <div class="col-md-4"><label class="form-label" for="gr-reply">Απαντήσεις (Reply-To)</label><input class="form-control" type="email" id="gr-reply" name="reply_to" value="<?php echo $e($v('reply_to')); ?>" placeholder="προαιρετικό"></div>
  <div class="col-md-6"><label class="form-label" for="gr-archive">Κεντρικό αρχείο (κρυφή κοινοποίηση)</label><input class="form-control" type="email" id="gr-archive" name="archive_email" value="<?php echo $e($v('archive_email')); ?>" placeholder="προαιρετικό">
   <div class="form-text">Κρυφό αντίγραφο κάθε μηνύματος προς τις επαφές (όχι των δοκιμαστικών).</div></div>
- <div class="col-12"><div class="form-text">Τώρα φεύγουν από: <b><?php echo $e($fromName . ' <' . $fromEmail . '>'); ?></b>. Κενά πεδία = ο αποστολέας της Γενικής Διαμόρφωσης του Joomla. Το email πρέπει να επιτρέπεται από τον SMTP server σας (ίδιο domain, SPF/DKIM).</div></div>
+ <div class="col-12"><div class="form-text">Τώρα φεύγουν από: <b><?php echo $e($fromName . ' <' . $fromEmail . '>'); ?></b>. Κενά πεδία = ο αποστολέας της Γενικής Διαμόρφωσης του Joomla. Με Brevo το email πρέπει να είναι επιβεβαιωμένος αποστολέας ή να ανήκει σε πιστοποιημένο domain του λογαριασμού.</div></div>
 </div></div></div>
+
+<?php
+$tr = Brevo::transport();
+$apiKey = Brevo::apiKey();
+$smtpPass = (string) $p->get('smtp_pass', '');
+$checked = json_decode((string) $p->get('brevo_checked', ''), true);
+$chk = static fn($k) => (int) Greetings::setting($k) === 1 ? ' checked' : '';
+?>
+<div class="card" id="gr-transport"><div class="card-header"><h2>Τρόπος αποστολής</h2></div><div class="card-body">
+ <div class="row g-3 mb-2">
+  <div class="col-md-5"><label class="form-label" for="gr-transport-sel">Αποστολή μέσω</label>
+   <?php echo Ui::select('mail_transport', Brevo::TRANSPORTS, $tr, null, 'class="form-select" id="gr-transport-sel"'); ?></div>
+  <div class="col-md-7 d-flex align-items-end"><div class="form-text">Το Brevo δίνει καλύτερη παράδοση (SPF/DKIM), στατιστικά και αυτόματο χειρισμό bounces. Λογαριασμός: <a href="https://app.brevo.com" target="_blank" rel="noopener">app.brevo.com</a>.</div></div>
+ </div>
+
+ <fieldset class="border rounded p-3 mb-3" data-tr="brevo_api">
+  <legend class="fs-6 fw-semibold float-none w-auto px-1 mb-0">Brevo API</legend>
+  <div class="row g-3">
+   <div class="col-md-6"><label class="form-label" for="gr-brevo-key">Κλειδί API (v3)</label>
+    <input class="form-control font-monospace" type="password" id="gr-brevo-key" name="brevo_api_key" value="" autocomplete="new-password" placeholder="<?php echo $e($apiKey !== '' ? 'Αποθηκευμένο: ' . Brevo::masked($apiKey) : 'xkeysib-…'); ?>">
+    <div class="form-text">Brevo → Settings → SMTP &amp; API → API Keys → Generate a new API key. Αφήστε το κενό για να κρατήσετε το αποθηκευμένο.</div>
+    <?php if ($apiKey !== ''): ?><div class="form-check"><input class="form-check-input" type="checkbox" id="gr-brevo-key-clear" name="brevo_api_key_clear" value="1"><label class="form-check-label" for="gr-brevo-key-clear">Διαγραφή αποθηκευμένου κλειδιού</label></div><?php endif; ?></div>
+   <div class="col-md-6"><label class="form-label" for="gr-brevo-tags">Ετικέτες (tags)</label>
+    <input class="form-control" id="gr-brevo-tags" name="brevo_tags" value="<?php echo $e($s('brevo_tags')); ?>" placeholder="greetings">
+    <div class="form-text">Χωρισμένες με κόμμα. Προστίθεται αυτόματα και το είδος (campaign / greeting / test) για φίλτρα και στατιστικά στο Brevo.</div></div>
+  </div>
+ </fieldset>
+
+ <fieldset class="border rounded p-3 mb-3" data-tr="smtp">
+  <legend class="fs-6 fw-semibold float-none w-auto px-1 mb-0">SMTP</legend>
+  <div class="row g-3">
+   <div class="col-md-5"><label class="form-label" for="gr-smtp-host">Server</label><input class="form-control" id="gr-smtp-host" name="smtp_host" value="<?php echo $e($s('smtp_host')); ?>" placeholder="<?php echo $e(Brevo::SMTP_HOST); ?>"></div>
+   <div class="col-md-2"><label class="form-label" for="gr-smtp-port">Θύρα</label><input class="form-control" type="number" min="1" max="65535" id="gr-smtp-port" name="smtp_port" value="<?php echo (int) Greetings::setting('smtp_port'); ?>"></div>
+   <div class="col-md-5"><label class="form-label" for="gr-smtp-secure">Κρυπτογράφηση</label><?php echo Ui::select('smtp_secure', ['tls' => 'STARTTLS (θύρα 587 / 2525)', 'ssl' => 'SSL/TLS (θύρα 465)', 'none' => 'Καμία'], $s('smtp_secure'), null, 'class="form-select" id="gr-smtp-secure"'); ?></div>
+   <div class="col-md-6"><label class="form-label" for="gr-smtp-user">Χρήστης (Login)</label><input class="form-control" id="gr-smtp-user" name="smtp_user" value="<?php echo $e($s('smtp_user')); ?>" autocomplete="off" placeholder="π.χ. 8a1b2c001@smtp-brevo.com"></div>
+   <div class="col-md-6"><label class="form-label" for="gr-smtp-pass">Κωδικός (SMTP key)</label>
+    <input class="form-control font-monospace" type="password" id="gr-smtp-pass" name="smtp_pass" value="" autocomplete="new-password" placeholder="<?php echo $e($smtpPass !== '' ? 'Αποθηκευμένος: ' . Brevo::masked($smtpPass) : 'xsmtpsib-…'); ?>">
+    <?php if ($smtpPass !== ''): ?><div class="form-check"><input class="form-check-input" type="checkbox" id="gr-smtp-pass-clear" name="smtp_pass_clear" value="1"><label class="form-check-label" for="gr-smtp-pass-clear">Διαγραφή αποθηκευμένου κωδικού</label></div><?php endif; ?></div>
+   <div class="col-12"><div class="form-text">Για Brevo: Settings → SMTP &amp; API → SMTP. Server <code>smtp-relay.brevo.com</code>, θύρα 587, STARTTLS, ο «Login» ως χρήστης και ένα SMTP key ως κωδικός (όχι ο κωδικός του λογαριασμού).</div></div>
+  </div>
+ </fieldset>
+
+ <fieldset class="border rounded p-3 mb-3" data-tr="brevo_api smtp">
+  <legend class="fs-6 fw-semibold float-none w-auto px-1 mb-0">Επιλογές Brevo</legend>
+  <div class="form-check"><input type="hidden" name="brevo_sandbox" value="0"><input class="form-check-input" type="checkbox" id="gr-brevo-sandbox" name="brevo_sandbox" value="1"<?php echo $chk('brevo_sandbox'); ?>>
+   <label class="form-check-label" for="gr-brevo-sandbox">Δοκιμαστική λειτουργία (sandbox): το Brevo ελέγχει τα μηνύματα αλλά <b>δεν τα παραδίδει</b></label></div>
+  <div class="form-check"><input type="hidden" name="brevo_sync_unsubscribes" value="0"><input class="form-check-input" type="checkbox" id="gr-brevo-unsub" name="brevo_sync_unsubscribes" value="1"<?php echo $chk('brevo_sync_unsubscribes'); ?>>
+   <label class="form-check-label" for="gr-brevo-unsub">Αναφορά ως spam ή διαγραφή μέσω Brevo ⇒ η επαφή διαγράφεται από τις ενημερώσεις</label></div>
+  <div class="form-check"><input type="hidden" name="brevo_deactivate_bounces" value="0"><input class="form-check-input" type="checkbox" id="gr-brevo-bounce" name="brevo_deactivate_bounces" value="1"<?php echo $chk('brevo_deactivate_bounces'); ?>>
+   <label class="form-check-label" for="gr-brevo-bounce">Οριστική απόρριψη (hard bounce), μη έγκυρο ή μπλοκαρισμένο email ⇒ η επαφή γίνεται ανενεργή</label></div>
+  <div class="mt-3"><label class="form-label" for="gr-brevo-wh">Webhook (παραδόσεις, ανοίγματα, bounces, spam)</label>
+   <input class="form-control font-monospace" id="gr-brevo-wh" readonly value="<?php echo $e(Brevo::webhookUrl()); ?>" onclick="this.select()">
+   <div class="form-text">Το κουμπί «Δημιουργία webhook στο Brevo» το καταχωρεί αυτόματα (χρειάζεται κλειδί API, και με SMTP). Ή προσθέστε το χειροκίνητα: Brevo → Settings → Webhooks → Transactional. Το site πρέπει να είναι προσβάσιμο από το internet.</div></div>
+ </fieldset>
+
+ <?php if (is_array($checked) && !empty($checked['lines'])): ?>
+ <div class="alert alert-<?php echo !empty($checked['ok']) ? 'success' : 'warning'; ?> small" data-tr="brevo_api"><b>Τελευταίος έλεγχος (<?php echo $e(Greetings::datetimeGr((string) $checked['at'])); ?>):</b><br><?php echo implode('<br>', array_map($e, (array) $checked['lines'])); ?></div>
+ <?php endif; ?>
+
+ <div class="gr-actions">
+  <button class="btn btn-outline-primary" type="submit" name="task" value="settings.save" onclick="this.form.after.value='transport_check'">Αποθήκευση &amp; έλεγχος σύνδεσης</button>
+  <button class="btn btn-outline-secondary" type="submit" name="task" value="settings.save" onclick="this.form.after.value='transport_test'">Αποθήκευση &amp; δοκιμαστικό στο email μου</button>
+  <button class="btn btn-outline-secondary" type="submit" name="task" value="settings.save" data-tr="brevo_api smtp" onclick="this.form.after.value='brevo_webhook'">Αποθήκευση &amp; δημιουργία webhook στο Brevo</button>
+ </div>
+ <script>(function(){var sel=document.getElementById('gr-transport-sel');if(!sel)return;var box=document.getElementById('gr-transport');
+ var show=function(){box.querySelectorAll('[data-tr]').forEach(function(el){el.hidden=el.getAttribute('data-tr').split(' ').indexOf(sel.value)<0;});};
+ sel.addEventListener('change',show);show();})();</script>
+</div></div>
 
 <div class="card"><div class="card-header"><h2>Αποστολή</h2></div><div class="card-body"><div class="row g-3">
  <div class="col-md-4"><label class="form-label" for="gr-greeting">Γενική προσφώνηση</label><input class="form-control" id="gr-greeting" name="greeting" value="<?php echo $e($s('greeting')); ?>">

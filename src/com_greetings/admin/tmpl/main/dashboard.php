@@ -72,6 +72,7 @@ $lastRun = (string) Greetings::params()->get('last_run', '');
    <div class="card-body">
     <dl class="gr-meta">
      <dt>Αποστολέας</dt><dd><?php echo $e($fromName . ' <' . $fromEmail . '>'); ?></dd>
+     <dt>Αποστολή μέσω</dt><dd><?php echo $e(\Dazzlink\Component\Greetings\Administrator\Helper\Brevo::TRANSPORTS[\Dazzlink\Component\Greetings\Administrator\Helper\Brevo::transport()]); ?><?php if ((int) Greetings::setting('brevo_sandbox') === 1 && \Dazzlink\Component\Greetings\Administrator\Helper\Brevo::transport() !== 'joomla'): ?> <span class="badge bg-warning text-dark">sandbox – δεν παραδίδονται</span><?php endif; ?></dd>
      <dt>Ώρα ευχών</dt><dd><?php echo Greetings::sendTimeLabel() !== '' ? $e(Greetings::sendTimeLabel()) . ' (' . $e(Greetings::tz()->getName()) . ')' : 'οποιαδήποτε ώρα'; ?></dd>
      <dt>Ανά εκτέλεση</dt><dd><?php echo (int) Greetings::setting('batch_size'); ?> μηνύματα</dd>
      <dt>Εργασία</dt><dd><?php if ($s['task']): ?><?php echo (int) $s['task']->state === 1 ? '<span class="badge bg-success">Ενεργή</span>' : '<span class="badge bg-warning text-dark">Ανενεργή</span>'; ?> · επόμενη: <?php echo $e(Greetings::datetimeGr($s['task']->next_execution)); ?><?php else: ?><span class="badge bg-danger">Δεν υπάρχει</span><?php endif; ?></dd>

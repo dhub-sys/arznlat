@@ -54,8 +54,11 @@ CREATE TABLE IF NOT EXISTS `#__greetings_messages` (
   `scheduled` datetime NOT NULL,
   `claimed` datetime NULL,
   `sent` datetime NULL,
+  `provider_id` varchar(190) NULL,
+  `provider_status` varchar(20) NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `idx_ref` (`ref`),
+  KEY `idx_provider_id` (`provider_id`),
   KEY `idx_queue` (`status`,`scheduled`),
   KEY `idx_contact_id` (`contact_id`),
   KEY `idx_campaign_id` (`campaign_id`)
