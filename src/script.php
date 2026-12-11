@@ -24,6 +24,7 @@ class Pkg_GreetingsInstallerScript
             return true;
         }
         $db = Factory::getContainer()->get('DatabaseDriver');
+        $this->ensureTables($db);
         try {
             $q = (method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true))
                 ->update($db->quoteName('#__extensions'))->set($db->quoteName('enabled') . '=1')
@@ -35,6 +36,26 @@ class Pkg_GreetingsInstallerScript
         }
         $this->ensureTask($db);
         return true;
+    }
+
+    /** Runs the component's install SQL (CREATE TABLE IF NOT EXISTS) so no table is missing, whatever path the installer took. */
+    private function ensureTables($db): void
+    {
+        $file = JPATH_ADMINISTRATOR . '/components/com_greetings/sql/install.mysql.utf8mb4.sql';
+        if (!is_file($file)) {
+            return;
+        }
+        foreach ($db->splitSql((string) file_get_contents($file)) as $sql) {
+            $sql = trim($sql);
+            if ($sql === '') {
+                continue;
+            }
+            try {
+                $db->setQuery($sql)->execute();
+            } catch (\Throwable $e) {
+                Factory::getApplication()->enqueueMessage('Ευχές & Αποστολές: ' . $e->getMessage(), 'error');
+            }
+        }
     }
 
     /** One Scheduled Task of type greetings.run, every 5 minutes (created through com_scheduler's own model). */
