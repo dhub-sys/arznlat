@@ -7,7 +7,7 @@ use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 
 /**
- * Light text markup of the messages, {variables}, component parameters and bank accounts.
+ * Light text markup of the messages, {variables} and saving of the settings.
  * Taken over unchanged (in behaviour) from the Dashboard (com_supportplans) so that texts
  * written there look the same here.
  */
@@ -24,63 +24,53 @@ final class Markup
         return preg_replace('/[\x{0301}\x{0384}]/u', '', $text);
     }
 
-    /** Bank accounts of the settings: [['name' => …, 'iban' => …, 'beneficiary' => …], …]. */
-    public static function banks($params = null): array
-    {
-        $params = $params ?: ComponentHelper::getParams(Greetings::OPTION);
-        $banks = [];
-        $decoded = json_decode((string) $params->get('bank_accounts', ''), true);
-        foreach (is_array($decoded) ? $decoded : [] as $bank) {
-            $row = ['name' => trim((string) ($bank['name'] ?? '')), 'iban' => trim((string) ($bank['iban'] ?? '')), 'beneficiary' => trim((string) ($bank['beneficiary'] ?? ''))];
-            if (implode('', $row) !== '') {
-                $banks[] = $row;
-            }
-        }
-        return $banks;
-    }
-
     /** Replace {placeholders} in plain text. */
     public static function vars(string $text, array $vars): string
     {
         return preg_replace_callback('/\{([\p{L}\p{N}_]+)\}/u', static fn($m) => array_key_exists($m[1], $vars) ? (string) $vars[$m[1]] : $m[0], $text);
     }
 
-    /**
-     * Stores one value in the component parameters (#__extensions.params) and in the
-     * parameters already loaded for this request.
-     */
+    /** Stores one setting (see saveParams). */
     public static function saveParam(string $name, $value): void
     {
         self::saveParams([$name => $value]);
     }
 
-    /** Stores several values at once (one read and one write of #__extensions). */
+    /**
+     * Stores settings: the keys of the component Options (Greetings::COMPONENT_KEYS) in
+     * #__extensions.params, all the others in #__greetings_settings.
+     */
     public static function saveParams(array $values): void
     {
-        $db = Factory::getContainer()->get('DatabaseDriver');
-        $q = Greetings::query($db)->select([$db->quoteName('extension_id'), $db->quoteName('params')])->from($db->quoteName('#__extensions'))
-            ->where($db->quoteName('type') . '=' . $db->quote('component'))
-            ->where($db->quoteName('element') . '=' . $db->quote(Greetings::OPTION));
-        $row = $db->setQuery($q)->loadObject();
-        if (!$row) {
-            throw new \RuntimeException(Greetings::OPTION . ' not found');
-        }
-        $params = json_decode((string) $row->params, true);
-        $params = is_array($params) ? $params : [];
-        foreach ($values as $k => $v) {
-            $params[$k] = $v;
-        }
-        $q = Greetings::query($db)->update($db->quoteName('#__extensions'))
-            ->set($db->quoteName('params') . '=' . $db->quote(json_encode($params, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)))
-            ->where($db->quoteName('extension_id') . '=' . (int) $row->extension_id);
-        $db->setQuery($q)->execute();
-        try {
-            $loaded = ComponentHelper::getParams(Greetings::OPTION);
-            foreach ($values as $k => $v) {
-                $loaded->set($k, $v);
+        $component = array_intersect_key($values, array_flip(Greetings::COMPONENT_KEYS));
+        $own = array_diff_key($values, $component);
+        Store::set($own);
+        if ($component) {
+            $db = Factory::getContainer()->get('DatabaseDriver');
+            $q = Greetings::query($db)->select([$db->quoteName('extension_id'), $db->quoteName('params')])->from($db->quoteName('#__extensions'))
+                ->where($db->quoteName('type') . '=' . $db->quote('component'))
+                ->where($db->quoteName('element') . '=' . $db->quote(Greetings::OPTION));
+            $row = $db->setQuery($q)->loadObject();
+            if (!$row) {
+                throw new \RuntimeException(Greetings::OPTION . ' not found');
             }
-        } catch (\Throwable $e) {
+            $params = json_decode((string) $row->params, true);
+            $params = is_array($params) ? $params : [];
+            foreach ($component as $k => $v) {
+                $params[$k] = $v;
+            }
+            $db->setQuery(Greetings::query($db)->update($db->quoteName('#__extensions'))
+                ->set($db->quoteName('params') . '=' . $db->quote(json_encode($params, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)))
+                ->where($db->quoteName('extension_id') . '=' . (int) $row->extension_id))->execute();
+            try {
+                $loaded = ComponentHelper::getParams(Greetings::OPTION);
+                foreach ($component as $k => $v) {
+                    $loaded->set($k, $v);
+                }
+            } catch (\Throwable $e) {
+            }
         }
+        Greetings::remember($values);
     }
 
     /**

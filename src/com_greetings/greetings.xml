@@ -5,7 +5,7 @@
     <creationDate>2026-12</creationDate>
     <copyright>(C) 2026 Dazzlink</copyright>
     <license>GPL-2.0-or-later</license>
-    <version>1.1.0</version>
+    <version>1.2.0</version>
     <description>COM_GREETINGS_XML_DESCRIPTION</description>
     <namespace path="src">Dazzlink\Component\Greetings</namespace>
 
@@ -43,6 +43,7 @@
             <menu link="option=com_greetings&amp;view=contacts">COM_GREETINGS_MENU_CONTACTS</menu>
             <menu link="option=com_greetings&amp;view=messages">COM_GREETINGS_MENU_MESSAGES</menu>
             <menu link="option=com_greetings&amp;view=settings">COM_GREETINGS_MENU_SETTINGS</menu>
+            <menu link="option=com_config&amp;view=component&amp;component=com_greetings">COM_GREETINGS_MENU_OPTIONS</menu>
         </submenu>
         <files folder="admin">
             <filename>access.xml</filename>

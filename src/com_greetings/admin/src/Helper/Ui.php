@@ -46,6 +46,12 @@ final class Ui
         return '<span class="badge bg-' . ($map[$status] ?? 'secondary') . '">' . self::e($labels[$status] ?? $status) . '</span>';
     }
 
+    /** Joomla's Options of the component (connection, sender, scheduling), back here after saving. */
+    public static function optionsUrl(): string
+    {
+        return Route::_('index.php?option=com_config&view=component&component=' . Greetings::OPTION . '&return=' . base64_encode('index.php?option=' . Greetings::OPTION . '&view=dashboard'));
+    }
+
     /** State reported by the Brevo webhook (delivered, opened, bounced …). */
     public static function provider($status): string
     {
@@ -83,7 +89,6 @@ final class Ui
             '{greeting}' => 'προσφώνηση (της επαφής ή η γενική)',
             '{client_name}' => 'όνομα', '{client_company}' => 'εταιρεία', '{client_email}' => 'email',
             '{company}' => 'η επωνυμία σας',
-            '{banks}' => 'τραπεζικοί λογαριασμοί (σε δική του γραμμή)',
         ];
         $html = '<div class="form-text">Μεταβλητές: ';
         foreach ($vars as $k => $l) {

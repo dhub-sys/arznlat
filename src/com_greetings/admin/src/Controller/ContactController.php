@@ -322,7 +322,7 @@ class ContactController extends AbstractTaskController
         $this->go('view=contacts');
     }
 
-    /** Sender, name day message, banner colours, branding and bank accounts of the Dashboard. */
+    /** Sender, name day message, banner colours and branding of the Dashboard. */
     private function copyDashboardSettings(): void
     {
         $db = $this->db();
@@ -343,7 +343,7 @@ class ContactController extends AbstractTaskController
             'notify_timezone' => 'timezone', 'notify_send_time' => 'send_time', 'notify_batch_size' => 'batch_size',
             'notify_font' => 'font', 'notify_font_outlook' => 'font_outlook', 'notify_footer' => 'footer', 'notify_email_logo' => 'email_logo',
             'brand_name' => 'brand_name', 'brand_address' => 'brand_address', 'brand_phone' => 'brand_phone', 'brand_email' => 'brand_email',
-            'brand_website' => 'brand_website', 'accent_color' => 'accent_color', 'secondary_color' => 'secondary_color', 'bank_accounts' => 'bank_accounts',
+            'brand_website' => 'brand_website', 'accent_color' => 'accent_color', 'secondary_color' => 'secondary_color',
         ];
         $values = [];
         foreach ($map as $from => $to) {
@@ -353,16 +353,7 @@ class ContactController extends AbstractTaskController
         foreach (['from_name' => 'notify_from_name', 'from_email' => 'notify_from_email', 'reply_to' => 'notify_reply_to'] as $to => $from) {
             if (trim((string) ($values[$to] ?? '')) === '' && trim((string) ($p[$from] ?? '')) !== '') $values[$to] = $p[$from];
         }
-        // Older Dashboard versions kept up to three banks in separate fields.
-        if (trim((string) ($values['bank_accounts'] ?? '')) === '') {
-            $banks = [];
-            for ($i = 1; $i <= 3; $i++) {
-                $row = ['name' => (string) ($p['bank_' . $i . '_name'] ?? ''), 'iban' => (string) ($p['bank_' . $i . '_iban'] ?? ''), 'beneficiary' => (string) ($p['bank_' . $i . '_beneficiary'] ?? '')];
-                if (trim(implode('', $row)) !== '') $banks[] = $row;
-            }
-            if ($banks) $values['bank_accounts'] = json_encode($banks, JSON_UNESCAPED_UNICODE);
-        }
         Markup::saveParams($values);
-        $this->msg('Αντιγράφηκαν ' . count($values) . ' ρυθμίσεις από το Dashboard (αποστολέας, ευχές, χρώματα, επωνυμία, τράπεζες).');
+        $this->msg('Αντιγράφηκαν ' . count($values) . ' ρυθμίσεις από το Dashboard (αποστολέας, ευχές, χρώματα, επωνυμία).');
     }
 }

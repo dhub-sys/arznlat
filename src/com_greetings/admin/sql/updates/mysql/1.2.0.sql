@@ -1,0 +1,1 @@
+-- 1.2.0: #__greetings_settings (message settings) is created, and filled from the component parameters, by the package installer.

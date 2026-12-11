@@ -70,7 +70,7 @@ $f = $this->filters;
   <div class="card"><div class="card-header"><h2>Μεταφορά από το Dashboard</h2></div><div class="card-body">
    <p>Βρέθηκε εγκατάσταση του Dashboard (com_supportplans). Οι πελάτες του γίνονται επαφές εδώ, με προσφώνηση, ονομαστική εορτή, γλώσσα και διαγραφή από ενημερώσεις. Οι ενεργές υπηρεσίες τους γίνονται ομάδες (π.χ. «Web Hosting»), ώστε να στέλνετε σε όσους έχουν συγκεκριμένη υπηρεσία.</p>
    <form method="post" action="<?php echo $e(Ui::url('', false)); ?>" onsubmit="return confirm('Μεταφορά των πελατών του Dashboard; Οι υπάρχουσες επαφές με ίδιο email συμπληρώνονται, δεν διπλασιάζονται.');">
-    <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="with_settings" value="1" id="gr-with-settings" checked><label class="form-check-label" for="gr-with-settings">Αντιγραφή και των ρυθμίσεων ευχών (αποστολέας, μήνυμα εορτής, χρώματα, επωνυμία, τράπεζες)</label></div>
+    <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="with_settings" value="1" id="gr-with-settings" checked><label class="form-check-label" for="gr-with-settings">Αντιγραφή και των ρυθμίσεων ευχών (αποστολέας, μήνυμα εορτής, χρώματα, επωνυμία)</label></div>
     <button class="btn btn-outline-primary" type="submit" name="task" value="contact.importDashboard">Μεταφορά από Dashboard</button>
     <?php echo HTMLHelper::_('form.token'); ?>
    </form>

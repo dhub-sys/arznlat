@@ -1,6 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
 <config>
-    <!-- The settings of the component are edited in its own "Ρυθμίσεις" screen; here only the permissions. -->
+    <!--
+        Settings of the component: e-mail connection (Brevo), sender and scheduling.
+        The message settings (texts, name day wishes, appearance) are in the component's own
+        «Ρυθμίσεις μηνυμάτων» screen and are stored apart (#__greetings_settings).
+    -->
+    <fieldset name="connection" label="Σύνδεση email (Brevo)" addfieldprefix="Dazzlink\Component\Greetings\Administrator\Field">
+        <field name="connection_status" type="greetingsconnection" label="Κατάσταση" />
+        <field name="mail_transport" type="list" default="joomla" label="Αποστολή μέσω"
+            description="Brevo: καλύτερη παράδοση, στατιστικά και αυτόματος χειρισμός bounces. Joomla: οι ρυθμίσεις email της Γενικής Διαμόρφωσης.">
+            <option value="joomla">Joomla (Γενική Διαμόρφωση)</option>
+            <option value="brevo_api">Brevo – API (συνιστάται)</option>
+            <option value="smtp">SMTP (π.χ. Brevo SMTP relay)</option>
+        </field>
+
+        <field name="brevo_api_note" type="note" class="alert alert-info" showon="mail_transport:brevo_api"
+            label="Πώς συνδέω το Brevo"
+            description="1. Μπείτε στο app.brevo.com → (όνομα λογαριασμού, πάνω δεξιά) → SMTP &amp; API → καρτέλα «API Keys» → «Generate a new API key».&lt;br&gt;2. Επικολλήστε το κλειδί (ξεκινά με xkeysib-) παρακάτω και πατήστε «Αποθήκευση».&lt;br&gt;3. Στον Πίνακα ελέγχου του component πατήστε «Έλεγχος σύνδεσης», «Δοκιμαστικό» και «Δημιουργία webhook».&lt;br&gt;Το «Email αποστολέα» (καρτέλα Αποστολέας) πρέπει να είναι επιβεβαιωμένο στο Brevo (Senders, Domains &amp; Dedicated IPs)." />
+        <field name="brevo_api_key" type="password" label="Κλειδί API Brevo (v3)" hint="xkeysib-…" autocomplete="new-password" filter="trim"
+            showon="mail_transport:brevo_api" />
+
+        <field name="smtp_note" type="note" class="alert alert-info" showon="mail_transport:smtp"
+            label="Brevo μέσω SMTP"
+            description="app.brevo.com → SMTP &amp; API → καρτέλα «SMTP»: server smtp-relay.brevo.com, θύρα 587, το «Login» ως χρήστης και ένα SMTP key (Generate a new SMTP key) ως κωδικός – όχι ο κωδικός του λογαριασμού σας." />
+        <field name="smtp_host" type="text" default="smtp-relay.brevo.com" label="SMTP server" showon="mail_transport:smtp" filter="trim" />
+        <field name="smtp_port" type="number" default="587" min="1" max="65535" label="Θύρα" showon="mail_transport:smtp" filter="integer" />
+        <field name="smtp_secure" type="list" default="tls" label="Κρυπτογράφηση" showon="mail_transport:smtp">
+            <option value="tls">STARTTLS (θύρα 587 / 2525)</option>
+            <option value="ssl">SSL/TLS (θύρα 465)</option>
+            <option value="none">Καμία</option>
+        </field>
+        <field name="smtp_user" type="text" label="Χρήστης (Login)" hint="π.χ. 8a1b2c001@smtp-brevo.com" showon="mail_transport:smtp" filter="trim" autocomplete="off" />
+        <field name="smtp_pass" type="password" label="Κωδικός (SMTP key)" hint="xsmtpsib-…" showon="mail_transport:smtp" autocomplete="new-password" filter="raw" />
+
+        <field name="brevo_tags" type="text" default="greetings" label="Ετικέτες Brevo (tags)" showon="mail_transport!:joomla" filter="string"
+            description="Χωρισμένες με κόμμα. Προστίθεται αυτόματα και το είδος του μηνύματος (campaign / greeting / test)." />
+        <field name="brevo_sandbox" type="radio" layout="joomla.form.field.radio.switcher" default="0" label="Δοκιμαστική λειτουργία (sandbox)"
+            description="Το Brevo ελέγχει τα μηνύματα αλλά ΔΕΝ τα παραδίδει. Μόνο για δοκιμές." showon="mail_transport!:joomla" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="brevo_sync_unsubscribes" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Spam / διαγραφή στο Brevo ⇒ διαγραφή επαφής από τις ενημερώσεις"
+            showon="mail_transport!:joomla" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="brevo_deactivate_bounces" type="radio" layout="joomla.form.field.radio.switcher" default="1" label="Hard bounce / μη έγκυρο email ⇒ ανενεργή επαφή"
+            showon="mail_transport!:joomla" filter="integer">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="webhook_url" type="greetingswebhook" label="Webhook Brevo" showon="mail_transport!:joomla" />
+    </fieldset>
+
+    <fieldset name="sender" label="Αποστολέας">
+        <field name="from_name" type="text" label="Όνομα αποστολέα" filter="string" description="Κενό = η επωνυμία των ρυθμίσεων μηνυμάτων ή το όνομα της Γενικής Διαμόρφωσης." />
+        <field name="from_email" type="email" label="Email αποστολέα" validate="email" filter="trim"
+            description="Κενό = το email της Γενικής Διαμόρφωσης. Με Brevo πρέπει να είναι επιβεβαιωμένος αποστολέας ή να ανήκει σε πιστοποιημένο domain." />
+        <field name="reply_to" type="email" label="Απαντήσεις (Reply-To)" validate="email" filter="trim" />
+        <field name="archive_email" type="email" label="Κεντρικό αρχείο (κρυφή κοινοποίηση)" validate="email" filter="trim"
+            description="Κρυφό αντίγραφο κάθε μηνύματος προς τις επαφές (όχι των δοκιμαστικών)." />
+    </fieldset>
+
+    <fieldset name="sending" label="Χρονοπρογραμματισμός">
+        <field name="send_time" type="text" default="09:30" label="Ώρα αποστολής ευχών" hint="ΩΩ:ΛΛ" pattern="^([01]?\d|2[0-3]):[0-5]\d$" filter="string"
+            description="Ώρα αποστολής των ευχών ονομαστικής εορτής. Κενό = οποιαδήποτε ώρα. Οι προγραμματισμένες αποστολές έχουν τη δική τους ώρα." />
+        <field name="timezone" type="timezone" label="Ζώνη ώρας" default="">
+            <option value="">Της Γενικής Διαμόρφωσης του Joomla</option>
+        </field>
+        <field name="batch_size" type="number" default="20" min="1" max="200" label="Μηνύματα ανά εκτέλεση" filter="integer"
+            description="Πόσα email στέλνει κάθε εκτέλεση της χρονοπρογραμματισμένης εργασίας (κάθε 5 λεπτά)." />
+    </fieldset>
+
     <fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL" description="JCONFIG_PERMISSIONS_DESC">
         <field name="rules" type="rules" label="JCONFIG_PERMISSIONS_LABEL" validate="rules" filter="rules" component="com_greetings" section="component" />
     </fieldset>

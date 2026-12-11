@@ -7,6 +7,7 @@ use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Mail\MailerFactoryInterface;
 use Joomla\CMS\Uri\Uri;
+use Joomla\Registry\Registry;
 
 /**
  * Ευχές & Αποστολές: contacts, greeting campaigns (with ready-made templates), automatic
@@ -59,8 +60,6 @@ final class Greetings
             'greeting' => 'Αγαπητέ/ή πελάτη',
             // Sending.
             'timezone' => '', 'send_time' => '09:30', 'batch_size' => 20,
-            // Bank accounts for {banks} (JSON list).
-            'bank_accounts' => '',
             // Name day wishes: sent on the contact's name day, at the send time.
             'nameday_enabled' => 1,
             'nameday_subject' => '🎉 Χρόνια πολλά!',
@@ -89,14 +88,51 @@ final class Greetings
     /** Fixed texts of the messages: Greek => English. */
     private const TR = [
         'Διαγραφή από τις ενημερώσεις' => 'Unsubscribe from updates',
-        'Τραπεζικοί λογαριασμοί' => 'Bank accounts',
         'Χρόνια Πολλά!' => 'Happy Name Day!', 'Χαρούμενη γιορτή, γεμάτη χαμόγελα! 🌟' => 'A joyful celebration full of smiles! 🌟',
         '🌸 Υγεία' => '🌸 Health', '💛 Χαρά' => '💛 Joy', '❤️ Αγάπη' => '❤️ Love', '⭐ Επιτυχία' => '⭐ Success',
     ];
 
-    public static function params()
+    /**
+     * Settings of the component (Joomla's «Επιλογές»: connection, sender, scheduling) live in
+     * #__extensions.params; everything else (message texts, appearance, internal state) lives in
+     * #__greetings_settings, so that saving the Options never wipes it.
+     */
+    public const COMPONENT_KEYS = [
+        'mail_transport', 'brevo_api_key', 'brevo_tags', 'brevo_sandbox', 'brevo_sync_unsubscribes', 'brevo_deactivate_bounces',
+        'smtp_host', 'smtp_port', 'smtp_secure', 'smtp_user', 'smtp_pass',
+        'from_name', 'from_email', 'reply_to', 'archive_email',
+        'timezone', 'send_time', 'batch_size',
+    ];
+
+    private static ?Registry $params = null;
+
+    /** All settings: the component Options and the message settings together. */
+    public static function params(): Registry
     {
-        return ComponentHelper::getParams(self::OPTION);
+        if (self::$params === null) {
+            $component = ComponentHelper::getParams(self::OPTION)->toArray();
+            $merged = new Registry();
+            // Before 1.2.0 everything was in the component parameters: still read as fallback.
+            foreach ($component as $k => $v) {
+                $merged->set($k, $v);
+            }
+            foreach (Store::all() as $k => $v) {
+                if (!in_array($k, self::COMPONENT_KEYS, true)) {
+                    $merged->set($k, $v);
+                }
+            }
+            self::$params = $merged;
+        }
+        return self::$params;
+    }
+
+    /** Values just saved (this request). */
+    public static function remember(array $values): void
+    {
+        $p = self::params();
+        foreach ($values as $k => $v) {
+            $p->set($k, $v);
+        }
     }
 
     /**
@@ -739,9 +775,7 @@ final class Greetings
         $html = '<!DOCTYPE html><html lang="' . (self::en() ? 'en' : 'el') . '" xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office"><head><meta charset="UTF-8">'
             . '<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting">' . $webFont
             . '<style>body,td,th,p,li,a,span,strong{font-family:' . $stack . '}a{color:' . $accent . '}'
-            . '@media only screen and (max-width:520px){.gr-n-bank td{display:block!important;width:auto!important;border-top:0!important;padding:1px 12px!important}'
-            . '.gr-n-bank td.gr-n-bank-name{border-top:1px solid #eef0f4!important;padding-top:9px!important}.gr-n-bank td.gr-n-bank-ben{padding-bottom:9px!important}}'
-            . '@media only screen and (max-width:380px){.gr-n-outer{padding:12px 4px!important}.gr-n-body{padding:20px 14px!important}.gr-n-bank td.gr-n-bank-iban,.gr-n-bank td.gr-n-bank-iban p{font-size:11.5px!important}}</style>'
+            . '@media only screen and (max-width:380px){.gr-n-outer{padding:12px 4px!important}.gr-n-body{padding:20px 14px!important}}</style>'
             . '<!--[if mso]><style>body,table,td,th,p,li,a,span,strong{font-family:' . self::outlookFontStack() . '!important}table{border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt}.MsoNormal{margin:0}'
             . '.gr-n-cell{margin:0!important;mso-margin-top-alt:0!important;mso-margin-bottom-alt:0!important}</style>'
             . '<noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->'
@@ -769,46 +803,6 @@ final class Greetings
         return trim(preg_replace("/\n{3,}/", "\n\n", $text));
     }
 
-    /**
-     * Bank accounts of the settings ({banks}). Wide screens: one line per bank; phones (≤ 520px):
-     * bank, IBAN and beneficiary on separate lines, so that the IBAN fits on one line.
-     */
-    public static function banksTable(): string
-    {
-        $banks = Markup::banks();
-        if (!$banks) {
-            return '';
-        }
-        $b = self::brandColors();
-        $cell = 'padding:7px 10px;font-size:13px;line-height:18px;mso-line-height-rule:exactly;border-top:1px solid #eef0f4;text-align:left;vertical-align:top;';
-        $html = '<table class="gr-n-data gr-n-bank" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:separate;border-spacing:0;margin:14px 0;border:1px solid #e4e7ec;border-radius:8px;overflow:hidden;">'
-            . '<tr><td colspan="3" style="background:' . $b['accent'] . ';color:' . $b['secondary'] . ';font-weight:700;text-align:left;padding:7px 10px;font-size:13px;line-height:18px;mso-line-height-rule:exactly;">' . self::t('Τραπεζικοί λογαριασμοί') . '</td></tr>';
-        foreach ($banks as $row) {
-            $html .= '<tr>'
-                . '<td class="gr-n-bank-name" style="' . $cell . 'font-weight:700;">' . self::e(Markup::upperGr((string) $row['name'])) . '</td>'
-                . '<td class="gr-n-bank-iban" style="' . $cell . 'white-space:nowrap;font-family:Consolas,Menlo,monospace;">' . self::ibanHtml($row['iban']) . '</td>'
-                . '<td class="gr-n-bank-ben" style="' . $cell . 'color:#475467;">' . self::e($row['beneficiary']) . '</td>'
-                . '</tr>';
-        }
-        return $html . '</table>';
-    }
-
-    /** IBAN in groups of four characters, alternately bold, so that it is easy to read and copy. */
-    public static function ibanHtml(string $iban): string
-    {
-        $compact = strtoupper(preg_replace('/\s+/', '', $iban));
-        if ($compact === '') {
-            return '';
-        }
-        $out = [];
-        foreach (str_split($compact, 4) as $i => $group) {
-            $out[] = $i % 2 === 0 ? '<strong>' . self::e($group) . '</strong>' : '<span style="color:#475467;">' . self::e($group) . '</span>';
-        }
-        return implode(' ', $out);
-    }
-
-    /* ================================================================ campaigns */
-
     /** [subject, html, unsubscribe url]; $contact->id 0 = preview with the administrator's details. */
     public static function buildCampaign(object $campaign, object $contact): array
     {
@@ -835,7 +829,7 @@ final class Greetings
         $photo = self::absUrl((string) ($campaign->card_image ?? ''));
         // {photo} places the photo inside the text; without it, it goes on top, full width.
         $inline = $photo !== '' && strpos((string) $campaign->body, '{photo}') !== false;
-        $html = self::renderText((string) $campaign->body, $vars, ['banks' => self::banksTable(), 'photo' => $inline ? self::photoBlock($photo) : '']);
+        $html = self::renderText((string) $campaign->body, $vars, ['banks' => '', 'photo' => $inline ? self::photoBlock($photo) : '']);
         return [self::subject((string) $campaign->subject, $vars), self::wrap($html, $unsub, $inline ? '' : $photo), (int) $contact->id > 0 ? $unsub : ''];
     }
 
@@ -1052,7 +1046,7 @@ final class Greetings
         try {
             $vars = self::contactVars($contact);
             $unsub = (int) $contact->id > 0 ? self::unsubscribeUrl($contact) : self::siteRoot() . '#';
-            $html = self::renderText((string) self::setting('nameday_body'), $vars, ['banner' => self::namedayBanner(), 'banks' => self::banksTable()]);
+            $html = self::renderText((string) self::setting('nameday_body'), $vars, ['banner' => self::namedayBanner(), 'banks' => '']);
             return [self::subject((string) self::setting('nameday_subject'), $vars), self::wrap($html, $unsub, self::absUrl((string) self::setting('nameday_image'))), (int) $contact->id > 0 ? $unsub : ''];
         } finally {
             self::useLang($prev);

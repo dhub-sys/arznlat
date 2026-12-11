@@ -16,7 +16,7 @@ class HtmlView extends BaseHtmlView
 
     public const TITLES = [
         'dashboard' => 'Επισκόπηση', 'contacts' => 'Επαφές', 'contact' => 'Επαφή', 'campaigns' => 'Αποστολές', 'campaign' => 'Αποστολή',
-        'namedays' => 'Ονομαστικές εορτές', 'messages' => 'Ιστορικό μηνυμάτων', 'message' => 'Μήνυμα', 'settings' => 'Ρυθμίσεις',
+        'namedays' => 'Ονομαστικές εορτές', 'messages' => 'Ιστορικό μηνυμάτων', 'message' => 'Μήνυμα', 'settings' => 'Ρυθμίσεις μηνυμάτων',
     ];
 
     public array $rows = [];

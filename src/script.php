@@ -26,6 +26,7 @@ class Pkg_GreetingsInstallerScript
         $db = Factory::getContainer()->get('DatabaseDriver');
         $this->ensureTables($db);
         $this->ensureColumns($db);
+        $this->moveMessageSettings($db);
         try {
             $q = (method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true))
                 ->update($db->quoteName('#__extensions'))->set($db->quoteName('enabled') . '=1')
@@ -84,6 +85,52 @@ class Pkg_GreetingsInstallerScript
                     Factory::getApplication()->enqueueMessage('Ευχές & Αποστολές: ' . $e->getMessage(), 'error');
                 }
             }
+        }
+    }
+
+    /** Keys of the component Options (the same list as Greetings::COMPONENT_KEYS). */
+    private const COMPONENT_KEYS = [
+        'mail_transport', 'brevo_api_key', 'brevo_tags', 'brevo_sandbox', 'brevo_sync_unsubscribes', 'brevo_deactivate_bounces',
+        'smtp_host', 'smtp_port', 'smtp_secure', 'smtp_user', 'smtp_pass',
+        'from_name', 'from_email', 'reply_to', 'archive_email',
+        'timezone', 'send_time', 'batch_size',
+    ];
+
+    /**
+     * 1.2.0: the message settings move from the component parameters to #__greetings_settings
+     * (saving the Options would otherwise wipe them). Bank accounts are dropped.
+     */
+    private function moveMessageSettings($db): void
+    {
+        try {
+            $q = (method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true))
+                ->select([$db->quoteName('extension_id'), $db->quoteName('params')])->from($db->quoteName('#__extensions'))
+                ->where($db->quoteName('type') . '=' . $db->quote('component'))->where($db->quoteName('element') . '=' . $db->quote('com_greetings'));
+            $row = $db->setQuery($q)->loadObject();
+            if (!$row) {
+                return;
+            }
+            $params = json_decode((string) $row->params, true);
+            if (!is_array($params)) {
+                return;
+            }
+            $keep = [];
+            foreach ($params as $k => $v) {
+                if (in_array($k, self::COMPONENT_KEYS, true) || $k === 'rules') {
+                    $keep[$k] = $v;
+                } elseif (!preg_match('/^bank_/', (string) $k)) {
+                    // INSERT IGNORE: a value already moved is not overwritten.
+                    $db->setQuery('INSERT IGNORE INTO ' . $db->quoteName('#__greetings_settings') . ' (' . $db->quoteName('name') . ',' . $db->quoteName('value') . ') VALUES ('
+                        . $db->quote((string) $k) . ',' . $db->quote(json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) . ')')->execute();
+                }
+            }
+            $q = (method_exists($db, 'createQuery') ? $db->createQuery() : $db->getQuery(true))
+                ->update($db->quoteName('#__extensions'))
+                ->set($db->quoteName('params') . '=' . $db->quote(json_encode((object) $keep, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)))
+                ->where($db->quoteName('extension_id') . '=' . (int) $row->extension_id);
+            $db->setQuery($q)->execute();
+        } catch (\Throwable $e) {
+            Factory::getApplication()->enqueueMessage('Ευχές & Αποστολές: ' . $e->getMessage(), 'error');
         }
     }
 

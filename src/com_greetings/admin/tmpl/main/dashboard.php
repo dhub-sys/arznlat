@@ -1,6 +1,7 @@
 <?php
 \defined('_JEXEC') or die;
 
+use Dazzlink\Component\Greetings\Administrator\Helper\Brevo;
 use Dazzlink\Component\Greetings\Administrator\Helper\Greetings;
 use Dazzlink\Component\Greetings\Administrator\Helper\Ui;
 
@@ -11,6 +12,9 @@ $s = $this->scheduler;
 $today = Greetings::today();
 [$fromName, $fromEmail] = Greetings::senderOf();
 $lastRun = (string) Greetings::params()->get('last_run', '');
+$transport = Brevo::transport();
+$checked = json_decode((string) Greetings::params()->get('brevo_checked', ''), true);
+$hasKey = Brevo::apiKey() !== '';
 ?>
 <div class="gr-app">
 <?php echo $this->loadTemplate('nav'); ?>
@@ -37,7 +41,7 @@ $lastRun = (string) Greetings::params()->get('last_run', '');
   <div class="card">
    <div class="card-header d-flex justify-content-between align-items-center"><h2>Ονομαστικές εορτές — επόμενες 30 ημέρες</h2><a href="<?php echo Ui::url('view=namedays'); ?>">Όλες</a></div>
    <div class="card-body">
-    <?php if (!(int) Greetings::setting('nameday_enabled')): ?><div class="alert alert-info mb-3">Η αυτόματη αποστολή ευχών είναι απενεργοποιημένη (Ρυθμίσεις).</div><?php endif; ?>
+    <?php if (!(int) Greetings::setting('nameday_enabled')): ?><div class="alert alert-info mb-3">Η αυτόματη αποστολή ευχών είναι απενεργοποιημένη (Ρυθμίσεις μηνυμάτων).</div><?php endif; ?>
     <?php if (!$this->namedays): ?><p class="text-muted mb-0">Κανείς δεν γιορτάζει τις επόμενες 30 ημέρες. Η εορτή ορίζεται στην καρτέλα κάθε επαφής.</p>
     <?php else: ?>
     <table class="table table-sm mb-0"><tbody>
@@ -67,12 +71,35 @@ $lastRun = (string) Greetings::params()->get('last_run', '');
   </div>
  </div>
  <div class="col-lg-5">
+  <div class="card" id="gr-connection">
+   <div class="card-header d-flex justify-content-between align-items-center"><h2>Σύνδεση email</h2>
+    <?php if ($this->canAdmin): ?><a href="<?php echo $e(Ui::optionsUrl()); ?>">Ρυθμίσεις σύνδεσης</a><?php endif; ?></div>
+   <div class="card-body">
+    <dl class="gr-meta">
+     <dt>Αποστολή μέσω</dt><dd><b><?php echo $e(Brevo::TRANSPORTS[$transport]); ?></b><?php if ((int) Greetings::setting('brevo_sandbox') === 1 && $transport !== 'joomla'): ?> <span class="badge bg-warning text-dark">sandbox – δεν παραδίδονται</span><?php endif; ?></dd>
+     <?php if ($transport === 'brevo_api'): ?><dt>Κλειδί API</dt><dd><?php echo $hasKey ? '<code>' . $e(Brevo::masked(Brevo::apiKey())) . '</code>' : '<span class="badge bg-danger">Δεν έχει οριστεί</span>'; ?></dd><?php endif; ?>
+     <?php if ($transport === 'smtp'): ?><dt>SMTP</dt><dd><?php echo $e(Greetings::setting('smtp_host') . ':' . (int) Greetings::setting('smtp_port')); ?></dd><?php endif; ?>
+     <dt>Αποστολέας</dt><dd><?php echo $e($fromName . ' <' . $fromEmail . '>'); ?></dd>
+    </dl>
+    <?php if ($transport === 'joomla'): ?>
+    <div class="alert alert-info">Τα email φεύγουν με τις ρυθμίσεις της Γενικής Διαμόρφωσης του Joomla.
+     <?php if ($this->canAdmin): ?><br><b>Για σύνδεση με Brevo:</b> <a href="<?php echo $e(Ui::optionsUrl()); ?>">Σύνδεση &amp; Επιλογές</a> → «Αποστολή μέσω: Brevo – API» → επικολλήστε το κλειδί API → Αποθήκευση.<?php endif; ?></div>
+    <?php elseif ($transport === 'brevo_api' && is_array($checked) && !empty($checked['lines'])): ?>
+    <div class="alert alert-<?php echo !empty($checked['ok']) ? 'success' : 'warning'; ?> small">Τελευταίος έλεγχος (<?php echo $e(Greetings::datetimeGr((string) $checked['at'])); ?>):<br><?php echo implode('<br>', array_map($e, (array) $checked['lines'])); ?></div>
+    <?php endif; ?>
+    <?php if ($this->canAdmin): ?>
+    <div class="gr-actions">
+     <?php if ($transport !== 'joomla'): ?><?php echo Ui::button('connection.check', [], 'Έλεγχος σύνδεσης', '', 'btn btn-outline-primary btn-sm'); ?><?php endif; ?>
+     <?php echo Ui::button('connection.test', [], 'Δοκιμαστικό στο email μου', '', 'btn btn-outline-secondary btn-sm'); ?>
+     <?php if ($transport !== 'joomla' && $hasKey): ?><?php echo Ui::button('connection.webhook', [], 'Δημιουργία webhook στο Brevo', 'Να καταχωρηθεί το webhook αυτού του site στον λογαριασμό Brevo;', 'btn btn-outline-secondary btn-sm'); ?><?php endif; ?>
+    </div>
+    <?php endif; ?>
+   </div>
+  </div>
   <div class="card">
    <div class="card-header"><h2>Αυτόματη αποστολή</h2></div>
    <div class="card-body">
     <dl class="gr-meta">
-     <dt>Αποστολέας</dt><dd><?php echo $e($fromName . ' <' . $fromEmail . '>'); ?></dd>
-     <dt>Αποστολή μέσω</dt><dd><?php echo $e(\Dazzlink\Component\Greetings\Administrator\Helper\Brevo::TRANSPORTS[\Dazzlink\Component\Greetings\Administrator\Helper\Brevo::transport()]); ?><?php if ((int) Greetings::setting('brevo_sandbox') === 1 && \Dazzlink\Component\Greetings\Administrator\Helper\Brevo::transport() !== 'joomla'): ?> <span class="badge bg-warning text-dark">sandbox – δεν παραδίδονται</span><?php endif; ?></dd>
      <dt>Ώρα ευχών</dt><dd><?php echo Greetings::sendTimeLabel() !== '' ? $e(Greetings::sendTimeLabel()) . ' (' . $e(Greetings::tz()->getName()) . ')' : 'οποιαδήποτε ώρα'; ?></dd>
      <dt>Ανά εκτέλεση</dt><dd><?php echo (int) Greetings::setting('batch_size'); ?> μηνύματα</dd>
      <dt>Εργασία</dt><dd><?php if ($s['task']): ?><?php echo (int) $s['task']->state === 1 ? '<span class="badge bg-success">Ενεργή</span>' : '<span class="badge bg-warning text-dark">Ανενεργή</span>'; ?> · επόμενη: <?php echo $e(Greetings::datetimeGr($s['task']->next_execution)); ?><?php else: ?><span class="badge bg-danger">Δεν υπάρχει</span><?php endif; ?></dd>

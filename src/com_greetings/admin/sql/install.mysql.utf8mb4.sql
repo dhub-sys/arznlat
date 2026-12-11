@@ -63,3 +63,9 @@ CREATE TABLE IF NOT EXISTS `#__greetings_messages` (
   KEY `idx_contact_id` (`contact_id`),
   KEY `idx_campaign_id` (`campaign_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `#__greetings_settings` (
+  `name` varchar(100) NOT NULL,
+  `value` mediumtext NULL,
+  PRIMARY KEY (`name`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
