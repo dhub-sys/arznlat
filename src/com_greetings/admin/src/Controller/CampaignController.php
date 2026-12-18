@@ -18,6 +18,11 @@ class CampaignController extends AbstractTaskController
         $this->saveAs('test');
     }
 
+    public function preview(): void
+    {
+        $this->saveAs('preview');
+    }
+
     public function schedule(): void
     {
         $this->saveAs('schedule');
@@ -112,6 +117,10 @@ class CampaignController extends AbstractTaskController
                     $this->msg($n . ' μηνύματα μπήκαν σε ουρά· ' . $sent . ' εστάλησαν ήδη, τα υπόλοιπα αποστέλλονται σταδιακά από τη χρονοπρογραμματισμένη εργασία.');
                 }
             }
+        } elseif ($do === 'preview') {
+            $this->msg('Η αποστολή αποθηκεύτηκε. Δείτε παρακάτω πώς θα τη λάβει κάθε παραλήπτης.');
+            $this->go('view=campaign&id=' . $id . '#gr-preview');
+            return;
         } else {
             $this->msg('Η αποστολή αποθηκεύτηκε ως πρόχειρη.');
         }

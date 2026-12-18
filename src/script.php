@@ -64,9 +64,8 @@ class Pkg_GreetingsInstallerScript
     private function ensureColumns($db): void
     {
         $add = [
-            '#__greetings_messages' => [
-                'provider_id' => 'ADD COLUMN `provider_id` varchar(190) NULL, ADD KEY `idx_provider_id` (`provider_id`)',
-                'provider_status' => 'ADD COLUMN `provider_status` varchar(20) NULL',
+            '#__greetings_contacts' => [
+                'greeting_emails' => "ADD COLUMN `greeting_emails` varchar(1000) NOT NULL DEFAULT '' AFTER `group_names`",
             ],
         ];
         foreach ($add as $table => $columns) {
@@ -90,15 +89,13 @@ class Pkg_GreetingsInstallerScript
 
     /** Keys of the component Options (the same list as Greetings::COMPONENT_KEYS). */
     private const COMPONENT_KEYS = [
-        'mail_transport', 'brevo_api_key', 'brevo_tags', 'brevo_sandbox', 'brevo_sync_unsubscribes', 'brevo_deactivate_bounces',
-        'smtp_host', 'smtp_port', 'smtp_secure', 'smtp_user', 'smtp_pass',
         'from_name', 'from_email', 'reply_to', 'archive_email',
-        'timezone', 'send_time', 'batch_size',
+        'timezone', 'send_time', 'batch_size', 'bulk_rate_count', 'bulk_rate_minutes',
     ];
 
     /**
      * 1.2.0: the message settings move from the component parameters to #__greetings_settings
-     * (saving the Options would otherwise wipe them). Bank accounts are dropped.
+     * (saving the Options would otherwise wipe them). Bank accounts and the Brevo/SMTP settings of 1.1–1.2 are dropped.
      */
     private function moveMessageSettings($db): void
     {
@@ -118,7 +115,7 @@ class Pkg_GreetingsInstallerScript
             foreach ($params as $k => $v) {
                 if (in_array($k, self::COMPONENT_KEYS, true) || $k === 'rules') {
                     $keep[$k] = $v;
-                } elseif (!preg_match('/^bank_/', (string) $k)) {
+                } elseif (!preg_match('/^(bank_|brevo_|smtp_|mail_transport|connection_status|webhook_url)/', (string) $k)) {
                     // INSERT IGNORE: a value already moved is not overwritten.
                     $db->setQuery('INSERT IGNORE INTO ' . $db->quoteName('#__greetings_settings') . ' (' . $db->quoteName('name') . ',' . $db->quoteName('value') . ') VALUES ('
                         . $db->quote((string) $k) . ',' . $db->quote(json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) . ')')->execute();

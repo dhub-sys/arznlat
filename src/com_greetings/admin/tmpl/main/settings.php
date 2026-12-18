@@ -21,7 +21,7 @@ $logo = Greetings::emailLogoUrl();
 <div class="gr-app">
 <?php echo $this->loadTemplate('nav'); ?>
 <form method="post" action="<?php echo $e(Ui::url('', false)); ?>" id="adminForm" name="adminForm" enctype="multipart/form-data">
-<div class="alert alert-info">Εδώ ρυθμίζετε τα <b>μηνύματα</b> (κείμενα, εμφάνιση). Η <b>σύνδεση με Brevo</b>, ο αποστολέας και η ώρα αποστολής είναι στις <a href="<?php echo $e(Ui::optionsUrl()); ?>">Επιλογές του component</a>.</div>
+<div class="alert alert-light border">Ο <b>αποστολέας</b>, ο <b>ρυθμός</b> και η <b>ώρα αποστολής</b> ρυθμίζονται στις <a href="<?php echo $e(Ui::optionsUrl()); ?>">Επιλογές αποστολής</a>. Εδώ είναι μόνο τα κείμενα και η εμφάνιση.</div>
 
 <div class="card" id="gr-nameday"><div class="card-header"><h2>Ευχές ονομαστικής εορτής</h2></div><div class="card-body">
  <div class="form-check mb-3"><input type="hidden" name="nameday_enabled" value="0"><input class="form-check-input" type="checkbox" id="gr-nd-on" name="nameday_enabled" value="1"<?php echo (int) Greetings::setting('nameday_enabled') ? ' checked' : ''; ?>>
@@ -67,7 +67,7 @@ $logo = Greetings::emailLogoUrl();
   <button class="btn btn-outline-secondary" type="submit" name="task" value="settings.save" onclick="this.form.after.value='nameday_test'">Αποθήκευση &amp; δοκιμή στο email μου</button>
  </div>
  <?php if ($this->preview): ?>
- <div class="mt-3"><dl class="gr-meta"><dt>Προς</dt><dd><?php echo $e($this->preview['to']); ?></dd><dt>Θέμα</dt><dd><?php echo $e($this->preview['subject']); ?></dd></dl>
+ <div class="mt-3"><h3 class="fs-6 fw-semibold">Προεπισκόπηση — όπως θα τη λάβει ο επόμενος που γιορτάζει (αποθηκευμένο κείμενο)</h3><dl class="gr-meta"><dt>Προς</dt><dd><?php echo $e($this->preview['to']); ?></dd><dt>Θέμα</dt><dd><?php echo $e($this->preview['subject']); ?></dd></dl>
  <?php echo Ui::preview($this->preview['body']); ?></div>
  <?php if ($this->previewEn): ?><details class="mt-3"><summary>🇬🇧 Προεπισκόπηση στα αγγλικά — <?php echo $e($this->previewEn['subject']); ?></summary><?php echo Ui::preview($this->previewEn['body']); ?></details><?php endif; ?>
  <?php endif; ?>

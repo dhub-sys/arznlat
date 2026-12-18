@@ -12,8 +12,7 @@ $enabled = (int) Greetings::setting('nameday_enabled');
 ?>
 <div class="gr-app">
 <?php echo $this->loadTemplate('nav'); ?>
-<p class="lead">Οι επαφές με ονομαστική εορτή, με σειρά επόμενης γιορτής. Την ημέρα της γιορτής φεύγει αυτόματα το μήνυμα ευχών<?php echo Greetings::sendTimeLabel() !== '' ? ' στις ' . $e(Greetings::sendTimeLabel()) : ''; ?>. Η εορτή ορίζεται στην καρτέλα κάθε επαφής.
-<?php if ($this->canAdmin): ?> <a href="<?php echo Ui::url('view=settings'); ?>#gr-nameday">✎ Μήνυμα ευχών</a><?php endif; ?></p>
+<p class="form-text mt-0">Ώρα αποστολής ευχών: <b><?php echo Greetings::sendTimeLabel() !== '' ? $e(Greetings::sendTimeLabel()) : 'οποιαδήποτε ώρα'; ?></b>. Η εορτή ορίζεται στην καρτέλα κάθε επαφής.</p>
 <?php if (!$enabled): ?><div class="alert alert-warning"><strong>Η αυτόματη αποστολή ευχών είναι απενεργοποιημένη</strong> (Ρυθμίσεις → Ευχές ονομαστικής εορτής).</div><?php endif; ?>
 <div class="card"><div class="card-body">
  <?php if (!$this->namedays): ?><p class="text-muted mb-0">Δεν έχει οριστεί ονομαστική εορτή σε καμία ενεργή επαφή. Ανοίξτε μια επαφή και συμπληρώστε το πεδίο «Ονομαστική εορτή» (ή εισάγετε τις εορτές από Excel).</p>

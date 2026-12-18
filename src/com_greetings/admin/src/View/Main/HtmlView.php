@@ -15,7 +15,7 @@ class HtmlView extends BaseHtmlView
     public const SCREENS = ['dashboard', 'contacts', 'contact', 'campaigns', 'campaign', 'namedays', 'messages', 'message', 'settings'];
 
     public const TITLES = [
-        'dashboard' => 'Επισκόπηση', 'contacts' => 'Επαφές', 'contact' => 'Επαφή', 'campaigns' => 'Αποστολές', 'campaign' => 'Αποστολή',
+        'dashboard' => 'Επισκόπηση', 'contacts' => 'Επαφές', 'contact' => 'Επαφή', 'campaigns' => 'Μαζικές αποστολές', 'campaign' => 'Μαζική αποστολή',
         'namedays' => 'Ονομαστικές εορτές', 'messages' => 'Ιστορικό μηνυμάτων', 'message' => 'Μήνυμα', 'settings' => 'Ρυθμίσεις μηνυμάτων',
     ];
 
@@ -27,6 +27,8 @@ class HtmlView extends BaseHtmlView
     public ?object $preset = null;
     public array $preview = [];
     public array $previewEn = [];
+    /** Recipients of the campaign shown in «Προεπισκόπηση ως». */
+    public array $recipients = [];
     public array $namedays = [];
     public array $contacts = [];
     public array $groups = [];
@@ -91,14 +93,20 @@ class HtmlView extends BaseHtmlView
                 }
                 if ($this->selected) {
                     $me = $this->me();
-                    [$subject, $body] = Greetings::buildCampaign($this->selected, $me);
-                    $this->preview = ['subject' => $subject, 'body' => $body];
-                    if (trim((string) $this->selected->subject_en) !== '' && trim((string) $this->selected->body_en) !== '') {
-                        [$subject, $body] = Greetings::buildCampaign($this->selected, (object) (['lang' => 'en'] + (array) $me));
-                        $this->previewEn = ['subject' => $subject, 'body' => $body];
-                    }
+                    // Preview as a recipient (?pc=contact id; 0 = me), by default the first one, so the
+                    // salutation, name and language show real data.
                     $aud = json_decode((string) $this->selected->audience, true) ?: ['mode' => 'all'];
-                    $this->total = $this->selected->status === 'queued' ? (int) $this->selected->recipients : count(Greetings::audience($aud));
+                    $audIds = Greetings::audience($aud);
+                    $this->recipients = [];
+                    foreach (array_slice($audIds, 0, 300) as $cid) {
+                        if ($c = Greetings::contact($cid)) $this->recipients[] = $c;
+                    }
+                    $pc = $in->get('pc', null) === null ? ($audIds[0] ?? 0) : $in->getInt('pc', 0);
+                    $as = $pc ? Greetings::contact($pc) : null;
+                    [$subject, $body] = Greetings::buildCampaign($this->selected, $as ?: $me);
+                    $this->preview = ['to' => $as ? Greetings::contactLabel($as) . ' <' . $as->email . '>' : $me->email, 'subject' => $subject, 'body' => $body,
+                        'pc' => $as ? (int) $as->id : 0, 'lang' => $as && ($as->lang ?? '') === 'en' ? 'en' : 'el'];
+                    $this->total = $this->selected->status === 'queued' ? (int) $this->selected->recipients : Greetings::audienceCount($audIds);
                 }
                 break;
 
@@ -124,20 +132,19 @@ class HtmlView extends BaseHtmlView
                     return;
                 }
                 $this->scheduler = Greetings::schedulerInfo();
-                if ($in->getCmd('preview', '') === 'nameday') {
-                    // A contact of the next name days (or the one asked for), else the administrator.
-                    $contact = $in->getInt('contact', 0) ? Greetings::contact($in->getInt('contact', 0)) : null;
-                    if (!$contact) {
-                        $next = Greetings::upcomingNamedays(366);
-                        $contact = $next ? $next[0]['contact'] : $this->me();
-                    }
-                    $preview = (object) (['id' => 0] + (array) $contact);
-                    [$subject, $body] = Greetings::buildNameday($preview);
-                    $this->preview = ['to' => Greetings::contactLabel($contact) . ' <' . $contact->email . '>', 'subject' => $subject, 'body' => $body];
-                    if (($contact->lang ?? 'el') !== 'en') {
-                        [$subject, $body] = Greetings::buildNameday((object) (['lang' => 'en'] + (array) $preview));
-                        $this->previewEn = ['subject' => $subject, 'body' => $body];
-                    }
+                // The name day wishes are always previewed, as the next contact who celebrates.
+                // A contact of the next name days (or the one asked for), else the administrator.
+                $contact = $in->getInt('contact', 0) ? Greetings::contact($in->getInt('contact', 0)) : null;
+                if (!$contact) {
+                    $next = Greetings::upcomingNamedays(366);
+                    $contact = $next ? $next[0]['contact'] : $this->me();
+                }
+                $preview = (object) (['id' => 0] + (array) $contact);
+                [$subject, $body] = Greetings::buildNameday($preview);
+                $this->preview = ['to' => Greetings::contactLabel($contact) . ' <' . $contact->email . '>', 'subject' => $subject, 'body' => $body];
+                if (($contact->lang ?? 'el') !== 'en') {
+                    [$subject, $body] = Greetings::buildNameday((object) (['lang' => 'en'] + (array) $preview));
+                    $this->previewEn = ['subject' => $subject, 'body' => $body];
                 }
                 break;
         }
@@ -178,7 +185,7 @@ class HtmlView extends BaseHtmlView
                 break;
             case 'campaigns':
             case 'dashboard':
-                ToolbarHelper::link(Ui::url('view=campaign', false), 'Νέα αποστολή', 'new');
+                ToolbarHelper::link(Ui::url('view=campaign', false), 'Νέα μαζική αποστολή', 'new');
                 break;
             case 'contact':
                 ToolbarHelper::link(Ui::url('view=contacts', false), 'Επαφές', 'arrow-left');

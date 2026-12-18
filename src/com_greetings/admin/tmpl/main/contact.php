@@ -39,6 +39,8 @@ $ndMov = isset(Greetings::MOVABLE_NAMEDAYS[$nd]) ? $nd : '';
   <div class="col-md-3"><label class="form-label" for="gr-status">Κατάσταση</label><?php echo Ui::select('status', Greetings::CONTACT_STATUSES, $c->status ?? 'active', null, 'class="form-select" id="gr-status"'); ?>
    <div class="form-text">Σε ανενεργές επαφές δεν στέλνεται τίποτα.</div></div>
   <div class="col-md-3 d-flex align-items-center"><div class="form-check mt-3"><input class="form-check-input" type="checkbox" id="gr-lang" name="lang_en" value="1"<?php echo ($c->lang ?? 'el') === 'en' ? ' checked' : ''; ?>><label class="form-check-label" for="gr-lang">🇬🇧 Επικοινωνία στα αγγλικά</label></div></div>
+  <div class="col-12"><label class="form-label" for="gr-extra">Επιπλέον παραλήπτες αποστολών</label><input class="form-control" id="gr-extra" name="greeting_emails" value="<?php echo $e($v('greeting_emails')); ?>" placeholder="π.χ. maria@example.gr, logistirio@example.gr">
+   <div class="form-text">Προαιρετικό: συνεργάτες της ίδιας εταιρείας που δεν είναι καταχωρημένοι. Λαμβάνουν μόνο τις μαζικές αποστολές (όχι τις ευχές ονομαστικής εορτής), ο καθένας σε δικό του μήνυμα με τη γενική προσφώνηση. Χωρίστε τα email με κόμμα.</div></div>
   <div class="col-12"><label class="form-label" for="gr-notes">Σημειώσεις</label><textarea class="form-control" id="gr-notes" name="notes" rows="3"><?php echo $e($v('notes')); ?></textarea></div>
  </div>
  <div class="gr-actions mt-3">

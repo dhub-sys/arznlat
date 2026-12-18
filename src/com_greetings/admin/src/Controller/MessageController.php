@@ -27,9 +27,12 @@ class MessageController extends AbstractTaskController
     {
         $this->guard();
         $m = Greetings::message($this->input->post->getInt('id', 0));
-        $to = $this->email('to');
+        // One or more addresses, separated by comma.
+        $raw = (string) $this->input->post->getString('to', '');
+        $bad = Greetings::badEmails($raw);
+        $to = $bad ? '' : implode(', ', Greetings::emails($raw));
         if (!$m || $m->kind === 'test' || $to === '') {
-            $this->msg($to === '' ? 'Συμπληρώστε έγκυρο email.' : 'Το μήνυμα δεν βρέθηκε.', 'error');
+            $this->msg($to === '' ? ($bad ? 'Μη έγκυρο email: ' . implode(', ', $bad) : 'Συμπληρώστε έγκυρο email.') : 'Το μήνυμα δεν βρέθηκε.', 'error');
             $this->go($m ? 'view=message&id=' . (int) $m->id : 'view=messages');
             return;
         }

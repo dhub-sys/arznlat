@@ -50,12 +50,8 @@ final class Greetings
             'from_name' => '', 'from_email' => '', 'reply_to' => '',
             // Central archive: a hidden copy of every message to the contacts (not the tests).
             'archive_email' => '',
-            // How the e-mails leave: joomla | brevo_api | smtp (see Brevo::TRANSPORTS).
-            'mail_transport' => 'joomla',
-            'brevo_tags' => 'greetings', 'brevo_sandbox' => 0,
-            'smtp_host' => 'smtp-relay.brevo.com', 'smtp_port' => 587, 'smtp_secure' => 'tls', 'smtp_user' => '',
-            // Webhook of Brevo: what bounces / complaints change on the contact.
-            'brevo_sync_unsubscribes' => 1, 'brevo_deactivate_bounces' => 1,
+            // Sending rate of the mailings: at most N messages per M minutes (0 = no limit).
+            'bulk_rate_count' => 0, 'bulk_rate_minutes' => 60,
             // Salutation of the e-mails when the contact has none of their own.
             'greeting' => 'Αγαπητέ/ή πελάτη',
             // Sending.
@@ -98,10 +94,8 @@ final class Greetings
      * #__greetings_settings, so that saving the Options never wipes it.
      */
     public const COMPONENT_KEYS = [
-        'mail_transport', 'brevo_api_key', 'brevo_tags', 'brevo_sandbox', 'brevo_sync_unsubscribes', 'brevo_deactivate_bounces',
-        'smtp_host', 'smtp_port', 'smtp_secure', 'smtp_user', 'smtp_pass',
         'from_name', 'from_email', 'reply_to', 'archive_email',
-        'timezone', 'send_time', 'batch_size',
+        'timezone', 'send_time', 'batch_size', 'bulk_rate_count', 'bulk_rate_minutes',
     ];
 
     private static ?Registry $params = null;
@@ -862,7 +856,7 @@ final class Greetings
         $ids = self::audience(json_decode((string) $campaign->audience, true) ?: ['mode' => 'all']);
         $db = self::db();
         $db->setQuery(self::query($db)->update($db->quoteName(self::T_CAMPAIGNS))
-            ->set(["status='queued'", 'queued=' . $db->quote(self::now()), 'recipients=' . count($ids)])
+            ->set(["status='queued'", 'queued=' . $db->quote(self::now()), 'recipients=' . self::audienceCount($ids)])
             ->where('id=' . $id)->where("status IN ('draft','scheduled')"))->execute();
         if ($db->getAffectedRows() < 1) return -1;
         $n = 0;
@@ -872,6 +866,54 @@ final class Greetings
             [$subject, $body, $unsub] = self::buildCampaign($campaign, $contact);
             $n += self::queue(['contact_id' => $cid, 'campaign_id' => $id, 'kind' => 'campaign', 'ref' => 'campaign:' . $id . ':' . $cid,
                 'to_email' => $contact->email, 'subject' => $subject, 'body' => $body, 'unsub_url' => $unsub]) ? 1 : 0;
+            // Επιπλέον παραλήπτες: a message of their own each, with the general salutation.
+            foreach (self::greetingExtras($contact) as $addr) {
+                $other = clone $contact;
+                $other->name = '';
+                $other->salutation = '';
+                $other->email = $addr;
+                [$subject, $body, $unsub] = self::buildCampaign($campaign, $other);
+                $n += self::queue(['contact_id' => $cid, 'campaign_id' => $id, 'kind' => 'campaign', 'ref' => 'campaign:' . $id . ':' . $cid . ':x:' . substr(md5(strtolower($addr)), 0, 12),
+                    'to_email' => $addr, 'subject' => $subject, 'body' => $body, 'unsub_url' => $unsub]) ? 1 : 0;
+            }
+        }
+        return $n;
+    }
+
+    /** The valid addresses of a "a@x.gr, b@y.gr; c@z.gr" list, without duplicates. */
+    public static function emails(string $list): array
+    {
+        $out = [];
+        foreach (preg_split('/[\s,;]+/', $list, -1, PREG_SPLIT_NO_EMPTY) as $a) {
+            if (filter_var($a, FILTER_VALIDATE_EMAIL) && !in_array(strtolower($a), array_map('strtolower', $out), true)) $out[] = $a;
+        }
+        return $out;
+    }
+
+    /** The parts of a recipients list that are not valid addresses. */
+    public static function badEmails(string $list): array
+    {
+        return array_values(array_filter(preg_split('/[\s,;]+/', $list, -1, PREG_SPLIT_NO_EMPTY), static fn($a) => !filter_var($a, FILTER_VALIDATE_EMAIL)));
+    }
+
+    /** The extra recipients of the mailings of a contact (not the contact's own address). */
+    public static function greetingExtras(object $contact): array
+    {
+        return array_values(array_filter(self::emails((string) ($contact->greeting_emails ?? '')), static fn($a) => strcasecmp($a, (string) $contact->email) !== 0));
+    }
+
+    /** Recipients of a mailing: the contacts and their extra recipients. */
+    public static function audienceCount(array $ids): int
+    {
+        if (!$ids) return 0;
+        $db = self::db();
+        $n = count($ids);
+        try {
+            foreach ($db->setQuery(self::query($db)->select('email, greeting_emails')->from($db->quoteName(self::T_CONTACTS))
+                ->where('id IN (' . implode(',', array_map('intval', $ids)) . ')')->where("greeting_emails<>''"))->loadObjectList() as $c) {
+                $n += count(self::greetingExtras($c));
+            }
+        } catch (\Throwable $e) {
         }
         return $n;
     }
@@ -1166,18 +1208,23 @@ final class Greetings
         }
 
         $error = '';
-        $providerId = '';
-        if (Brevo::transport() === 'brevo_api') {
-            [$ok, $error, $providerId] = Brevo::send(self::brevoMail($m, $contact));
-        } else try {
-            // Tests go to the administrator only; everything sent to contacts is copied to the archive.
-            $mailer = self::senderMailer($m->kind !== 'test');
+        try {
+            // Tests go to the administrator only; the name day wishes are copied to the archive, the
+            // mailings are not (one copy per recipient is too much: they are in the history).
+            $mailer = self::senderMailer(!in_array($m->kind, ['test', 'campaign'], true));
             if (in_array($m->kind, ['campaign', 'greeting'], true) && (string) $m->unsub_url !== '') {
                 // One-click unsubscribe (RFC 8058): Gmail / Outlook show their own button.
                 $mailer->addCustomHeader('List-Unsubscribe', '<' . $m->unsub_url . '>');
                 $mailer->addCustomHeader('List-Unsubscribe-Post', 'List-Unsubscribe=One-Click');
             }
-            $mailer->addRecipient((string) $m->to_email);
+            // Several recipients separated by "," or ";" («Αποστολή ξανά»).
+            $to = self::emails((string) $m->to_email);
+            if (!$to) {
+                throw new \RuntimeException('Μη έγκυρο email παραλήπτη.');
+            }
+            foreach ($to as $addr) {
+                $mailer->addRecipient($addr);
+            }
             $mailer->setSubject(preg_replace('/[\r\n]+/', ' ', (string) $m->subject));
             $mailer->isHtml(true);
             $mailer->setBody((string) $m->body);
@@ -1185,49 +1232,18 @@ final class Greetings
             $ok = $mailer->Send();
             if ($ok !== true) {
                 $error = (string) ($mailer->ErrorInfo ?? '') ?: 'Η αποστολή απέτυχε.';
-            } elseif (Brevo::transport() === 'smtp') {
-                // The Message-ID header: Brevo reports the SMTP messages with it in its webhook.
-                $id = method_exists($mailer, 'getLastMessageID') ? (string) $mailer->getLastMessageID() : '';
-                $providerId = $id;
             }
         } catch (\Throwable $e) {
             $error = $e->getMessage() ?: get_class($e);
         }
 
         if ($error === '') {
-            $set(['status' => 'sent', 'sent' => self::now(), 'last_error' => null, 'provider_id' => $providerId !== '' ? mb_substr($providerId, 0, 190) : null,
-                'provider_status' => $providerId !== '' ? 'sent' : null]);
+            $set(['status' => 'sent', 'sent' => self::now(), 'last_error' => null]);
             return true;
         }
         $retry = (int) $m->attempts < self::MAX_ATTEMPTS && $m->kind !== 'test';
         $set(['status' => $retry ? 'queued' : 'failed', 'last_error' => mb_substr($error, 0, 1000), 'scheduled' => self::now(900 * max(1, (int) $m->attempts))]);
         return false;
-    }
-
-    /** One queued message as the Brevo API wants it. */
-    private static function brevoMail(object $m, ?object $contact): array
-    {
-        $headers = [];
-        if (in_array($m->kind, ['campaign', 'greeting'], true) && (string) $m->unsub_url !== '') {
-            $headers['List-Unsubscribe'] = '<' . $m->unsub_url . '>';
-            $headers['List-Unsubscribe-Post'] = 'List-Unsubscribe=One-Click';
-        }
-        $archive = trim((string) self::setting('archive_email'));
-        $replyTo = trim((string) self::setting('reply_to'));
-        $tags = Brevo::tags();
-        $tags[] = $m->kind;
-        return [
-            'from' => self::senderOf(),
-            'to' => (string) $m->to_email,
-            'to_name' => $contact && $m->kind !== 'test' ? trim(preg_replace('/[\r\n"<>]+/', '', (string) $contact->name)) : '',
-            'reply_to' => filter_var($replyTo, FILTER_VALIDATE_EMAIL) ? $replyTo : '',
-            'bcc' => $m->kind !== 'test' && filter_var($archive, FILTER_VALIDATE_EMAIL) && strcasecmp($archive, (string) $m->to_email) !== 0 ? $archive : '',
-            'subject' => preg_replace('/[\r\n]+/', ' ', (string) $m->subject),
-            'html' => (string) $m->body,
-            'text' => self::toText((string) $m->body),
-            'headers' => $headers,
-            'tags' => array_values(array_unique($tags)),
-        ];
     }
 
     /** [name, email] the messages are sent from (for display). */
@@ -1277,42 +1293,7 @@ final class Greetings
         } else {
             $mailer = clone Factory::getMailer();
         }
-        if (Brevo::transport() === 'smtp') {
-            // SMTP server of the settings instead of the one of the Global Configuration.
-            $user = trim((string) self::setting('smtp_user'));
-            $pass = (string) self::params()->get('smtp_pass', '');
-            $secure = (string) self::setting('smtp_secure');
-            $mailer->useSmtp($user !== '', trim((string) self::setting('smtp_host')), $user, $pass, in_array($secure, ['tls', 'ssl'], true) ? $secure : null, (int) self::setting('smtp_port') ?: 587);
-            if ($secure === 'none') {
-                $mailer->SMTPAutoTLS = false;
-            }
-            $mailer->Timeout = 30;
-            if ((int) self::setting('brevo_sandbox') === 1) {
-                $mailer->addCustomHeader('X-Sib-Sandbox', 'drop');
-            }
-            $tags = Brevo::tags();
-            if ($tags) {
-                $mailer->addCustomHeader('X-Mailin-Tag', implode(',', $tags));
-            }
-        }
         return $mailer;
-    }
-
-    /** Opens and closes an SMTP connection with the settings: '' when it works, else the error. */
-    public static function smtpCheck(): string
-    {
-        try {
-            $mailer = self::mailer();
-            if (Brevo::transport() !== 'smtp') {
-                return '';
-            }
-            $ok = $mailer->smtpConnect();
-            $err = $ok ? '' : ((string) ($mailer->ErrorInfo ?? '') ?: 'Η σύνδεση SMTP απέτυχε.');
-            $mailer->smtpClose();
-            return $err;
-        } catch (\Throwable $e) {
-            return $e->getMessage() ?: get_class($e);
-        }
     }
 
     /** Last checks before sending: a queued message may no longer be appropriate. */
@@ -1324,8 +1305,66 @@ final class Greetings
         if (!$contact) return 'Η επαφή δεν υπάρχει πλέον.';
         if ($contact->status !== 'active') return 'Η επαφή είναι ανενεργή.';
         if ($contact->unsubscribed_at) return 'Η επαφή έχει διαγραφεί από τις ενημερώσεις.';
+        if ($m->kind === 'campaign' && preg_match('/^campaign:\d+:\d+:x:/', (string) $m->ref)) {
+            // An extra greeting recipient: still in the contact's list.
+            foreach (self::greetingExtras($contact) as $addr) {
+                if (strcasecmp($addr, (string) $m->to_email) === 0) return '';
+            }
+            return 'Το email αφαιρέθηκε από τους επιπλέον παραλήπτες της επαφής.';
+        }
         if (strcasecmp((string) $contact->email, (string) $m->to_email) !== 0) return 'Το email της επαφής άλλαξε μετά τη δημιουργία του μηνύματος.';
         return '';
+    }
+
+    /* ================================================================ sending rate */
+
+    /** [messages, minutes] of the sending rate of the mailings; null = no limit. */
+    public static function bulkRate(): ?array
+    {
+        $count = (int) self::setting('bulk_rate_count');
+        $minutes = max(1, (int) self::setting('bulk_rate_minutes'));
+        return $count > 0 ? [$count, $minutes] : null;
+    }
+
+    /**
+     * How many mailing messages may go out now (null = no limit): within the window of the rate
+     * (e.g. 30 per 60 minutes) and evenly spread, one every minutes/count and a few at most per
+     * run, so 30/hour sends ~1 message every 2 minutes and not 30 at once.
+     */
+    public static function bulkAllowance(): ?int
+    {
+        $rate = self::bulkRate();
+        if (!$rate) return null;
+        [$count, $minutes] = $rate;
+        $db = self::db();
+        $base = static fn() => self::query($db)->from($db->quoteName(self::T_MESSAGES))->where("kind='campaign'")->where("status='sent'");
+        $inWindow = (int) $db->setQuery($base()->select('COUNT(*)')->where('sent>=' . $db->quote(self::now(-$minutes * 60))))->loadResult();
+        $left = $count - $inWindow;
+        if ($left <= 0) return 0;
+        $gap = $minutes * 60 / $count; // seconds between two messages
+        $burst = max(1, (int) ceil($count * 10 / $minutes)); // at most ~10 minutes' worth per run
+        $last = (string) $db->setQuery($base()->select('MAX(sent)'))->loadResult();
+        $due = $last === '' ? $burst : (int) floor((time() - strtotime($last . ' UTC')) / $gap);
+        return max(0, min($left, $burst, $due));
+    }
+
+    /** Estimated duration (text) of a mailing of $n messages; '' without a rate. */
+    public static function bulkDuration(int $n): string
+    {
+        $rate = self::bulkRate();
+        if (!$rate || $n <= 1) return '';
+        $mins = (int) ceil(($n - 1) * $rate[1] / $rate[0]);
+        if ($mins < 60) return '~' . max(1, $mins) . ' λεπτά';
+        $h = intdiv($mins, 60);
+        $m = $mins % 60;
+        return '~' . $h . ($h === 1 ? ' ώρα' : ' ώρες') . ($m ? ' και ' . $m . ' λεπτά' : '');
+    }
+
+    /** "30 μηνύματα ανά 60 λεπτά" or "χωρίς όριο". */
+    public static function bulkRateLabel(): string
+    {
+        $rate = self::bulkRate();
+        return $rate ? $rate[0] . ' μηνύματα ανά ' . $rate[1] . ' λεπτά' : 'χωρίς όριο';
     }
 
     /** Sends the next batch of due messages. Returns [sent, failed]. */
@@ -1336,8 +1375,19 @@ final class Greetings
         $db->setQuery(self::query($db)->update($db->quoteName(self::T_MESSAGES))->set("status='queued'")
             ->where("status='sending'")->where('claimed<' . $db->quote(self::now(-1800))))->execute();
         $limit = $limit ?: max(1, min(200, (int) self::setting('batch_size')));
-        $ids = $db->setQuery(self::query($db)->select('id')->from($db->quoteName(self::T_MESSAGES))
-            ->where("status='queued'")->where('scheduled<=' . $db->quote(self::now()))->order('scheduled ASC, id ASC'), 0, $limit)->loadColumn();
+        $due = static fn() => self::query($db)->select('id')->from($db->quoteName(self::T_MESSAGES))
+            ->where("status='queued'")->where('scheduled<=' . $db->quote(self::now()))->order('scheduled ASC, id ASC');
+        $bulk = self::bulkAllowance();
+        if ($bulk === null) {
+            $ids = $db->setQuery($due(), 0, $limit)->loadColumn();
+        } else {
+            // Name day wishes and tests first; the mailings only within their rate.
+            $ids = $db->setQuery($due()->where("kind<>'campaign'"), 0, $limit)->loadColumn();
+            $room = min($bulk, $limit - count($ids));
+            if ($room > 0) {
+                $ids = array_merge($ids, $db->setQuery($due()->where("kind='campaign'"), 0, $room)->loadColumn());
+            }
+        }
         $sent = $failed = 0;
         foreach ($ids as $id) {
             self::sendNow((int) $id) ? $sent++ : $failed++;

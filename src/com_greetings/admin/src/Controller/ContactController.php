@@ -35,6 +35,8 @@ class ContactController extends AbstractTaskController
             'salutation' => rtrim($this->str('salutation'), ' ,'),
             'nameday' => Greetings::namedayValue($this->input->post->getInt('nd_day', 0), $this->input->post->getInt('nd_month', 0), $this->input->post->getCmd('nd_movable', '')),
             'group_names' => Greetings::groupsField(Greetings::parseGroups($this->input->post->getString('group_names', ''))),
+            'greeting_emails' => mb_substr(implode(', ', array_values(array_filter(Greetings::emails((string) $this->input->post->getString('greeting_emails', '')),
+                static fn($a) => strcasecmp($a, $email) !== 0))), 0, 1000),
             'notes' => mb_substr(trim((string) $this->input->post->getString('notes', '')), 0, 5000),
             'status' => isset(Greetings::CONTACT_STATUSES[$status]) ? $status : 'active',
             'lang' => $this->input->post->getInt('lang_en', 0) ? 'en' : 'el',
@@ -78,10 +80,11 @@ class ContactController extends AbstractTaskController
         'nameday'    => ['nameday', 'name day', 'ονομαστικη εορτη', 'εορτη', 'γιορτη'],
         'groups'     => ['groups', 'group', 'ομαδες', 'ομαδα'],
         'lang'       => ['lang', 'language', 'γλωσσα'],
+        'extra'      => ['extra', 'extra recipients', 'επιπλεον παραληπτες', 'επιπλεον παραληπτες αποστολων'],
         'status'     => ['status', 'κατασταση'],
     ];
     /** Headers of the template and of the export, in this order. */
-    private const SHEET_HEADERS = ['Email *', 'Ονοματεπώνυμο', 'Εταιρεία', 'Προσφώνηση', 'Ονομαστική εορτή', 'Ομάδες', 'Γλώσσα', 'Κατάσταση'];
+    private const SHEET_HEADERS = ['Email *', 'Ονοματεπώνυμο', 'Εταιρεία', 'Προσφώνηση', 'Ονομαστική εορτή', 'Ομάδες', 'Γλώσσα', 'Κατάσταση', 'Επιπλέον παραλήπτες'];
 
     private static function normaliseHeader(string $h): string
     {
@@ -182,6 +185,7 @@ class ContactController extends AbstractTaskController
                 else $fields['nameday'] = $nd;
             }
             if ($get('groups') !== '') $fields['group_names'] = Greetings::groupsField(Greetings::parseGroups($get('groups')));
+            if ($get('extra') !== '') $fields['greeting_emails'] = mb_substr(implode(', ', array_values(array_filter(Greetings::emails($get('extra')), static fn($a) => strcasecmp($a, $email) !== 0))), 0, 1000);
             if ($get('lang') !== '') $fields['lang'] = in_array(mb_strtolower($get('lang')), ['en', 'english', 'αγγλικά', 'αγγλικα'], true) ? 'en' : 'el';
             if ($get('status') !== '') $fields['status'] = in_array(mb_strtolower($get('status')), ['inactive', 'ανενεργή', 'ανενεργη', 'ανενεργός', 'ανενεργος', '0', 'όχι', 'οχι'], true) ? 'inactive' : 'active';
             $contact = Greetings::contactByEmail($email);
@@ -202,7 +206,7 @@ class ContactController extends AbstractTaskController
     {
         $this->checkGetToken();
         $this->sendWorkbook('protypo-epafes.xlsx', [self::SHEET_HEADERS,
-            ['info@example.gr', 'Γιώργος Παπαδόπουλος', 'Example ΑΕ', 'Αγαπητέ κύριε Παπαδόπουλε', '23/04', 'Πελάτες, VIP', 'Ελληνικά', 'Ενεργή']]);
+            ['info@example.gr', 'Γιώργος Παπαδόπουλος', 'Example ΑΕ', 'Αγαπητέ κύριε Παπαδόπουλε', '23/04', 'Πελάτες, VIP', 'Ελληνικά', 'Ενεργή', 'maria@example.gr']]);
     }
 
     /** All contacts in the template format (to edit and import again). */
@@ -214,7 +218,7 @@ class ContactController extends AbstractTaskController
             $nd = (string) $c->nameday;
             $ndText = preg_match('/^(\d{2})-(\d{2})$/', $nd, $m) ? $m[2] . '/' . $m[1] : $nd;
             $rows[] = [$c->email, $c->name, $c->company, (string) $c->salutation, $ndText, implode(', ', Greetings::contactGroups($c)),
-                $c->lang === 'en' ? 'English' : 'Ελληνικά', $c->status === 'active' ? 'Ενεργή' : 'Ανενεργή'];
+                $c->lang === 'en' ? 'English' : 'Ελληνικά', $c->status === 'active' ? 'Ενεργή' : 'Ανενεργή', (string) ($c->greeting_emails ?? '')];
         }
         $this->sendWorkbook('epafes-' . Greetings::today() . '.xlsx', $rows);
     }
@@ -243,9 +247,10 @@ class ContactController extends AbstractTaskController
             ['Ονομαστική εορτή: ημέρα/μήνας, π.χ. 23/04, ή ο κωδικός κινητής εορτής του φύλλου «Κινητές εορτές» (π.χ. anastasios).'],
             ['Ομάδες: χωρισμένες με κόμμα, π.χ. «Πελάτες, VIP». Χρησιμεύουν για να επιλέγετε παραλήπτες στις αποστολές.'],
             ['Γλώσσα: Ελληνικά ή English (επαφές που λαμβάνουν τα αγγλικά κείμενα). Κατάσταση: Ενεργή ή Ανενεργή.'],
+            ['Επιπλέον παραλήπτες (προαιρετικό): email συνεργατών της ίδιας εταιρείας, χωρισμένα με κόμμα. Λαμβάνουν μόνο τις μαζικές αποστολές.'],
         ];
         $data = Xlsx::build([
-            ['name' => 'Επαφές', 'rows' => $rows, 'widths' => [32, 26, 24, 30, 18, 26, 12, 12]],
+            ['name' => 'Επαφές', 'rows' => $rows, 'widths' => [32, 26, 24, 30, 18, 26, 12, 12, 36]],
             ['name' => 'Κινητές εορτές', 'rows' => $movable, 'widths' => [70, 16]],
             ['name' => 'Οδηγίες', 'rows' => $help, 'widths' => [120]],
         ]);
@@ -296,6 +301,7 @@ class ContactController extends AbstractTaskController
                 'salutation' => isset($cols['salutation']) ? mb_substr((string) $c->salutation, 0, 190) : '',
                 'nameday' => isset($cols['nameday']) ? (string) $c->nameday : '',
                 'lang' => isset($cols['lang']) && (string) $c->lang === 'en' ? 'en' : 'el',
+                'greeting_emails' => isset($cols['greeting_emails']) ? mb_substr((string) $c->greeting_emails, 0, 1000) : '',
                 'status' => (string) $c->status === 'active' ? 'active' : 'inactive',
                 'unsubscribed_at' => $c->unsubscribed_at ?: null,
                 'group_names' => Greetings::groupsField($groups),
@@ -341,6 +347,7 @@ class ContactController extends AbstractTaskController
             'notify_banner_gradient' => 'banner_gradient', 'notify_banner_bg1' => 'banner_bg1', 'notify_banner_bg2' => 'banner_bg2',
             'notify_banner_bg3' => 'banner_bg3', 'notify_banner_text' => 'banner_text',
             'notify_timezone' => 'timezone', 'notify_send_time' => 'send_time', 'notify_batch_size' => 'batch_size',
+            'notify_bulk_rate_count' => 'bulk_rate_count', 'notify_bulk_rate_minutes' => 'bulk_rate_minutes',
             'notify_font' => 'font', 'notify_font_outlook' => 'font_outlook', 'notify_footer' => 'footer', 'notify_email_logo' => 'email_logo',
             'brand_name' => 'brand_name', 'brand_address' => 'brand_address', 'brand_phone' => 'brand_phone', 'brand_email' => 'brand_email',
             'brand_website' => 'brand_website', 'accent_color' => 'accent_color', 'secondary_color' => 'secondary_color',

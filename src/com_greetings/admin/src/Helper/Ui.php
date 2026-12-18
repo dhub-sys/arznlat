@@ -52,18 +52,6 @@ final class Ui
         return Route::_('index.php?option=com_config&view=component&component=' . Greetings::OPTION . '&return=' . base64_encode('index.php?option=' . Greetings::OPTION . '&view=dashboard'));
     }
 
-    /** State reported by the Brevo webhook (delivered, opened, bounced …). */
-    public static function provider($status): string
-    {
-        $status = (string) $status;
-        if ($status === '' || !isset(Brevo::EVENTS[$status])) {
-            return '';
-        }
-        $tone = in_array($status, ['delivered', 'opened', 'unique_opened', 'click'], true) ? 'success'
-            : (in_array($status, Brevo::STOP_EVENTS, true) || $status === 'error' ? 'danger' : (in_array($status, ['soft_bounce', 'deferred'], true) ? 'warning' : 'light text-dark'));
-        return ' <span class="badge bg-' . $tone . '" title="Brevo">' . self::e(Brevo::EVENTS[$status]) . '</span>';
-    }
-
     /** Sandboxed preview of an e-mail (no scripts, no access to the administrator). */
     public static function preview(string $html): string
     {

@@ -1,0 +1,1 @@
+-- 2.0.0: Brevo removed; #__greetings_contacts.greeting_emails is added by the package installer when missing.
