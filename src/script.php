@@ -24,6 +24,7 @@ class Pkg_GreetingsInstallerScript
             return true;
         }
         $db = Factory::getContainer()->get('DatabaseDriver');
+        $this->refreshNamespaceMap();
         $this->ensureTables($db);
         $this->ensureColumns($db);
         $this->moveMessageSettings($db);
@@ -38,6 +39,39 @@ class Pkg_GreetingsInstallerScript
         }
         $this->ensureTask($db);
         return true;
+    }
+
+    /**
+     * Rebuilds Joomla's namespace map (administrator/cache/autoload_psr4.php) and drops the cached
+     * copies of the updated files from OPcache, so the new version is used at once.
+     */
+    private function refreshNamespaceMap(): void
+    {
+        try {
+            if (!class_exists('JNamespacePsr4Map')) {
+                \JLoader::register('JNamespacePsr4Map', JPATH_LIBRARIES . '/namespacemap.php');
+            }
+            (new \JNamespacePsr4Map())->create();
+        } catch (\Throwable $e) {
+        }
+        if (function_exists('opcache_invalidate')) {
+            $files = [JPATH_CACHE . '/autoload_psr4.php', JPATH_ADMINISTRATOR . '/cache/autoload_psr4.php'];
+            foreach ([JPATH_ADMINISTRATOR . '/components/com_greetings', JPATH_SITE . '/components/com_greetings', JPATH_PLUGINS . '/task/greetings'] as $dir) {
+                if (!is_dir($dir)) {
+                    continue;
+                }
+                foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($dir, \FilesystemIterator::SKIP_DOTS)) as $f) {
+                    if (substr((string) $f, -4) === '.php') {
+                        $files[] = (string) $f;
+                    }
+                }
+            }
+            foreach (array_unique($files) as $f) {
+                if (is_file($f)) {
+                    @opcache_invalidate($f, true);
+                }
+            }
+        }
     }
 
     /** Runs the component's install SQL (CREATE TABLE IF NOT EXISTS) so no table is missing, whatever path the installer took. */
