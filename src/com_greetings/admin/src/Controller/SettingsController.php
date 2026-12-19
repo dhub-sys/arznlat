@@ -6,7 +6,7 @@ namespace Dazzlink\Component\Greetings\Administrator\Controller;
 use Dazzlink\Component\Greetings\Administrator\Helper\Greetings;
 use Dazzlink\Component\Greetings\Administrator\Helper\Markup;
 
-/** Ρυθμίσεις μηνυμάτων: business & appearance, salutation, name day wishes and banner colours (the connection is in the component Options). */
+/** Ρυθμίσεις ευχών & αποστολής: sender, rate, name day wishes, banner colours, salutation, business & appearance. */
 class SettingsController extends AbstractTaskController
 {
     public function save(): void
@@ -29,7 +29,15 @@ class SettingsController extends AbstractTaskController
             'banner_bg3' => $post->getInt('banner_use3', 0) ? $this->hex('banner_bg3') : '-',
             'banner_text' => $this->hex('banner_text'),
             'nameday_image' => $this->saveImage('nameday_upload') ?? mb_substr(trim((string) $post->getString('nameday_image', '')), 0, 500),
+            // Sender, rate and time of sending (also in the component Options).
+            'from_name' => $this->str('from_name'), 'from_email' => $this->email('from_email'), 'reply_to' => $this->email('reply_to'),
+            'bulk_rate_count' => max(0, min(1000, $post->getInt('bulk_rate_count', 0))),
+            'bulk_rate_minutes' => max(1, min(1440, $post->getInt('bulk_rate_minutes', 60))),
         ] + Greetings::englishValues(['greeting', 'nameday_subject', 'nameday_body']);
+        $time = trim((string) $post->getString('send_time', ''));
+        if (preg_match('/^([01]?\d|2[0-3]):([0-5]\d)$/', $time, $tm)) {
+            $values['send_time'] = sprintf('%02d:%02d', (int) $tm[1], (int) $tm[2]);
+        }
         // E-mail logo: an uploaded PNG/JPG/GIF, else the path typed (or cleared).
         $logo = $this->saveImage('email_logo_upload', 'logo', 1);
         $values['email_logo'] = $logo ?? mb_substr(trim((string) $post->getString('email_logo', '')), 0, 500);
@@ -49,7 +57,7 @@ class SettingsController extends AbstractTaskController
             $this->msg($ok ? 'Δοκιμαστικό ευχών εστάλη στο ' . $me->email . ' (ελληνικά και αγγλικά).' : 'Η δοκιμαστική αποστολή απέτυχε — δείτε το Ιστορικό.', $ok ? 'message' : 'error');
         }
         if ($after === 'nameday_preview' || $after === 'nameday_test') {
-            $this->go('view=settings&preview=nameday#gr-nameday');
+            $this->go('view=settings&preview=nameday#sp-nameday-template');
             return;
         }
         $this->go('view=settings');

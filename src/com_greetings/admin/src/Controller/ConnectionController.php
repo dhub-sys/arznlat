@@ -12,10 +12,12 @@ class ConnectionController extends AbstractTaskController
     public function test(): void
     {
         $this->guard('core.admin');
+        // From the settings page (its form has the "after" field) back there, else to the overview.
+        $back = $this->input->post->get('after', null) !== null ? 'view=settings#sp-greeting-sender' : 'view=dashboard#sp-mail';
         $me = $this->me();
         if ($me->email === '') {
             $this->msg('Ο λογαριασμός σας δεν έχει email.', 'error');
-            $this->go('view=dashboard#gr-mail');
+            $this->go($back);
             return;
         }
         [$fromName, $fromEmail] = Greetings::senderOf();
@@ -26,6 +28,6 @@ class ConnectionController extends AbstractTaskController
             \Dazzlink\Component\Greetings\Administrator\Helper\Markup::saveParam('test_sent_at', Greetings::now());
         }
         $this->msg($ok ? 'Το δοκιμαστικό εστάλη στο ' . Ui::e($me->email) . '. Ελέγξτε ότι ήρθε στα εισερχόμενα και όχι στα spam.' : 'Η δοκιμαστική αποστολή απέτυχε — δείτε το σφάλμα στο Ιστορικό και τις ρυθμίσεις email του Joomla (Καθολική ρύθμιση → Διακομιστής).', $ok ? 'message' : 'error');
-        $this->go('view=dashboard#gr-mail');
+        $this->go($back);
     }
 }

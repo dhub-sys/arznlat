@@ -119,7 +119,7 @@ class CampaignController extends AbstractTaskController
             }
         } elseif ($do === 'preview') {
             $this->msg('Η αποστολή αποθηκεύτηκε. Δείτε παρακάτω πώς θα τη λάβει κάθε παραλήπτης.');
-            $this->go('view=campaign&id=' . $id . '#gr-preview');
+            $this->go('view=campaign&id=' . $id . '#sp-campaign-preview');
             return;
         } else {
             $this->msg('Η αποστολή αποθηκεύτηκε ως πρόχειρη.');

@@ -16,7 +16,7 @@ class HtmlView extends BaseHtmlView
 
     public const TITLES = [
         'dashboard' => 'Επισκόπηση', 'contacts' => 'Επαφές', 'contact' => 'Επαφή', 'campaigns' => 'Μαζικές αποστολές', 'campaign' => 'Μαζική αποστολή',
-        'namedays' => 'Ονομαστικές εορτές', 'messages' => 'Ιστορικό μηνυμάτων', 'message' => 'Μήνυμα', 'settings' => 'Ρυθμίσεις μηνυμάτων',
+        'namedays' => 'Ονομαστικές εορτές', 'messages' => 'Ιστορικό μηνυμάτων', 'message' => 'Μήνυμα', 'settings' => 'Ρυθμίσεις ευχών & αποστολής',
     ];
 
     public array $rows = [];
@@ -156,7 +156,13 @@ class HtmlView extends BaseHtmlView
         }
 
         $this->addToolbar($screen);
-        $app->getDocument()->getWebAssetManager()->registerAndUseStyle('com_greetings.admin', 'com_greetings/admin.css');
+        // The look of the Dashboard (its stylesheets, scoped to .sp-saas-root) and its text editor.
+        $wa = $app->getDocument()->getWebAssetManager();
+        $wa->registerAndUseStyle('com_greetings.dashboard', 'com_greetings/dashboard.css', ['version' => 'auto'])
+            ->registerAndUseStyle('com_greetings.admin', 'com_greetings/admin.css', ['version' => 'auto'], [], ['com_greetings.dashboard']);
+        if (in_array($screen, ['campaign', 'settings'], true)) {
+            $wa->registerAndUseScript('com_greetings.editor', 'com_greetings/editor.js', ['version' => 'auto'], ['defer' => true]);
+        }
         parent::display($tpl);
     }
 
@@ -178,25 +184,8 @@ class HtmlView extends BaseHtmlView
 
     private function addToolbar(string $screen): void
     {
+        // The actions of each screen are in the workspace, as in the Dashboard.
         ToolbarHelper::title('Ευχές & Αποστολές: ' . self::TITLES[$screen], 'envelope');
-        switch ($screen) {
-            case 'contacts':
-                ToolbarHelper::link(Ui::url('view=contact', false), 'Νέα επαφή', 'new');
-                break;
-            case 'campaigns':
-            case 'dashboard':
-                ToolbarHelper::link(Ui::url('view=campaign', false), 'Νέα μαζική αποστολή', 'new');
-                break;
-            case 'contact':
-                ToolbarHelper::link(Ui::url('view=contacts', false), 'Επαφές', 'arrow-left');
-                break;
-            case 'campaign':
-                ToolbarHelper::link(Ui::url('view=campaigns', false), 'Αποστολές', 'arrow-left');
-                break;
-            case 'message':
-                ToolbarHelper::link(Ui::url('view=messages', false), 'Ιστορικό', 'arrow-left');
-                break;
-        }
         if ($this->canAdmin) {
             ToolbarHelper::preferences(Greetings::OPTION);
         }

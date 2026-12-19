@@ -1,0 +1,1 @@
+-- 2.1.0: no schema changes (the administrator uses the Dashboard's interface).

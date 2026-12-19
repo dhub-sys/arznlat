@@ -1,0 +1,1417 @@
+@import url('https://fonts.googleapis.com/css2?family=Geom:ital,wght@0,300..900;1,300..900&display=swap');
+/* ---- supportplans.css (Dashboard 1.40.6, scoped to .sp-saas-root) ---- */
+.sp-saas-root .sp-wrap{max-width:1200px;margin:0 auto}.sp-saas-root .sp-card{background:#fff;border:1px solid #dfe3e7;border-radius:10px;padding:20px;margin:0 0 20px}.sp-saas-root .sp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;align-items:end}.sp-saas-root .sp-grid label{display:flex;flex-direction:column;gap:5px;font-weight:600}.sp-saas-root .sp-grid input,.sp-saas-root .sp-grid select,.sp-saas-root .sp-grid textarea{padding:9px;border:1px solid #bbb;border-radius:5px;font-weight:400}.sp-saas-root .sp-wide{grid-column:1/-1}.sp-saas-root .sp-title-row{display:flex;justify-content:space-between;align-items:center;gap:15px}.sp-saas-root .sp-plan-subtitle{font-weight:700;color:var(--sp-accent,#367d22)}.sp-saas-root .sp-purchase-field{background:#f2f8ef;padding:10px;border-radius:6px}.sp-saas-root .sp-purchase-hero{display:flex;align-items:center;gap:25px;margin:18px 0;padding:15px 18px;border-top:1px solid #bbb;border-bottom:1px solid #bbb}.sp-saas-root .sp-purchase-hero span{font-weight:800}.sp-saas-root .sp-purchase-hero strong{font-size:1.25rem}.sp-saas-root .sp-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:15px 0 25px}.sp-saas-root .sp-stats>div{background:#f5f7f9;border-radius:8px;padding:15px}.sp-saas-root .sp-stats b,.sp-saas-root .sp-stats strong{display:block}.sp-saas-root .sp-stats strong{font-size:1.45rem;margin-top:5px}.sp-saas-root .sp-edit-box{margin:15px 0 28px;padding:18px;border:1px solid #dfe3e7;border-radius:8px;background:#fafbfc}.sp-saas-root .sp-edit-box h3{margin-top:0}.sp-saas-root .sp-edit-plan{margin-top:12px}.sp-saas-root .sp-delete-plan{margin-top:18px;padding-top:15px;border-top:1px solid #e2e2e2}.sp-saas-root .sp-report{max-width:950px;margin:25px auto;background:#fff;padding:30px;color:#111}.sp-saas-root .sp-report-sheet{font-family:'Geom',Arial,Helvetica,sans-serif;box-sizing:border-box}.sp-saas-root .sp-report-page{position:relative;box-sizing:border-box;background:#fff}.sp-saas-root .sp-page-content{box-sizing:border-box}.sp-saas-root .sp-report-head{margin-bottom:35px}.sp-saas-root .sp-report-topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:28px;margin-bottom:34px}.sp-saas-root .sp-logo{text-align:left;margin:0;flex:0 0 46%}.sp-saas-root .sp-logo img{display:block;width:204px;height:auto;max-width:100%}.sp-saas-root .sp-company-top{text-align:right;font-size:12px;line-height:1.55;color:#333;flex:1;padding-top:2px}.sp-saas-root .sp-company-top b{font-weight:600}.sp-saas-root .sp-report-head h1{font-size:26px;font-weight:600;margin:0;text-align:center}.sp-saas-root .sp-green-rule{height:8px;background:var(--sp-accent,#367d22);margin:8px 0 34px}.sp-saas-root .sp-doc-row,.sp-saas-root .sp-info-row{display:grid;grid-template-columns:260px 1fr;gap:15px;border-bottom:1px solid #777;padding:7px 10px;font-size:17px}.sp-saas-root .sp-doc-row span{text-align:right;font-weight:400}.sp-saas-root .sp-report-section{margin:0 0 24px}.sp-saas-root .sp-report-section h2{border-top:0;background:var(--sp-accent,#367d22);color:var(--sp-secondary,#fff);text-align:center;font-size:18px;font-weight:600;padding:9px;margin:0 0 12px}.sp-saas-root .sp-report-section h3{font-size:16px;font-weight:600;border-bottom:1px solid #777;padding:8px 10px;margin:12px 0 6px}.sp-saas-root .sp-report-section p{margin:7px 10px;line-height:1.4}.sp-saas-root .sp-plan-info-first-page{margin-top:20px}.sp-saas-root .sp-plan-description{margin:12px 10px 14px!important;line-height:1.45!important}.sp-saas-root .sp-work-table{width:100%;border-collapse:collapse;margin-top:6px}.sp-saas-root .sp-work-table th,.sp-saas-root .sp-work-table td{border-bottom:1px solid #777;text-align:left;padding:7px 5px;vertical-align:top}.sp-saas-root .sp-work-table th{font-weight:600}.sp-saas-root .sp-work-table th:first-child,.sp-saas-root .sp-work-table td:first-child{width:18%}.sp-saas-root .sp-work-table th:last-child,.sp-saas-root .sp-work-table td:last-child{width:23%;white-space:nowrap}.sp-saas-root .sp-work-table small{font-size:90%}.sp-saas-root .sp-remaining{border-top:0;background:var(--sp-accent,#367d22);color:var(--sp-secondary,#fff);text-align:center;font-weight:600;font-size:18px;padding:10px;margin-top:20px}.sp-saas-root .sp-company-block{display:none}.sp-saas-root .sp-document-footer{display:flex;align-items:stretch;border-top:2px solid #111;min-height:12mm}.sp-saas-root .sp-footer-title{flex:1;padding:6px 9px 0;font-size:12px}.sp-saas-root .sp-page-number{width:16mm;border-top:0;background:var(--sp-accent,#367d22);color:var(--sp-secondary,#fff);display:flex;align-items:center;justify-content:center;font-size:17px}.sp-saas-root .sp-no-print{margin-bottom:20px}.sp-saas-root .sp-foot{font-size:.9rem;color:#555}
+@media print{
+.sp-saas-root .sp-no-print{display:none!important}
+.sp-saas-root .sp-report{position:absolute!important;left:0!important;top:0!important;width:210mm!important;max-width:210mm!important;margin:0!important;padding:0!important;background:#fff!important}
+.sp-saas-root .sp-report-page{width:210mm!important;height:296mm!important;margin:0!important;padding:12mm 12mm 10mm!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;break-inside:avoid-page!important;page-break-inside:avoid!important}
+.sp-saas-root .sp-report-page-one{break-after:page!important;page-break-after:always!important}
+.sp-saas-root .sp-report-page-two{break-before:auto!important;page-break-before:auto!important;break-after:auto!important;page-break-after:auto!important}
+.sp-saas-root .sp-page-content{position:relative!important;flex:1 1 auto!important;min-height:0!important}
+.sp-saas-root .sp-document-footer{flex:0 0 12mm!important;min-height:12mm!important;margin:0!important}
+.sp-saas-root .sp-report-head{margin-bottom:24px!important}.sp-saas-root .sp-report-head h1{font-size:20pt!important}.sp-saas-root .sp-report-topbar{margin-bottom:24px!important}.sp-saas-root .sp-logo{margin:0!important}.sp-saas-root .sp-company-top{font-size:9pt!important}
+.sp-saas-root .sp-report-section h2,.sp-saas-root .sp-summary-heading,.sp-saas-root .sp-summary-card,.sp-saas-root .sp-summary-icon,.sp-saas-root .sp-remaining,.sp-saas-root .sp-green-rule,.sp-saas-root .sp-page-number{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+.sp-saas-root .sp-work-table{font-size:10.5pt!important}.sp-saas-root .sp-work-table tr{break-inside:avoid!important;page-break-inside:avoid!important}.sp-saas-root .sp-work-section{margin-bottom:0!important}
+}
+.sp-saas-root .sp-nav{display:flex;gap:8px;margin:0 0 16px}.sp-saas-root .sp-nav .btn{min-width:120px}
+
+/* v1.0.10 — spacious first-page report summary */
+.sp-saas-root .sp-report-page:first-of-type .sp-doc-header{margin-bottom:26px}
+.sp-saas-root .sp-plan-info-first-page{margin-top:28px!important;margin-bottom:30px}
+.sp-saas-root .sp-plan-info-first-page h2{margin-bottom:18px}
+.sp-saas-root .sp-plan-info-first-page .sp-plan-description{margin:18px 14px 22px!important;line-height:1.55!important}
+.sp-saas-root .sp-plan-info-first-page .sp-info-row{padding-top:12px;padding-bottom:12px}
+.sp-saas-root .sp-report-summary{margin:34px 10px 0}
+.sp-saas-root .sp-summary-heading{border-top:0;background:var(--sp-accent,#367d22);color:var(--sp-secondary,#fff);text-align:center;font-size:18px;font-weight:600;padding:9px 14px;margin:0 0 22px;border-radius:0}
+.sp-saas-root .sp-summary-heading:before,.sp-saas-root .sp-summary-heading:after{display:none!important;content:none!important}
+.sp-saas-root .sp-summary-cards{display:flex;gap:16px}
+.sp-saas-root .sp-summary-card{flex:1;min-width:0;background:#f6f8f6;border:1px solid #e6ece6;border-radius:10px;padding:20px 12px 22px;text-align:center;box-sizing:border-box}
+.sp-saas-root .sp-summary-icon{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;background:#dceedd;color:var(--sp-accent,#2f7f23);display:flex;align-items:center;justify-content:center}.sp-saas-root .sp-summary-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sp-saas-root .sp-summary-label{font-size:12px;font-weight:700;margin-bottom:9px}
+.sp-saas-root .sp-summary-value{font-size:22px;line-height:1.1;font-weight:700;color:var(--sp-accent,#2f7f23)}
+@media print{
+  .sp-saas-root .sp-report-page:first-of-type .sp-doc-header{margin-bottom:24px}
+  .sp-saas-root .sp-plan-info-first-page{margin-top:26px!important;margin-bottom:28px}
+  .sp-saas-root .sp-report-summary{margin-top:30px}
+  .sp-saas-root .sp-summary-cards{gap:14px}
+  .sp-saas-root .sp-summary-card{padding:16px 10px 18px}
+}
+
+/* v1.0.12 — extra breathing room on PDF page 1 */
+.sp-saas-root .sp-report-page-one .sp-report-topbar{margin-bottom:46px}
+.sp-saas-root .sp-report-page-one .sp-plan-info-first-page{margin-top:40px!important}
+.sp-saas-root .sp-report-page-one .sp-report-summary{margin-top:44px}
+@media print{
+  .sp-saas-root .sp-report-page-one .sp-report-topbar{margin-bottom:38px!important}
+  .sp-saas-root .sp-report-page-one .sp-plan-info-first-page{margin-top:34px!important}
+  .sp-saas-root .sp-report-page-one .sp-report-summary{margin-top:38px!important}
+}
+
+/* v1.0.20 standalone application shell */
+.sp-saas-root{background:#f5f6f8}
+.sp-saas-root .sp-standalone-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px;background:#fff;border-bottom:1px solid #dfe3e8;position:sticky;top:0;z-index:1000}
+.sp-saas-root .sp-standalone-bar strong{font-size:18px}
+.sp-saas-root .sp-wrap{max-width:1500px;margin:0 auto;padding:22px}
+@media(max-width:700px){.sp-saas-root .sp-standalone-bar{padding:10px 14px}.sp-saas-root .sp-wrap{padding:14px}}
+
+/* v1.0.21 — SaaS application UI */
+.sp-saas-root{
+ --sp-ui-bg:#f4f7fb;--sp-ui-card:#fff;--sp-ui-text:#172033;--sp-ui-muted:#748096;
+ --sp-ui-line:#e6eaf0;--sp-ui-primary:#3157d5;--sp-ui-primary2:#243fa5;
+ --sp-ui-shadow:0 12px 35px rgba(25,38,70,.08);--sp-ui-radius:18px
+}
+.sp-saas-root{background:var(--sp-ui-bg)!important;color:var(--sp-ui-text)}
+.sp-saas-root{min-height:100vh}
+.sp-saas-root .sp-app{min-height:calc(100vh - 72px);background:
+ radial-gradient(circle at 92% 0,rgba(49,87,213,.08),transparent 26rem),
+ var(--sp-ui-bg)}
+.sp-saas-root .sp-appbar{height:72px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--sp-ui-line);position:sticky;top:0;z-index:1000;backdrop-filter:blur(14px)}
+.sp-saas-root .sp-brand{display:flex;align-items:center;gap:12px}.sp-saas-root .sp-brandmark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,var(--sp-ui-primary),var(--sp-ui-primary2));color:#fff;font-weight:800;box-shadow:0 7px 18px rgba(49,87,213,.22)}
+.sp-saas-root .sp-brand strong{display:block;font-size:15px;line-height:1.1}.sp-saas-root .sp-brand small{display:block;margin-top:4px;color:var(--sp-ui-muted);font-size:11px}
+.sp-saas-root .sp-app-actions{display:flex;align-items:center;gap:12px}.sp-saas-root .sp-app-status{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--sp-ui-muted)}.sp-saas-root .sp-app-status i{width:8px;height:8px;border-radius:50%;background:#2fb36f;box-shadow:0 0 0 4px rgba(47,179,111,.12)}
+.sp-saas-root .sp-icon-btn{padding:8px 12px;border:1px solid var(--sp-ui-line);border-radius:10px;text-decoration:none;color:var(--sp-ui-text);background:#fff;font-size:12px}
+.sp-saas-root .sp-wrap{max-width:1480px!important;margin:0 auto!important;padding:28px!important}
+.sp-saas-root .sp-nav{display:flex;gap:8px;padding:6px;background:#fff;border:1px solid var(--sp-ui-line);border-radius:14px;width:max-content;box-shadow:0 5px 18px rgba(25,38,70,.04);margin-bottom:28px}
+.sp-saas-root .sp-nav .btn{border:0!important;border-radius:10px!important;padding:9px 14px!important;font-weight:650!important;background:transparent!important;color:var(--sp-ui-muted)!important}
+.sp-saas-root .sp-nav .btn-primary{background:#eef2ff!important;color:var(--sp-ui-primary)!important}
+.sp-saas-root .sp-dashboard-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:4px 0 24px}
+.sp-saas-root .sp-dashboard-head h1{font-size:30px;letter-spacing:-.7px;margin:4px 0 6px;color:var(--sp-ui-text)}
+.sp-saas-root .sp-dashboard-head p{margin:0;color:var(--sp-ui-muted);font-size:14px}
+.sp-saas-root .sp-eyebrow{font-size:12px;font-weight:700;letter-spacing:0;color:var(--sp-ui-primary)}
+.sp-saas-root .sp-primary-action{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--sp-ui-primary),var(--sp-ui-primary2));color:#fff!important;text-decoration:none!important;border-radius:12px;padding:11px 17px;font-weight:700;box-shadow:0 9px 22px rgba(49,87,213,.2)}
+.sp-saas-root .sp-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.sp-saas-root .sp-kpis article{background:var(--sp-ui-card);border:1px solid var(--sp-ui-line);border-radius:var(--sp-ui-radius);padding:20px 22px;box-shadow:0 7px 24px rgba(25,38,70,.045)}
+.sp-saas-root .sp-kpis span,.sp-saas-root .sp-kpis small{display:block;color:var(--sp-ui-muted)}.sp-saas-root .sp-kpis span{font-size:12px;font-weight:700}.sp-saas-root .sp-kpis strong{display:block;font-size:29px;letter-spacing:-1px;margin:7px 0 2px}.sp-saas-root .sp-kpis small{font-size:11px}
+.sp-saas-root .sp-card{border:1px solid var(--sp-ui-line)!important;border-radius:var(--sp-ui-radius)!important;box-shadow:var(--sp-ui-shadow)!important;background:#fff!important;padding:22px!important}
+.sp-saas-root .sp-card h2,.sp-saas-root .sp-card h3,.sp-saas-root .sp-card h4{color:var(--sp-ui-text)}
+.sp-saas-root .table-responsive{border:1px solid var(--sp-ui-line);border-radius:14px;overflow:hidden}
+.sp-saas-root .table{margin:0!important}.sp-saas-root .table thead th{background:#f8f9fc!important;color:#667085!important;text-transform:none;font-size:10px;letter-spacing:.6px;border-bottom:1px solid var(--sp-ui-line)!important;padding:13px 14px!important}.sp-saas-root .table td{padding:14px!important;vertical-align:middle!important;border-color:#eef1f5!important}
+.sp-saas-root .table tbody tr:hover{background:#fafbff}
+.sp-saas-root input,.sp-saas-root select,.sp-saas-root textarea,.sp-saas-root .form-control{border-radius:10px!important;border-color:#dfe4ec!important;background:#fff!important;min-height:42px}
+.sp-saas-root textarea{min-height:auto!important}
+.sp-saas-root .btn{border-radius:10px!important}.sp-saas-root .btn-primary{background:var(--sp-ui-primary)!important;border-color:var(--sp-ui-primary)!important}
+.sp-saas-root .sp-stats{gap:12px!important}.sp-saas-root .sp-stats>div{border-radius:14px!important;border:1px solid var(--sp-ui-line)!important;background:#fafbfe!important}
+.sp-saas-root .sp-purchase-hero{border-radius:14px!important}
+@media(max-width:800px){.sp-saas-root .sp-wrap{padding:16px!important}.sp-saas-root .sp-appbar{padding:0 16px}.sp-saas-root .sp-kpis{grid-template-columns:1fr}.sp-saas-root .sp-dashboard-head{align-items:flex-start;flex-direction:column}.sp-saas-root .sp-nav{width:100%;overflow:auto}.sp-saas-root .sp-app-status{display:none}}
+
+.sp-saas-root{--sp-ui-primary:#367d22;--sp-ui-primary2:#245719}
+.sp-saas-root .sp-brandlogo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid var(--sp-ui-line);overflow:hidden;padding:4px;box-sizing:border-box}
+.sp-saas-root .sp-brandlogo img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.sp-saas-root .sp-brandmark{background:linear-gradient(145deg,var(--sp-ui-primary),var(--sp-ui-primary2))}
+.sp-saas-root .sp-primary-action{background:linear-gradient(135deg,var(--sp-ui-primary),var(--sp-ui-primary2))}
+.sp-saas-root .sp-nav .btn-primary{background:color-mix(in srgb,var(--sp-ui-primary) 10%,white)!important;color:var(--sp-ui-primary)!important}
+.sp-saas-root .btn-primary{background:var(--sp-ui-primary)!important;border-color:var(--sp-ui-primary)!important}
+.sp-saas-root .table thead th{text-transform:none!important;letter-spacing:0!important;font-size:12px!important}
+.sp-saas-root h1,.sp-saas-root h2,.sp-saas-root h3,.sp-saas-root h4,.sp-saas-root h5,.sp-saas-root h6,.sp-saas-root .sp-dashboard-head h1{text-transform:none!important}
+
+/* v1.0.26 typography */
+.sp-saas-root,.sp-saas-root button,.sp-saas-root input,.sp-saas-root select,.sp-saas-root textarea,.sp-saas-root .btn,.sp-saas-root .sp-app,.sp-saas-root .sp-appbar{
+  font-family:'Geom',Arial,Helvetica,sans-serif!important;
+}
+
+/* v1.0.27 standalone UX refresh */
+.sp-saas-root{min-height:100vh;background:#f6f8fb;color:#182230}
+.sp-saas-root .sp-appbar{height:72px;padding:0 28px;border-bottom:1px solid #e7ebf1;box-shadow:none;background:rgba(255,255,255,.96);backdrop-filter:blur(12px)}
+.sp-saas-root .sp-brand{gap:12px}.sp-saas-root .sp-brand strong{font-size:15px;letter-spacing:-.2px}.sp-saas-root .sp-brand small{font-size:11px;color:#7a8493}
+.sp-saas-root .sp-brandmark,.sp-saas-root .sp-brandlogo{width:40px;height:40px;border-radius:11px}
+.sp-saas-root .sp-app-status{background:#f4f7f5;border:1px solid #e2ebe5;color:#4f6657;padding:7px 10px;border-radius:999px}
+.sp-saas-root .sp-icon-btn{border:1px solid #e3e8ef;background:#fff;border-radius:10px;padding:9px 12px;color:#4b5565;font-weight:600}
+.sp-saas-root .sp-app{padding:24px 26px 42px}.sp-saas-root .sp-wrap{max-width:1380px;margin:0 auto}
+.sp-saas-root .sp-nav{display:inline-flex;gap:4px;padding:4px;margin-bottom:24px;background:#eef1f5;border:1px solid #e5e9ef;border-radius:12px}
+.sp-saas-root .sp-nav .btn{border:0!important;border-radius:9px!important;box-shadow:none!important;padding:8px 13px!important;font-size:13px!important;font-weight:650!important;background:transparent!important;color:#667085!important}
+.sp-saas-root .sp-nav .btn-primary{background:#fff!important;color:var(--sp-ui-primary)!important;box-shadow:0 1px 3px rgba(16,24,40,.08)!important}
+.sp-saas-root .sp-dashboard-head{align-items:flex-end;margin:0 0 20px}.sp-saas-root .sp-dashboard-head h1{font-size:28px;letter-spacing:-.7px;line-height:1.15;margin:3px 0 6px}
+.sp-saas-root .sp-dashboard-head p{font-size:14px;color:#667085;max-width:680px}
+.sp-saas-root .sp-eyebrow{font-size:12px!important;font-weight:650!important;color:var(--sp-ui-primary);margin-bottom:3px}
+.sp-saas-root .sp-primary-action,.sp-saas-root .btn-primary{border-radius:10px!important;box-shadow:0 1px 2px rgba(16,24,40,.08)!important;font-weight:650!important}
+.sp-saas-root .sp-kpis{gap:14px;margin-bottom:18px}.sp-saas-root .sp-kpi{border:1px solid #e7ebf1;border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.025);padding:17px 18px}
+.sp-saas-root .sp-kpi-label{font-size:12px;color:#667085;font-weight:600}.sp-saas-root .sp-kpi-value{font-size:25px;letter-spacing:-.5px}
+.sp-saas-root .sp-panel,.sp-saas-root .card{border:1px solid #e7ebf1!important;border-radius:14px!important;box-shadow:0 1px 3px rgba(16,24,40,.035)!important;background:#fff}
+.sp-saas-root .sp-table-wrap{border:1px solid #e7ebf1;border-radius:14px;overflow:hidden;background:#fff}
+.sp-saas-root .table{margin:0}.sp-saas-root .table thead th{background:#f9fafb!important;color:#667085!important;border-bottom:1px solid #e7ebf1!important;padding:11px 14px!important}
+.sp-saas-root .table tbody td{padding:13px 14px!important;border-color:#edf0f4!important;vertical-align:middle}.sp-saas-root .table tbody tr:hover{background:#fbfcfd}
+.sp-saas-root .form-control,.sp-saas-root .form-select,.sp-saas-root input[type=text],.sp-saas-root input[type=number],.sp-saas-root input[type=email],.sp-saas-root input[type=url],.sp-saas-root textarea,.sp-saas-root select{border:1px solid #d9dfe8!important;border-radius:10px!important;min-height:42px;box-shadow:0 1px 2px rgba(16,24,40,.02)!important}
+.sp-saas-root .form-control:focus,.sp-saas-root .form-select:focus,.sp-saas-root input:focus,.sp-saas-root textarea:focus,.sp-saas-root select:focus{border-color:var(--sp-ui-primary)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--sp-ui-primary) 12%,transparent)!important}
+.sp-saas-root label,.sp-saas-root .form-label{font-size:13px;font-weight:650;color:#344054;margin-bottom:6px}
+.sp-saas-root .sp-settings-section,.sp-saas-root .sp-form-section{border:1px solid #e7ebf1;border-radius:14px;background:#fff;padding:20px;margin-bottom:16px}
+@media(max-width:760px){.sp-saas-root .sp-appbar{padding:0 15px}.sp-saas-root .sp-app{padding:18px 14px 32px}.sp-saas-root .sp-app-status{display:none}.sp-saas-root .sp-nav{display:flex;overflow:auto;width:100%;box-sizing:border-box}.sp-saas-root .sp-nav .btn{flex:1;white-space:nowrap}.sp-saas-root .sp-dashboard-head{align-items:flex-start}.sp-saas-root .sp-dashboard-head h1{font-size:24px}}
+
+/* v1.0.28 — real SaaS sidebar layout */
+.sp-saas-root .sp-app{padding:0!important}
+.sp-saas-root .sp-wrap{max-width:none!important;margin:0!important}
+.sp-saas-root .sp-app-layout{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:calc(100vh - 72px)}
+.sp-saas-root .sp-sidebar{position:sticky;top:72px;height:calc(100vh - 72px);box-sizing:border-box;background:#fff;border-right:1px solid #e7ebf1;padding:22px 14px 16px;display:flex;flex-direction:column;z-index:5}
+.sp-saas-root .sp-sidebar-section-label{padding:0 10px 9px;font-size:11px;font-weight:700;color:#98a2b3}
+.sp-saas-root .sp-side-nav{display:flex;flex-direction:column;gap:4px}
+.sp-saas-root .sp-side-link{display:flex;align-items:center;gap:11px;min-height:42px;padding:0 11px;border-radius:10px;color:#475467;text-decoration:none;font-size:14px;font-weight:620;transition:background .15s ease,color .15s ease}
+.sp-saas-root .sp-side-link:hover{background:#f7f8fa;color:#182230;text-decoration:none}
+.sp-saas-root .sp-side-link.is-active{background:color-mix(in srgb,var(--sp-ui-primary) 9%,white);color:var(--sp-ui-primary);font-weight:700}
+.sp-saas-root .sp-side-icon{width:20px;height:20px;display:grid;place-items:center;flex:0 0 20px}
+.sp-saas-root .sp-side-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sp-saas-root .sp-sidebar-bottom{margin-top:auto;border-top:1px solid #edf0f4;padding:14px 5px 0}
+.sp-saas-root .sp-sidebar-help{padding:8px 6px 14px;display:flex;flex-direction:column;gap:3px}
+.sp-saas-root .sp-sidebar-help strong{font-size:12px;color:#344054}.sp-saas-root .sp-sidebar-help span{font-size:11px;line-height:1.45;color:#98a2b3}
+.sp-saas-root .sp-side-joomla{display:flex;align-items:center;gap:8px;padding:9px 8px;color:#667085;text-decoration:none;font-size:12px;font-weight:650;border-radius:9px}
+.sp-saas-root .sp-side-joomla:hover{background:#f7f8fa;color:#344054}
+.sp-saas-root .sp-workspace{min-width:0;padding:28px 32px 48px;background:#f7f8fb}
+.sp-saas-root .sp-workspace>.sp-dashboard-head{max-width:1180px}
+.sp-saas-root .sp-workspace>.sp-kpis,.sp-saas-root .sp-workspace>.sp-panel,.sp-saas-root .sp-workspace>.sp-table-wrap,.sp-saas-root .sp-workspace>.card,.sp-saas-root .sp-workspace>form{max-width:1180px}
+.sp-saas-root .sp-header-context{font-size:12px;color:#98a2b3;font-weight:650}
+@media(max-width:900px){
+ .sp-saas-root .sp-app-layout{grid-template-columns:72px minmax(0,1fr)}
+ .sp-saas-root .sp-sidebar{padding:18px 9px 14px}
+ .sp-saas-root .sp-sidebar-section-label,.sp-saas-root .sp-side-link>span:last-child,.sp-saas-root .sp-sidebar-help,.sp-saas-root .sp-side-joomla>span:last-child{display:none}
+ .sp-saas-root .sp-side-link{justify-content:center;padding:0}.sp-saas-root .sp-side-icon{width:22px;height:22px}
+ .sp-saas-root .sp-sidebar-bottom{padding-top:10px}.sp-saas-root .sp-side-joomla{justify-content:center;font-size:18px}
+ .sp-saas-root .sp-workspace{padding:24px 22px 40px}
+}
+@media(max-width:620px){
+ .sp-saas-root .sp-app-layout{display:block}
+ .sp-saas-root .sp-sidebar{position:sticky;top:72px;height:auto;padding:7px 10px;border-right:0;border-bottom:1px solid #e7ebf1;display:block}
+ .sp-saas-root .sp-sidebar-section-label,.sp-saas-root .sp-sidebar-bottom{display:none}
+ .sp-saas-root .sp-side-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+ .sp-saas-root .sp-side-link{justify-content:center;min-height:40px}
+ .sp-saas-root .sp-side-link>span:last-child{display:inline;font-size:12px}
+ .sp-saas-root .sp-workspace{padding:20px 14px 34px}
+}
+
+/* v1.0.29 standard application palette — PDF branding remains personalized */
+.sp-saas-root{--sp-ui-primary:#2563eb!important;--sp-ui-primary2:#1d4ed8!important;--sp-ui-bg:#f7f8fa!important;--sp-ui-line:#e5e7eb!important;--sp-ui-text:#111827!important;--sp-ui-muted:#6b7280!important}
+.sp-saas-root .sp-brandmark{background:#2563eb!important}
+.sp-saas-root .sp-side-link.is-active{background:#eff6ff!important;color:#1d4ed8!important}
+.sp-saas-root .sp-workspace{background:#f7f8fa!important}
+.sp-saas-root .btn-primary,.sp-saas-root .sp-primary-action{background:#2563eb!important;border-color:#2563eb!important}
+.sp-saas-root .btn-primary:hover,.sp-saas-root .sp-primary-action:hover{background:#1d4ed8!important;border-color:#1d4ed8!important}
+.sp-saas-root input:focus,.sp-saas-root textarea:focus,.sp-saas-root select:focus{border-color:#2563eb!important;box-shadow:0 0 0 3px rgba(37,99,235,.12)!important}
+
+/* v1.0.32 full-height SaaS shell */
+.sp-saas-root{margin:0!important;padding:0!important}
+.sp-saas-root{min-height:100vh!important;background:#f6f8fc!important;--sp-shell-blue:#172554;--sp-shell-blue2:#1e3a8a}
+.sp-saas-root .sp-appbar{position:fixed!important;top:0!important;left:0!important;right:0!important;height:78px!important;z-index:30!important;padding:0 28px 0 24px!important;background:linear-gradient(110deg,#fff 0%,#fff 58%,#f5f8ff 100%)!important;border-bottom:1px solid #e4e9f2!important;box-shadow:0 8px 30px rgba(15,23,42,.055)!important}
+.sp-saas-root .sp-brand{gap:14px!important}.sp-saas-root .sp-brandlogo,.sp-saas-root .sp-brandmark{width:50px!important;height:50px!important;border-radius:14px!important;flex:0 0 50px!important;box-shadow:0 8px 20px rgba(37,99,235,.16)!important}
+.sp-saas-root .sp-brandlogo{background:#fff!important;border:1px solid #dfe6f1!important;padding:6px!important}
+.sp-saas-root .sp-brandmark{display:grid!important;place-items:center!important;background:linear-gradient(145deg,#2563eb,#1d4ed8)!important;color:#fff!important;font-size:16px!important;font-weight:800!important}
+.sp-saas-root .sp-brand-copy strong{display:block!important;color:#111827!important;font-size:16px!important;font-weight:760!important;line-height:1.2!important}.sp-saas-root .sp-brand-copy small{display:block!important;margin-top:3px!important;color:#7b8799!important;font-size:11px!important;font-weight:550!important}
+.sp-saas-root .sp-header-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #dfe6f1;border-radius:999px;background:#fff;color:#526071;font-size:12px;font-weight:650;box-shadow:0 2px 8px rgba(15,23,42,.035)}.sp-saas-root .sp-header-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.10)}
+.sp-saas-root .sp-app{padding:78px 0 0!important}.sp-saas-root .sp-wrap{padding:0!important;margin:0!important;max-width:none!important}
+.sp-saas-root .sp-app-layout{display:grid!important;grid-template-columns:248px minmax(0,1fr)!important;min-height:calc(100vh - 78px)!important}
+.sp-saas-root .sp-sidebar{position:fixed!important;left:0!important;top:78px!important;bottom:0!important;width:248px!important;height:auto!important;margin:0!important;padding:25px 15px 18px!important;background:linear-gradient(180deg,#172554 0%,#162a62 55%,#13204a 100%)!important;border:0!important;border-radius:0!important;color:#fff!important;box-shadow:12px 0 34px rgba(15,23,42,.08)!important;overflow-y:auto!important}
+.sp-saas-root .sp-sidebar-section-label{padding:0 12px 11px!important;color:#93a9db!important;font-size:10px!important;font-weight:750!important;letter-spacing:.35px!important}
+.sp-saas-root .sp-side-nav{gap:6px!important}.sp-saas-root .sp-side-link{min-height:46px!important;padding:0 13px!important;border-radius:11px!important;color:#cbd8f5!important;font-size:13px!important;font-weight:620!important}.sp-saas-root .sp-side-link:hover{background:rgba(255,255,255,.075)!important;color:#fff!important}.sp-saas-root .sp-side-link.is-active{background:#fff!important;color:#1d4ed8!important;box-shadow:0 7px 18px rgba(3,12,35,.16)!important}
+.sp-saas-root .sp-side-icon{width:21px!important;height:21px!important;flex-basis:21px!important}.sp-saas-root .sp-side-icon svg{width:20px!important;height:20px!important;stroke-width:1.8!important}
+.sp-saas-root .sp-sidebar-bottom{margin-top:auto!important;border-top:1px solid rgba(255,255,255,.11)!important;padding:15px 6px 0!important}.sp-saas-root .sp-sidebar-help strong{color:#fff!important}.sp-saas-root .sp-sidebar-help span{color:#9eb0d6!important}.sp-saas-root .sp-side-joomla{color:#b8c8ea!important}.sp-saas-root .sp-side-joomla:hover{background:rgba(255,255,255,.07)!important;color:#fff!important}
+.sp-saas-root .sp-workspace{grid-column:2!important;min-width:0!important;padding:34px 38px 52px!important;background:#f6f8fc!important}.sp-saas-root .sp-dashboard-head{padding:0 2px 4px!important;margin-bottom:22px!important}.sp-saas-root .sp-dashboard-head h1{font-size:29px!important;color:#101828!important}
+.sp-saas-root .sp-card,.sp-saas-root .sp-panel,.sp-saas-root .card,.sp-saas-root .sp-kpis article,.sp-saas-root .sp-kpi{border-color:#e4e9f1!important;box-shadow:0 5px 18px rgba(15,23,42,.04)!important}
+@media(max-width:900px){.sp-saas-root .sp-app-layout{grid-template-columns:78px minmax(0,1fr)!important}.sp-saas-root .sp-sidebar{width:78px!important;padding:20px 10px!important}.sp-saas-root .sp-workspace{grid-column:2!important;padding:27px 24px 42px!important}.sp-saas-root .sp-side-link{padding:0!important;justify-content:center!important}}
+@media(max-width:620px){.sp-saas-root .sp-appbar{height:70px!important;padding:0 14px!important}.sp-saas-root .sp-brandlogo,.sp-saas-root .sp-brandmark{width:43px!important;height:43px!important;flex-basis:43px!important}.sp-saas-root .sp-brand-copy strong{font-size:14px!important}.sp-saas-root .sp-brand-copy small{display:none!important}.sp-saas-root .sp-header-pill{padding:7px 9px!important;font-size:11px!important}.sp-saas-root .sp-app{padding-top:70px!important}.sp-saas-root .sp-app-layout{display:block!important;min-height:calc(100vh - 70px)!important}.sp-saas-root .sp-sidebar{position:sticky!important;top:70px!important;bottom:auto!important;width:100%!important;height:auto!important;padding:8px 10px!important;background:#172554!important;box-shadow:0 5px 14px rgba(15,23,42,.10)!important}.sp-saas-root .sp-side-nav{display:grid!important;grid-template-columns:repeat(3,1fr)!important}.sp-saas-root .sp-side-link{min-height:42px!important;gap:7px!important}.sp-saas-root .sp-side-link>span:last-child{display:inline!important;font-size:11px!important}.sp-saas-root .sp-sidebar-section-label,.sp-saas-root .sp-sidebar-bottom{display:none!important}.sp-saas-root .sp-workspace{padding:22px 14px 36px!important}}
+
+/* v1.0.38 — fluid dashboard + natural logo */
+.sp-saas-root .sp-workspace{
+  width:auto!important;
+  max-width:none!important;
+  padding-right:clamp(20px,2.5vw,42px)!important;
+  padding-left:clamp(20px,2.5vw,42px)!important;
+}
+.sp-saas-root .sp-workspace > *,
+.sp-saas-root .sp-dashboard,
+.sp-saas-root .sp-dashboard-main,
+.sp-saas-root .sp-content,
+.sp-saas-root .sp-content-area{
+  width:100%!important;
+  max-width:none!important;
+}
+.sp-saas-root .sp-dashboard-head{
+  width:100%!important;
+  max-width:none!important;
+}
+.sp-saas-root .sp-kpis{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%!important;
+  max-width:none!important;
+  gap:14px!important;
+}
+.sp-saas-root .sp-kpis > *,
+.sp-saas-root .sp-kpi{
+  min-width:0!important;
+  width:100%!important;
+}
+.sp-saas-root .sp-panel,
+.sp-saas-root .sp-card,
+.sp-saas-root .sp-list-card{
+  width:100%!important;
+  max-width:none!important;
+}
+.sp-saas-root .sp-table-wrap,
+.sp-saas-root .sp-table-container{
+  width:100%!important;
+  max-width:none!important;
+  overflow-x:auto!important;
+}
+.sp-saas-root .sp-app-layout{
+  width:100%!important;
+}
+.sp-saas-root .sp-brandlogo.sp-brandlogo-natural{
+  width:auto!important;
+  height:48px!important;
+  max-width:150px!important;
+  flex:0 0 auto!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.sp-saas-root .sp-brand:has(.sp-brandlogo-natural){
+  gap:13px!important;
+}
+@media(min-width:1500px){
+  .sp-saas-root .sp-workspace{
+    padding-left:clamp(34px,3vw,58px)!important;
+    padding-right:clamp(34px,3vw,58px)!important;
+  }
+  .sp-saas-root .sp-kpis{gap:18px!important}
+}
+@media(max-width:1050px){
+  .sp-saas-root .sp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .sp-saas-root .sp-kpis > *:last-child:nth-child(odd){grid-column:1/-1!important}
+}
+@media(max-width:720px){
+  .sp-saas-root .sp-workspace{padding-left:15px!important;padding-right:15px!important}
+  .sp-saas-root .sp-kpis{grid-template-columns:1fr!important;gap:10px!important}
+  .sp-saas-root .sp-kpis > *:last-child:nth-child(odd){grid-column:auto!important}
+  .sp-saas-root .sp-brandlogo.sp-brandlogo-natural{height:40px!important;max-width:118px!important}
+}
+/* v1.0.39 — settings media upload + hover help */
+.sp-saas-root .sp-media-row{display:flex!important;align-items:stretch!important;gap:10px!important;width:100%!important}
+.sp-saas-root .sp-media-row .form-control{min-width:0!important;flex:1 1 auto!important}
+.sp-saas-root .sp-media-button{flex:0 0 auto!important;margin-left:2px!important;padding-inline:16px!important}
+.sp-saas-root .sp-upload-name{display:block;min-height:15px;margin-top:4px;color:#667085;font-size:11px;font-weight:500}
+.sp-saas-root .sp-label-tooltip{position:relative;display:inline-flex!important;align-items:center;align-self:flex-start;cursor:help;width:max-content;max-width:100%;outline:none}
+.sp-saas-root .sp-label-tooltip::after{content:attr(data-tooltip);position:absolute;left:0;bottom:calc(100% + 9px);z-index:60;width:max-content;max-width:280px;padding:8px 10px;border-radius:8px;background:#101828;color:#fff;font-size:11px;font-weight:500;line-height:1.4;box-shadow:0 8px 24px rgba(15,23,42,.18);opacity:0;visibility:hidden;transform:translateY(4px);transition:.15s ease;pointer-events:none;white-space:normal}
+.sp-saas-root .sp-label-tooltip::before{content:"";position:absolute;left:18px;bottom:calc(100% + 4px);z-index:61;border:5px solid transparent;border-top-color:#101828;opacity:0;visibility:hidden;transition:.15s ease}
+.sp-saas-root .sp-label-tooltip:hover::after,.sp-saas-root .sp-label-tooltip:hover::before,.sp-saas-root .sp-label-tooltip:focus::after,.sp-saas-root .sp-label-tooltip:focus::before{opacity:1;visibility:visible;transform:translateY(0)}
+@media(max-width:620px){.sp-saas-root .sp-media-row{flex-wrap:wrap!important}.sp-saas-root .sp-media-button{width:100%!important;margin-left:0!important}.sp-saas-root .sp-label-tooltip::after{max-width:230px}}
+
+/* v1.0.40 settings alignment, watermark and PDF totals */
+.sp-saas-root .sp-grid>.sp-logo-field{align-self:start!important}
+.sp-saas-root .sp-logo-field .sp-media-row{min-height:38px!important}
+.sp-saas-root .sp-logo-field .sp-media-row .form-control,.sp-saas-root .sp-logo-field .sp-media-button{height:38px!important}
+.sp-saas-root .sp-pdf-watermark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:62%;max-height:55%;object-fit:contain;opacity:.065;z-index:0;pointer-events:none;filter:grayscale(1)}
+.sp-saas-root .sp-report-page{position:relative!important;overflow:hidden!important}
+.sp-saas-root .sp-report-page .sp-page-content,.sp-saas-root .sp-report-page .sp-document-footer{position:relative;z-index:1}
+.sp-saas-root .sp-pdf-totals{width:min(100%,420px);margin:22px 0 0 auto;border:1px solid #dfe5ec;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.94)}
+.sp-saas-root .sp-pdf-totals>div{display:flex;justify-content:space-between;gap:24px;padding:9px 13px;border-bottom:1px solid #e8edf2;font-size:12px}
+.sp-saas-root .sp-pdf-totals>div:last-child{border-bottom:0}.sp-saas-root .sp-pdf-totals span{color:#5f6b7a}.sp-saas-root .sp-pdf-totals strong{color:#172033}
+.sp-saas-root .sp-pdf-totals .sp-pdf-grand-total{background:color-mix(in srgb,var(--sp-accent) 8%,white);font-size:13px}.sp-saas-root .sp-pdf-totals .sp-pdf-grand-total strong{color:var(--sp-accent)}
+@media print{.sp-saas-root .sp-pdf-watermark{-webkit-print-color-adjust:exact;print-color-adjust:exact}.sp-saas-root .sp-pdf-totals{break-inside:avoid}}
+
+/* v1.0.43 — settings uploads + login positioning */
+.sp-saas-root .sp-upload-setting,
+.sp-saas-root .sp-logo-field.sp-upload-setting{
+  grid-column:1/-1!important;
+  width:100%!important;
+  max-width:none!important;
+}
+.sp-saas-root .sp-upload-setting .sp-upload-control,
+.sp-saas-root .sp-logo-field.sp-upload-setting .sp-upload-control{
+  display:flex!important;
+  align-items:center!important;
+  gap:12px!important;
+  width:100%!important;
+}
+.sp-saas-root .sp-upload-setting .sp-upload-control input[type="text"],
+.sp-saas-root .sp-logo-field.sp-upload-setting input[type="text"]{
+  flex:1 1 auto!important;
+  min-width:0!important;
+}
+.sp-saas-root .sp-upload-setting .sp-upload-button{flex:0 0 auto!important;white-space:nowrap!important}
+
+/* v1.0.44 — visible settings save action */
+.sp-saas-root .sp-settings-savebar{
+  position:sticky;
+  bottom:18px;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  width:100%;
+  margin-top:24px;
+  padding:14px 16px;
+  border:1px solid #dfe5ee;
+  border-radius:14px;
+  background:rgba(255,255,255,.96);
+  box-shadow:0 12px 34px rgba(15,23,42,.10);
+  backdrop-filter:blur(10px);
+}
+.sp-saas-root .sp-settings-savecopy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sp-saas-root .sp-settings-savecopy strong{font-size:14px;color:#111827}
+.sp-saas-root .sp-settings-savecopy span{font-size:12px;color:#667085}
+.sp-saas-root .sp-settings-savebtn{
+  flex:0 0 auto;
+  min-width:132px;
+  min-height:42px;
+  border-radius:10px!important;
+  font-weight:700!important;
+}
+@media(max-width:720px){
+  .sp-saas-root .sp-settings-savebar{bottom:10px;align-items:stretch;flex-direction:column;gap:10px}
+  .sp-saas-root .sp-settings-savebtn{width:100%}
+}
+
+/* v1.0.48 */
+.sp-saas-root .sp-saved-file{display:block;margin-top:7px;color:#475467;font-size:12px}
+.sp-saas-root .sp-opacity-setting{padding-top:2px}
+.sp-saas-root .sp-opacity-row{display:flex;align-items:center;gap:14px;min-height:42px}
+.sp-saas-root .sp-opacity-row input[type=range]{flex:1;min-width:160px}
+.sp-saas-root .sp-opacity-row output{min-width:54px;padding:6px 9px;border:1px solid #dfe5ee;border-radius:8px;background:#f8fafc;text-align:center;font-weight:700;color:#344054}
+
+.sp-saas-root .sp-summary-icon{width:30px;height:30px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#111827!important}
+.sp-saas-root .sp-summary-icon svg{width:26px;height:26px;display:block;fill:none;stroke:#111827!important;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sp-saas-root .sp-summary-label,.sp-saas-root .sp-summary-value{color:#111827!important}
+
+.sp-saas-root .sp-summary-grid:has(.sp-summary-card:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
+
+/* v1.0.66 - Distinct financial summary panel on PDF page 2 */
+.sp-saas-root .sp-financial-summary{
+  width:58%;
+  margin:22px 0 0 auto;
+  padding:0;
+  border:1.5px solid var(--sp-accent,#f59e0b);
+  border-radius:10px;
+  background:#fffaf2;
+  overflow:hidden;
+  box-shadow:none;
+  break-inside:avoid;
+  page-break-inside:avoid;
+}
+.sp-saas-root .sp-financial-title{
+  padding:10px 13px;
+  margin:0;
+  background:var(--sp-accent,#f59e0b);
+  color:var(--sp-secondary,#fff)!important;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.01em;
+}
+.sp-saas-root .sp-financial-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:9px 13px;
+  border-top:1px solid rgba(17,24,39,.10);
+  background:transparent;
+  color:#111827!important;
+}
+.sp-saas-root .sp-financial-row:first-of-type{border-top:0}
+.sp-saas-root .sp-financial-row span,
+.sp-saas-root .sp-financial-row strong{color:#111827!important}
+.sp-saas-root .sp-financial-row:last-child{
+  background:#fff3df;
+  font-weight:800;
+}
+@media print{
+  .sp-saas-root .sp-financial-summary{
+    display:block!important;
+    visibility:visible!important;
+    border:1.5px solid var(--sp-accent,#f59e0b)!important;
+    background:#fffaf2!important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .sp-saas-root .sp-financial-title{
+    background:var(--sp-accent,#f59e0b)!important;
+    color:var(--sp-secondary,#fff)!important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+  .sp-saas-root .sp-financial-row:last-child{
+    background:#fff3df!important;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+}
+
+.sp-saas-root .sp-settings-subsection{margin-top:10px;padding-top:14px;border-top:1px solid #e5e7eb}.sp-saas-root .sp-settings-subsection h3{margin:0 0 5px;font-size:16px}.sp-saas-root .sp-settings-subsection p{margin:0;color:#6b7280;font-size:13px}
+
+.sp-saas-root .sp-bank-editor{display:block}
+.sp-saas-root .sp-bank-editor-head,.sp-saas-root .sp-bank-edit-row{display:grid;grid-template-columns:1fr 1.55fr 1.25fr 42px;gap:10px;align-items:center}
+.sp-saas-root .sp-bank-editor-head{font-size:12px;font-weight:700;color:#6b7280;margin-bottom:6px;padding:0 2px}
+.sp-saas-root .sp-bank-edit-row{margin-bottom:8px}
+.sp-saas-root .sp-bank-edit-row .form-control{width:100%;min-width:0}
+.sp-saas-root .sp-bank-remove{height:38px;padding:0;font-size:20px;line-height:1}
+.sp-saas-root #sp-bank-add{margin-top:4px}
+@media(max-width:800px){
+ .sp-saas-root .sp-bank-editor-head{display:none}
+ .sp-saas-root .sp-bank-edit-row{grid-template-columns:1fr}
+ .sp-saas-root .sp-bank-remove{width:42px}
+}
+
+/* v1.0.72 - spacing between service-plan toolbar and content */
+.sp-saas-root .sp-serviceplans-actions{margin-bottom:18px!important}
+
+/* v1.0.73 - breathing room below package edit toolbar */
+.sp-saas-root .sp-package-edit-actions{
+  margin-bottom:20px!important;
+}
+
+/* v1.3.1 – compact button system for the whole Service Hub */
+.sp-saas-root .btn,
+.sp-saas-root .sp-primary-action{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;font-size:13.5px!important;font-weight:600!important;line-height:1.35!important;padding:7px 14px!important;border-radius:8px!important;min-height:0!important;height:auto!important;letter-spacing:0!important;box-shadow:none!important;white-space:nowrap}
+.sp-saas-root .btn-sm{font-size:12.5px!important;padding:4px 10px!important;border-radius:7px!important}
+.sp-saas-root .btn-outline-secondary{color:#344054!important;border-color:#d0d5dd!important;background:#fff!important}
+.sp-saas-root .btn-outline-secondary:hover{background:#f9fafb!important;border-color:#98a2b3!important}
+.sp-saas-root .btn-outline-primary{border-color:#bfd2fb!important;color:#1d4ed8!important;background:#fff!important}
+.sp-saas-root .btn-outline-primary:hover{background:#eef4ff!important}
+.sp-saas-root .btn-outline-danger{border-color:#fecdca!important;color:#d92d20!important;background:#fff!important}
+.sp-saas-root .btn-outline-danger:hover{background:#fef3f2!important}
+.sp-saas-root .btn-secondary{background:#475467!important;border-color:#475467!important;color:#fff!important}
+.sp-saas-root .sp-offer-tab,
+.sp-saas-root .sp-help-tab{font-size:13px!important;font-weight:600!important;padding:6px 13px!important;border-radius:8px!important}
+.sp-saas-root .sp-standalone-actions{gap:8px}
+
+/* Small icon buttons (edit / delete / add / drag handle) */
+.sp-saas-root .sp-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:#475467;cursor:pointer;vertical-align:middle;flex:0 0 auto}
+.sp-saas-root .sp-icon-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sp-saas-root .sp-icon-btn:hover{background:#eef2ff;border-color:#c7d2fe;color:#2563eb}
+.sp-saas-root .sp-icon-btn.is-danger:hover{background:#fef3f2;border-color:#fecdca;color:#d92d20}
+.sp-saas-root .sp-add-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid #d0d5dd;border-radius:8px;background:#fff;color:#2563eb;cursor:pointer}
+.sp-saas-root .sp-add-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sp-saas-root .sp-add-btn:hover{background:#eef4ff;border-color:#93b4f5}
+.sp-saas-root .sp-grip{display:inline-flex;align-items:center;justify-content:center;width:24px;height:32px;padding:0;border:0;border-radius:6px;background:transparent;color:#98a2b3;cursor:grab;touch-action:none;flex:0 0 auto}
+.sp-saas-root .sp-grip svg{width:16px;height:16px;fill:currentColor}
+.sp-saas-root .sp-grip:hover,.sp-saas-root .sp-grip:focus-visible{background:#f2f4f7;color:#475467;outline:none}
+.sp-saas-root .sp-grip:active{cursor:grabbing}
+.sp-saas-root .sp-inline-grip{color:#98a2b3;letter-spacing:-3px;padding-right:3px}
+.sp-saas-root [data-sortable].is-sorting{user-select:none;-webkit-user-select:none}
+.sp-saas-root [data-sortable].is-sorting *{cursor:grabbing!important}
+.sp-saas-root [data-sort-item].is-dragging{position:relative;z-index:5;background:#fff;box-shadow:0 14px 34px rgba(16,24,40,.18);border-color:#93b4f5!important}
+.sp-saas-root tr[data-sort-item].is-dragging td{background:#fff!important}
+.sp-saas-root .sp-grip-cell{width:34px;padding-right:0!important}
+
+/* v1.3.2 – info icon with popover (hover / focus / tap) */
+.sp-saas-root .sp-title-with-info{display:inline-flex;align-items:center;gap:8px}
+.sp-saas-root .sp-info{position:relative;display:inline-flex;font-size:14px;font-weight:400;letter-spacing:0;line-height:1.5}
+.sp-saas-root .sp-info-btn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:transparent;color:#98a2b3;cursor:pointer}
+.sp-saas-root .sp-info-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.sp-saas-root .sp-info-btn svg circle:last-child{fill:currentColor;stroke:none}
+.sp-saas-root .sp-info-btn:hover,.sp-saas-root .sp-info.is-open .sp-info-btn,.sp-saas-root .sp-info-btn:focus-visible{color:#2563eb;background:#eef4ff;outline:none}
+.sp-saas-root .sp-info-pop{position:absolute;left:-12px;top:calc(100% + 10px);z-index:50;width:380px;max-width:calc(100vw - 40px)!important;min-width:260px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:14px 16px;border:1px solid #e4e9f1;border-radius:12px;background:#fff;color:#344054;font-size:13px;line-height:1.5;box-shadow:0 18px 40px rgba(16,24,40,.16);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility .15s;text-align:left;white-space:normal}
+.sp-saas-root .sp-info-pop::before{content:"";position:absolute;left:18px;top:-6px;width:10px;height:10px;background:#fff;border-left:1px solid #e4e9f1;border-top:1px solid #e4e9f1;transform:rotate(45deg)}
+.sp-saas-root .sp-info-pop strong{font-size:13.5px;color:#101828}
+.sp-saas-root .sp-info-pop code{font-size:12px;background:#f2f4f7;border-radius:4px;padding:0 4px}
+.sp-saas-root .sp-info:hover .sp-info-pop,.sp-saas-root .sp-info:focus-within .sp-info-pop,.sp-saas-root .sp-info.is-open .sp-info-pop{opacity:1;visibility:visible;transform:none}
+
+/* Keep the popover layout even inside headings styled by the site template. */
+.sp-saas-root .sp-info-pop{display:flex!important;flex-direction:column!important;gap:8px!important;padding:14px 16px!important;border:1px solid #e4e9f1!important;border-radius:12px!important;background:#fff!important;box-shadow:0 18px 40px rgba(16,24,40,.16)!important;font-size:13px!important;font-weight:400!important;line-height:1.55!important;color:#344054!important;text-transform:none!important;letter-spacing:0!important}
+.sp-saas-root .sp-info-pop>span,.sp-saas-root .sp-info-pop>strong{display:block!important}
+.sp-saas-root .sp-info-pop>strong{font-size:13.5px!important;font-weight:700!important;color:#101828!important}
+.sp-saas-root .sp-info-pop b{font-weight:600!important;color:#101828}
+
+/* App bar: when a logo is set it stands alone, without the company name / "Service Hub" next to it. */
+.sp-saas-root .sp-brand:has(.sp-brandlogo) .sp-brand-copy{display:none!important}
+
+/* v1.10.0 — customer link of a package */
+.sp-saas-root .sp-share .sp-title-row{margin-bottom:10px}
+.sp-saas-root .sp-share-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp-saas-root .sp-share-url{flex:1 1 360px;min-width:0;padding:8px 10px;border:1px solid #c9d1dc;border-radius:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;color:#344054;background:#f8fafc}
+.sp-saas-root .sp-share-mail{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sp-saas-root .sp-share-mail label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#475467;margin:0}
+.sp-saas-root .sp-share-mail input,.sp-saas-root .sp-share-mail textarea{padding:8px 9px;border:1px solid #c9d1dc;border-radius:7px;font:inherit;font-size:14px;font-weight:400;color:#101828;width:100%}
+.sp-saas-root .sp-share-mail .sp-wide{grid-column:1/-1}
+.sp-saas-root .sp-share-actions{grid-column:1/-1}
+.sp-saas-root .sp-share-manage,.sp-saas-root .sp-share-create{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.sp-saas-root .sp-share-manage form{margin:0}
+.sp-saas-root .sp-share-manage .sp-foot,.sp-saas-root .sp-share-create .sp-foot{margin:0}
+@media(max-width:640px){.sp-saas-root .sp-share-mail{grid-template-columns:1fr}}
+
+/* v1.19.0/1.20.0 — collapsible sidebar, logo at the top of the sidebar, no white top bar */
+.sp-saas-root .sp-sb-head{display:flex;align-items:center;justify-content:space-between;gap:8px;height:40px;margin:0 0 14px;padding:0 2px 0 6px}
+.sp-saas-root .sp-sb-brand{display:flex;align-items:center;min-width:0;overflow:hidden;transition:opacity .2s ease,width .28s ease}
+.sp-saas-root .sp-sb-brand img{display:block;height:34px;width:auto;max-width:160px;object-fit:contain}
+.sp-saas-root .sp-sb-brand img.is-white,.sp-saas-root .sp-sb-logo-preview img.is-white{filter:brightness(0) invert(1)}
+/* Settings: preview of the sidebar logo on the sidebar colour. */
+.sp-saas-root .sp-sb-logo-setting{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}
+.sp-saas-root .sp-sb-logo-preview{display:inline-flex;align-items:center;min-width:190px;height:56px;padding:0 16px;border-radius:10px;background:linear-gradient(180deg,#172554 0%,#162a62 100%)}
+.sp-saas-root .sp-sb-logo-preview img{height:34px;width:auto;max-width:170px;object-fit:contain}
+.sp-saas-root .sp-sb-logo-preview em{color:#93a9db;font-size:12px;font-style:normal}
+.sp-saas-root .sp-sb-brand strong{color:#fff;font-size:15px;white-space:nowrap}
+.sp-saas-root .sp-sb-label{white-space:nowrap;overflow:hidden}
+.sp-saas-root .sp-sb-toggle{position:relative;flex:0 0 auto;width:38px;height:34px;border:0;border-radius:9px;background:transparent!important;color:#cbd8f5;cursor:pointer;padding:0}
+.sp-saas-root .sp-sb-toggle:hover,.sp-saas-root .sp-sb-toggle:focus-visible{color:#fff;outline:none}
+.sp-saas-root .sp-sb-toggle span{position:absolute;left:9px;height:1.5px;border-radius:2px;background:currentColor;transition:width .28s ease,transform .28s ease}
+/* Expanded: lines aligned to the right (middle one shorter). */
+.sp-saas-root .sp-sb-toggle span:nth-child(1){top:10.5px;width:20px}
+.sp-saas-root .sp-sb-toggle span:nth-child(2){top:16.5px;width:12px;transform:translateX(8px)}
+.sp-saas-root .sp-sb-toggle span:nth-child(3){top:22.5px;width:20px}
+/* Collapsed: lines aligned to the left, staggered. */
+.sp-saas-root .sp-sb-collapsed .sp-sb-toggle span:nth-child(1){width:14px}
+.sp-saas-root .sp-sb-collapsed .sp-sb-toggle span:nth-child(2){width:20px;transform:translateX(0)}
+.sp-saas-root .sp-sb-collapsed .sp-sb-toggle span:nth-child(3){width:10px}
+@media(min-width:901px){
+  /* No white top bar: the sidebar starts at the top and the content moves up. */
+  .sp-saas-root .sp-sb-layout .sp-appbar{display:none!important}
+  .sp-saas-root .sp-sb-layout .sp-app{padding-top:0!important}
+  .sp-saas-root .sp-sb-layout .sp-app-layout{min-height:100vh!important}
+  .sp-saas-root .sp-sb-layout .sp-sidebar{top:0!important;padding-top:18px!important}
+  .sp-saas-root .sp-sb-anim .sp-app-layout{transition:grid-template-columns .28s ease}
+  .sp-saas-root .sp-sb-anim .sp-sidebar{transition:width .28s ease,padding .28s ease}
+  .sp-saas-root .sp-sidebar .sp-side-link,.sp-saas-root .sp-sidebar .sp-side-joomla{white-space:nowrap;overflow:hidden}
+  .sp-saas-root .sp-sidebar .sp-side-link>span:last-child,.sp-saas-root .sp-sidebar .sp-sidebar-help,.sp-saas-root .sp-sb-label{transition:opacity .2s ease}
+  .sp-saas-root .sp-sb-collapsed .sp-app-layout{grid-template-columns:78px minmax(0,1fr)!important}
+  .sp-saas-root .sp-sb-collapsed .sp-sidebar{width:78px!important;padding-left:10px!important;padding-right:10px!important;overflow-x:hidden!important}
+  /* Same height as when expanded, so the icons below do not move. */
+  .sp-saas-root .sp-sb-collapsed .sp-sb-head{justify-content:center;padding:0}
+  .sp-saas-root .sp-sb-collapsed .sp-sb-brand{width:0;opacity:0}
+  .sp-saas-root .sp-sb-collapsed .sp-sb-label{opacity:0}
+  .sp-saas-root .sp-sb-collapsed .sp-side-link{padding:0 18px!important}
+  .sp-saas-root .sp-sb-collapsed .sp-side-link>span:last-child{opacity:0}
+  .sp-saas-root .sp-sb-collapsed .sp-sidebar-help{display:none!important}
+  .sp-saas-root .sp-sb-collapsed .sp-side-joomla{justify-content:center;font-size:0!important;gap:0!important}
+  .sp-saas-root .sp-sb-collapsed .sp-side-joomla>span{font-size:18px!important;display:inline!important}
+}
+/* Narrow screens keep the top bar and their compact sidebar: no logo/toggle in the sidebar there. */
+@media(max-width:900px){.sp-saas-root .sp-sb-toggle,.sp-saas-root .sp-sb-brand{display:none!important}.sp-saas-root .sp-sb-head{height:auto;margin:0}}
+.sp-saas-root .sp-sb-logo-setting .sp-check{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;font-weight:600;cursor:pointer}
+.sp-saas-root .sp-sb-logo-setting .sp-check input{width:auto!important;margin:0!important;padding:0!important}
+/* v1.21.1 — Geom everywhere in the Dashboard, also for variables shown as <code>. */
+.sp-saas-root code,.sp-saas-root kbd,.sp-saas-root pre,.sp-saas-root samp{font-family:'Geom',Arial,Helvetica,sans-serif!important;font-size:.92em;background:#eef2ff;color:#3730a3;padding:1px 6px;border-radius:5px}
+.sp-saas-root input,.sp-saas-root select,.sp-saas-root textarea,.sp-saas-root button,.sp-saas-root option{font-family:'Geom',Arial,Helvetica,sans-serif!important}
+/* v1.21.2 — Geom on every element of the Dashboard, even where the site template sets its own
+   font or sizes on h1–h6, p, a, td… (those rules beat inheritance). Higher specificity + !important. */
+html body .sp-saas-root,html body .sp-saas-root *{font-family:'Geom',Arial,Helvetica,sans-serif!important}
+html body .sp-saas-root h1,html body .sp-saas-root h2,html body .sp-saas-root h3,html body .sp-saas-root h4,html body .sp-saas-root h5,html body .sp-saas-root h6{text-transform:none!important;font-style:normal!important;letter-spacing:-.2px!important;color:#101828}
+html body .sp-saas-root h1,html body .sp-saas-root .sp-dashboard-head h1{font-size:29px!important;font-weight:700!important;line-height:1.15!important;letter-spacing:-.6px!important}
+/* Card titles are smaller than the page title. */
+html body .sp-saas-root h2{font-size:20px!important;font-weight:700!important;line-height:1.3!important}
+html body .sp-saas-root .sp-card>h2,html body .sp-saas-root .sp-help-card>h2{margin:0 0 14px!important}
+html body .sp-saas-root h3{font-size:16px!important;font-weight:700!important;line-height:1.35!important}
+html body .sp-saas-root h4,html body .sp-saas-root h5,html body .sp-saas-root h6{font-size:14px!important;font-weight:700!important;line-height:1.4!important}
+html body .sp-saas-root .sp-kpis strong{font-size:29px!important}
+/* Printed reports and offers: Geom too, whatever the template sets on headings. */
+.sp-saas-root .sp-report,.sp-saas-root .sp-report *{font-family:'Geom',Arial,Helvetica,sans-serif!important}
+/* Sub menu of "Έγγραφα" (v1.24.0) */
+.sp-saas-root .sp-sidebar .sp-side-sub{display:flex;flex-direction:column;gap:2px;margin:2px 0 6px 22px;padding-left:10px;border-left:1px solid rgba(203,216,245,.22);transition:margin .2s ease,padding .2s ease,border-color .2s ease}
+.sp-saas-root .sp-sidebar .sp-side-link.is-sub{min-height:38px!important;font-size:12.5px!important;font-weight:560!important}
+.sp-saas-root .sp-sidebar .sp-side-link.is-sub .sp-side-icon svg{width:17px;height:17px}
+.sp-saas-root .sp-sidebar .sp-side-link.is-parent-active{color:#fff!important}
+.sp-saas-root .sp-sb-collapsed .sp-sidebar .sp-side-sub{margin-left:0;padding-left:0;border-left-color:transparent}
+@media (max-width:900px){.sp-saas-root .sp-sidebar .sp-side-sub{margin-left:0;padding-left:0;border-left:0}}
+@media (max-width:620px){.sp-saas-root .sp-sidebar .sp-side-sub{display:contents}}
+/* Notice while a previous year is shown (v1.28.1) */
+.sp-saas-root .sp-archive-banner{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:1000;background:#fde68a;color:#1d2939;font-size:13.5px;font-weight:600;padding:8px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(16,24,40,.18);max-width:calc(100vw - 32px);text-align:center}
+.sp-saas-root .sp-archive-banner a{color:#1d4ed8;text-decoration:underline;margin-left:6px}
+/* Cards are width:100% with padding: count the padding inside the width (no overflow, no overlap). */
+.sp-saas-root .sp-card,.sp-saas-root .sp-panel,.sp-saas-root .sp-list-card,.sp-saas-root .sp-kpis>article{box-sizing:border-box}
+/* ---- v1.29.0: sidebar polish ---------------------------------------------------------- */
+/* Nothing in the sidebar shrinks when it is taller than the screen (it scrolls instead): the
+   items stay exactly in place when the sidebar opens or closes. */
+html body .sp-saas-root .sp-sidebar>*{flex-shrink:0}
+
+/* Active item: no white pill; light green icon, white label and a pulsing green dot on the left. */
+html body .sp-saas-root .sp-sidebar .sp-side-link{position:relative}
+html body .sp-saas-root .sp-sidebar .sp-side-link.is-active{background:rgba(255,255,255,.06)!important;color:#fff!important;box-shadow:none!important;font-weight:700!important}
+html body .sp-saas-root .sp-sidebar .sp-side-link.is-active .sp-side-icon{color:#4ade80}
+html body .sp-saas-root .sp-sidebar .sp-side-link.is-active:hover{background:rgba(255,255,255,.09)!important}
+html body .sp-saas-root .sp-sidebar .sp-side-link.is-active::before{content:"";position:absolute;left:4px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.55);animation:spPulse 2.2s ease-out infinite}
+html body .sp-saas-root .sp-sidebar .sp-side-link.is-parent-active .sp-side-icon{color:#86efac}
+@keyframes spPulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}70%{box-shadow:0 0 0 5px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+@media (prefers-reduced-motion:reduce){html body .sp-saas-root .sp-sidebar .sp-side-link.is-active::before{animation:none}}
+
+/* Burger: three lines; when the sidebar is closed they morph into an arrow (→ open). */
+.sp-saas-root .sp-sb-toggle span{transform-origin:right center;transition:width .42s cubic-bezier(.65,0,.35,1),transform .48s cubic-bezier(.65,0,.35,1),opacity .3s ease}
+.sp-saas-root .sp-sb-toggle span:nth-child(1),.sp-saas-root .sp-sb-toggle span:nth-child(3){transition-delay:.04s}
+.sp-saas-root .sp-sb-toggle span:nth-child(2){transform:translateX(8px)}
+.sp-saas-root .sp-sb-toggle:hover span:nth-child(2){width:20px;transform:translateX(0)}
+.sp-sb-collapsed .sp-saas-root .sp-sb-toggle span:nth-child(1){width:10px;transform:translate(10px,6px) rotate(42deg)}
+.sp-sb-collapsed .sp-saas-root .sp-sb-toggle span:nth-child(2){width:20px;transform:translateX(0)}
+.sp-sb-collapsed .sp-saas-root .sp-sb-toggle span:nth-child(3){width:10px;transform:translate(10px,-6px) rotate(-42deg)}
+.sp-sb-collapsed .sp-saas-root .sp-sb-toggle:hover span:nth-child(1){transform:translate(12px,6px) rotate(42deg)}
+.sp-sb-collapsed .sp-saas-root .sp-sb-toggle:hover span:nth-child(2){transform:translateX(2px)}
+.sp-sb-collapsed .sp-saas-root .sp-sb-toggle:hover span:nth-child(3){transform:translate(12px,-6px) rotate(-42deg)}
+/* Signed-in user and logout at the bottom of the sidebar (v1.30.0) */
+html body .sp-saas-root .sp-sb-user{display:grid;gap:6px;padding:14px 4px 0!important}
+.sp-saas-root .sp-user{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:11px;text-decoration:none!important;color:#fff!important;min-width:0}
+.sp-saas-root .sp-user:hover{background:rgba(255,255,255,.07)}
+.sp-saas-root .sp-user-photo{flex:0 0 36px;width:36px;height:36px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#2563eb;color:#fff;font-size:13px;font-weight:700;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+.sp-saas-root .sp-user-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-saas-root .sp-user-text{display:grid;min-width:0;line-height:1.25}
+.sp-saas-root .sp-user-text strong{font-size:13.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-saas-root .sp-user-text small{font-size:11.5px;color:#8ea2cf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .sp-saas-root .sp-logout{display:flex;align-items:center;gap:10px}
+.sp-saas-root .sp-logout-icon{display:inline-flex;width:20px;justify-content:center}
+.sp-saas-root .sp-logout-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sp-saas-root .sp-sb-collapsed .sp-user-text,.sp-saas-root .sp-sb-collapsed .sp-logout>span:last-child{display:none}
+.sp-sb-collapsed .sp-saas-root .sp-user,.sp-sb-collapsed .sp-saas-root .sp-logout{justify-content:center;padding-left:0;padding-right:0}
+@media(max-width:900px){.sp-saas-root .sp-user-text,.sp-saas-root .sp-logout>span:last-child{display:none}.sp-saas-root .sp-user,.sp-saas-root .sp-logout{justify-content:center}}
+.sp-saas-root .sp-my-account-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sp-saas-root .sp-user-photo.is-large{flex:0 0 72px;width:72px;height:72px;font-size:26px;box-shadow:none}
+.sp-saas-root .sp-my-account-info{display:grid;gap:4px}
+.sp-saas-root .sp-my-account-info strong{font-size:16px}
+.sp-saas-root .sp-my-account-info small{color:#667085}
+.sp-saas-root .sp-my-account-form{display:inline-flex;gap:8px;margin:6px 8px 0 0}
+.sp-saas-root .sp-my-account-form input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.sp-saas-root .sp-my-account-form label.btn{cursor:pointer;margin:0}
+/* Secondary main action ("＋ Νέος πελάτης"): white with blue text; blue with white text on hover. */
+html body .sp-saas-root .sp-primary-action.is-secondary{background:#fff!important;color:#1d4ed8!important;border:1px solid #c7d4f5!important;box-shadow:none!important}
+html body .sp-saas-root .sp-primary-action.is-secondary:hover,html body .sp-saas-root .sp-primary-action.is-secondary:focus-visible{background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
+/* Collapsed sidebar: logout shows only its exit icon (an older rule enlarged every span). */
+html.sp-sb-collapsed body .sp-saas-root .sp-logout>span:last-child{display:none!important}
+html.sp-sb-collapsed body .sp-saas-root .sp-logout>.sp-logout-icon{display:inline-flex!important;font-size:0!important}
+.sp-saas-root .sp-share-otp{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 8px;border:1px dashed #bcd0fb;border-radius:9px;background:#f5f8ff}.sp-saas-root .sp-share-otp .sp-check{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:500}.sp-saas-root .sp-share-otp input[type=checkbox]{min-height:0!important;width:auto!important;margin:0}.sp-saas-root .sp-share-otp input[type=email]{padding:5px 9px!important;border:1px solid #d0d5dd;border-radius:7px;font-size:13px;min-width:220px;height:auto!important;min-height:0!important}
+/* Grouped side menu (v1.37.0) */
+html body .sp-saas-root .sp-sidebar .sp-side-nav{gap:14px!important}
+.sp-saas-root .sp-sidebar .sp-side-group{display:flex;flex-direction:column;gap:2px}
+.sp-saas-root .sp-sidebar .sp-side-heading{position:relative;height:18px;padding:0 13px;margin-bottom:2px;font-size:10.5px;line-height:18px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:#7f95c4;white-space:nowrap;overflow:hidden}
+.sp-saas-root .sp-sidebar .sp-side-heading span{transition:opacity .2s ease}
+.sp-saas-root .sp-sidebar .sp-side-heading::after{content:"";position:absolute;left:14px;right:14px;top:50%;height:1px;background:rgba(203,216,245,.18);opacity:0;transition:opacity .2s ease}
+html body .sp-saas-root .sp-sidebar .sp-side-link{min-height:40px!important}
+.sp-saas-root .sp-sb-collapsed .sp-sidebar .sp-side-heading span{opacity:0}
+.sp-saas-root .sp-sb-collapsed .sp-sidebar .sp-side-heading::after{opacity:1}
+@media (max-width:900px){.sp-saas-root .sp-sidebar .sp-side-heading span{opacity:0}.sp-saas-root .sp-sidebar .sp-side-heading::after{opacity:1}}
+@media (max-width:620px){.sp-saas-root .sp-sidebar .sp-side-group{display:contents}.sp-saas-root .sp-sidebar .sp-side-heading{display:none}}
+/* v1.39.3 — sidebar: sections that open into sub menus */
+.sp-saas-root .sp-sidebar .sp-nav-tree{gap:3px!important}
+.sp-saas-root .sp-sidebar .sp-nav-grp{display:flex;flex-direction:column}
+.sp-saas-root .sp-sidebar .sp-nav-parent>span:last-child{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.sp-saas-root .sp-sidebar .sp-nav-chev{flex:0 0 auto;width:7px;height:7px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(-45deg);opacity:.55;transition:transform .2s ease,opacity .2s ease;margin-right:3px}
+.sp-saas-root .sp-sidebar .sp-nav-grp.is-open .sp-nav-chev{transform:rotate(45deg);opacity:.9}
+.sp-saas-root .sp-sidebar .sp-nav-sub{display:none;flex-direction:column;gap:1px;margin:2px 0 6px 24px;padding-left:12px;border-left:1px solid rgba(203,216,245,.22)}
+.sp-saas-root .sp-sidebar .sp-nav-grp.is-open .sp-nav-sub{display:flex}
+html body .sp-saas-root .sp-sidebar .sp-nav-sub .sp-side-link.is-sub{min-height:34px!important;padding:0 10px!important;font-size:12.5px!important;font-weight:560!important;border-radius:9px!important}
+html body .sp-saas-root .sp-sidebar .sp-nav-sub .sp-side-link.is-sub.is-active{font-weight:700!important}
+html body .sp-saas-root .sp-sidebar .sp-nav-sub .sp-side-link.is-sub.is-active::before{left:-16px}
+html body .sp-saas-root .sp-sidebar .sp-nav-parent.is-parent-active{color:#fff!important}
+@media (max-width:900px){.sp-saas-root .sp-sidebar .sp-nav-sub,.sp-saas-root .sp-sidebar .sp-nav-chev{display:none!important}.sp-saas-root .sp-sidebar .sp-nav-parent.is-parent-active{background:rgba(255,255,255,.06)!important}}
+
+/* ---- offers.css (Dashboard 1.40.6, scoped to .sp-saas-root) ---- */
+/* ===== Offers workspace (Service Hub UI) ===== */
+.sp-saas-root .sp-offer-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.sp-saas-root .sp-offer-tab{display:inline-flex;align-items:center;padding:9px 16px;border:1px solid #dbe2ea;border-radius:9px;background:#fff;color:#374151!important;text-decoration:none!important;font-weight:700;font-size:14px}
+.sp-saas-root .sp-offer-tab:hover{border-color:#2563eb}
+.sp-saas-root .sp-offer-tab.is-active{background:#2563eb;border-color:#2563eb;color:#fff!important}
+.sp-saas-root .sp-offer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.sp-saas-root .sp-offer-table td,.sp-saas-root .sp-offer-table th{vertical-align:middle}
+.sp-saas-root .sp-offer-table tr.is-off td{opacity:.55}
+.sp-saas-root .sp-num{text-align:right!important;white-space:nowrap}
+.sp-saas-root .sp-center{text-align:center!important}
+.sp-saas-root .sp-row-actions{white-space:nowrap}
+.sp-saas-root .sp-row-actions form{display:inline}
+.sp-saas-root .sp-offer-status{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#eef2f7;color:#475467;white-space:nowrap}
+.sp-saas-root .sp-offer-status.is-sent{background:#e0ecff;color:#1d4ed8}
+.sp-saas-root .sp-offer-status.is-accepted{background:#dcfce7;color:#15803d}
+.sp-saas-root .sp-offer-status.is-rejected{background:#fee2e2;color:#b91c1c}
+.sp-saas-root .sp-offer-empty p{color:#475467;max-width:760px}
+.sp-saas-root .sp-sample-form{margin-top:10px}
+.sp-saas-root .sp-offer-danger{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sp-saas-root .sp-check{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:7px!important;font-weight:600;cursor:pointer}
+.sp-saas-root .sp-check input{width:auto!important;padding:0!important;margin:0}
+.sp-saas-root .sp-check-inline{align-self:center}
+.sp-saas-root .sp-check-row{display:flex;gap:24px;flex-wrap:wrap}
+.sp-saas-root .sp-order-input{width:80px;padding:6px 8px;border:1px solid #bbb;border-radius:5px}
+.sp-saas-root .sp-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-size:13px!important;line-height:1.5}
+
+/* Offer items editor */
+.sp-saas-root #sp-offer-items{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.sp-saas-root .sp-oi{border:1px solid #e4e9f1;border-radius:12px;padding:12px 14px;background:#fff;transition:background .15s}
+.sp-saas-root .sp-oi.is-excluded{background:#fafbfc}
+.sp-saas-root .sp-oi.is-excluded .sp-oi-money,.sp-saas-root .sp-oi.is-excluded .sp-oi-net,.sp-saas-root .sp-oi.is-excluded .sp-oi-label{opacity:.45}
+.sp-saas-root .sp-oi.is-hidden-text .sp-oi-title input{color:#98a2b3}
+.sp-saas-root .sp-oi-head{display:grid;grid-template-columns:auto minmax(150px,1.3fr) minmax(150px,1.3fr) 110px 110px 110px auto;gap:10px;align-items:end}
+.sp-saas-root .sp-oi-field{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#475467;margin:0}
+.sp-saas-root .sp-oi-field input{padding:8px 9px;border:1px solid #c9d1dc;border-radius:7px;font-size:14px;font-weight:400;color:#101828;width:100%;min-width:0}
+.sp-saas-root .sp-oi-money input{text-align:right}
+.sp-saas-root .sp-oi-net{display:flex;flex-direction:column;gap:4px;text-align:right;font-size:12px;font-weight:700;color:#475467}
+.sp-saas-root .sp-oi-net strong{font-size:15px;color:#101828;padding:8px 0}
+.sp-saas-root .sp-oi-move{display:flex;flex-direction:column;gap:3px}
+.sp-saas-root .sp-oi-btn{border:1px solid #d0d5dd;background:#fff;border-radius:7px;width:30px;height:24px;line-height:1;font-size:14px;color:#344054;cursor:pointer;padding:0}
+.sp-saas-root .sp-oi-btn:hover{border-color:#2563eb;color:#2563eb}
+.sp-saas-root .sp-oi-remove{height:36px;font-size:20px;color:#b42318;align-self:end}
+.sp-saas-root .sp-oi-remove:hover{border-color:#b42318;color:#b42318}
+.sp-saas-root .sp-oi-flags{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:10px 0 0 40px;font-size:13px}
+.sp-saas-root .sp-oi-body{flex:1 1 100%}
+.sp-saas-root .sp-oi-body summary{cursor:pointer;color:#2563eb;font-weight:700;font-size:13px}
+.sp-saas-root .sp-oi-body textarea{width:100%;margin-top:8px;padding:10px;border:1px solid #c9d1dc;border-radius:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5}
+.sp-saas-root .sp-oi-add{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp-saas-root .sp-oi-add select{flex:1 1 320px;padding:9px;border:1px solid #bbb;border-radius:8px;max-width:560px}
+.sp-saas-root .sp-offer-totals{margin:18px 0 0 auto;max-width:380px;border:1px solid #e4e9f1;border-radius:12px;overflow:hidden}
+.sp-saas-root .sp-offer-totals>div{display:flex;justify-content:space-between;gap:20px;padding:8px 14px;border-bottom:1px solid #eef1f5;font-size:14px}
+.sp-saas-root .sp-offer-totals>div:last-child{border-bottom:0}
+.sp-saas-root .sp-offer-totals span{color:#475467}
+.sp-saas-root .sp-offer-totals .is-grand{background:#f4f7fb;font-weight:800;font-size:15px}
+.sp-saas-root .sp-markup-help{margin-top:16px;font-size:13px}
+.sp-saas-root .sp-markup-help summary{cursor:pointer;font-weight:700;color:#2563eb}
+.sp-saas-root .sp-markup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:10px}
+.sp-saas-root .sp-markup-grid>div{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-content:start}
+.sp-saas-root .sp-markup-grid code{background:#f2f4f7;border-radius:5px;padding:1px 6px;color:#101828;white-space:nowrap}
+.sp-saas-root .sp-markup-grid span{color:#475467}
+@media(max-width:900px){
+ .sp-saas-root .sp-oi-head{grid-template-columns:auto 1fr 1fr}
+ .sp-saas-root .sp-oi-title,.sp-saas-root .sp-oi-label{grid-column:span 2}
+ .sp-saas-root .sp-oi-flags{margin-left:0}
+}
+
+/* ===== Offer document (A4, printed to PDF by the browser) ===== */
+.sp-saas-root .sp-od{--od-accent:#367d22;--od-on-accent:#fff;font-family:'Geom',Arial,Helvetica,sans-serif;color:#111;background:#e9ecf1;padding:18px 0 40px;min-height:100vh}
+.sp-saas-root .sp-od *{box-sizing:border-box}
+.sp-saas-root .sp-od-toolbar{max-width:210mm;margin:0 auto 14px;display:flex;align-items:center;gap:14px;font-size:13px;color:#475467}
+.sp-saas-root .sp-od-print{background:#2563eb;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.sp-saas-root .sp-od-flow{display:none}
+.sp-saas-root .sp-od-page{position:relative;width:210mm;height:296.8mm;margin:0 auto 14px;padding:16mm 18mm 0;background:#fff;box-shadow:0 4px 22px rgba(16,24,40,.12);overflow:hidden}
+.sp-saas-root .sp-od-body{height:255mm;overflow:hidden;font-size:10.5pt;line-height:1.45}
+.sp-saas-root .sp-od-flow,.sp-saas-root .sp-od-body{font-size:10.5pt;line-height:1.45}
+
+/* Cover */
+.sp-saas-root .sp-od-cover-top{display:flex;justify-content:flex-end;min-height:24mm}
+.sp-saas-root .sp-od-logo{display:block;max-width:64mm;max-height:26mm;width:auto;height:auto}
+.sp-saas-root .sp-od-logo-text{font-size:22pt;font-weight:800;color:var(--od-accent)}
+.sp-saas-root .sp-od-title{margin:10mm 0 0;text-align:right;font-size:21pt;font-weight:400;line-height:1.3;letter-spacing:-.2px}
+.sp-saas-root .sp-od-title span{display:block}
+.sp-saas-root .sp-od-rule{height:1.6mm;background:var(--od-accent);margin:4mm 0 8mm 0}
+.sp-saas-root .sp-od-subtitle{text-align:right;font-size:12.5pt;font-weight:500;letter-spacing:.2px;margin-bottom:16mm}
+.sp-saas-root .sp-od-meta{width:150mm;margin-left:3mm;font-size:11.5pt}
+.sp-saas-root .sp-od-meta>div{display:flex;justify-content:space-between;gap:12mm;border-bottom:1px solid #111;padding:1.2mm 1mm .6mm}
+.sp-saas-root .sp-od-meta b{font-weight:700;text-align:right}
+.sp-saas-root .sp-od-company{position:absolute;right:18mm;bottom:47mm;text-align:right;font-size:13.5pt;line-height:1.45;display:flex;flex-direction:column}
+.sp-saas-root .sp-od-company b{font-weight:600}
+.sp-saas-root .sp-od-company a{color:#2f6f9f;text-decoration:underline}
+
+/* Footer on every page */
+.sp-saas-root .sp-od-footer{position:absolute;left:18mm;right:0;bottom:12mm;display:flex;align-items:flex-start}
+.sp-saas-root .sp-od-footer-text{flex:1;border-top:1.4px solid #111;padding:2.2mm 2mm 0;font-size:8.6pt;line-height:1.25}
+.sp-saas-root .sp-od-footer-text b{font-weight:700}
+.sp-saas-root .sp-od-num{width:14mm;height:10mm;margin:-1mm 4mm 0 0;background:var(--od-accent);color:var(--od-on-accent);display:flex;align-items:center;justify-content:center;font-size:12pt}
+
+/* Flowing content */
+.sp-saas-root .sp-od-h{display:flex;gap:7mm;align-items:baseline;font-size:13pt;font-weight:600;margin:5mm 0 3.5mm;line-height:1.3}
+.sp-saas-root .sp-od-body>.sp-od-h:first-child{margin-top:2mm!important} /* the spacing setting never pushes a section down from the top of a page */
+.sp-saas-root .sp-od-h-no{min-width:6mm;font-size:11pt;font-weight:700}
+.sp-saas-root .sp-od-h-text{text-decoration:underline;text-underline-offset:2px}
+.sp-saas-root .sp-od-body p,.sp-saas-root .sp-od-flow p{margin:0 0 3.2mm;text-align:justify}
+.sp-saas-root .sp-od-body h3,.sp-saas-root .sp-od-flow h3{font-size:11.5pt;font-weight:600;text-decoration:underline;text-underline-offset:2px;margin:4mm 0 2.5mm}
+.sp-saas-root .sp-od-body h4,.sp-saas-root .sp-od-flow h4{font-size:11.5pt;font-weight:600;margin:4mm 0 2.5mm}
+.sp-saas-root .sp-od-body ul,.sp-saas-root .sp-od-flow ul{list-style:square;margin:0 0 3.5mm;padding-left:14mm}
+.sp-saas-root .sp-od-body ol,.sp-saas-root .sp-od-flow ol{margin:0 0 3.5mm;padding-left:9mm}
+.sp-saas-root .sp-od-body li,.sp-saas-root .sp-od-flow li{margin:0 0 .6mm;padding-left:1.5mm;text-align:left}
+.sp-saas-root .sp-od ol.sp-o-cols{column-count:2;column-gap:10mm}
+.sp-saas-root .sp-od ol.sp-o-cols li{break-inside:avoid}
+.sp-saas-root .sp-od sup{font-size:65%;line-height:0}
+.sp-saas-root .sp-od a{color:#2f6f9f}
+.sp-saas-root .sp-od-table{width:100%;border-collapse:collapse;margin:1mm 0 5mm;font-size:9.6pt;line-height:1.3}
+.sp-saas-root .sp-od-table th,.sp-saas-root .sp-od-table td{border:1px solid #111;padding:.9mm 1.6mm;text-align:left;vertical-align:top}
+.sp-saas-root .sp-od-table th{font-weight:700}
+.sp-saas-root .sp-od-price th:not(:first-child),.sp-saas-root .sp-od-price td:not(:first-child){text-align:right;white-space:nowrap;width:1%;padding-left:3mm}
+.sp-saas-root .sp-od-price th:nth-child(2),.sp-saas-root .sp-od-price th:nth-child(3){text-align:left}
+.sp-saas-root .sp-od-price .sp-od-total td{font-weight:700}
+.sp-saas-root .sp-od-banks{width:96%}
+.sp-saas-root .sp-od-banks td:first-child{width:25%}
+.sp-saas-root .sp-od-banks td:nth-child(2){width:45%}
+.sp-saas-root .sp-od-signature{display:flex;justify-content:flex-end;margin-top:6mm}
+.sp-saas-root .sp-od-signature img{max-width:62mm;max-height:45mm}
+@media print{
+ .sp-saas-root #system-message-container,.sp-saas-root .sp-od-noprint{display:none!important}
+ .sp-saas-root .sp-od{background:#fff!important;padding:0!important;min-height:0!important}
+ .sp-saas-root .sp-od-page{margin:0!important;box-shadow:none!important;break-after:page;page-break-after:always}
+ .sp-saas-root .sp-od-page:last-child{break-after:auto;page-break-after:auto}
+ .sp-saas-root .sp-od-rule,.sp-saas-root .sp-od-num{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+/* ===== Visual text editor (offers-editor.js) ===== */
+.sp-saas-root .sp-field{display:flex;flex-direction:column;gap:5px}
+.sp-saas-root .sp-field-label{font-weight:600}
+.sp-saas-root .sp-ed{border:1px solid #c9d1dc;border-radius:9px;background:#fff;overflow:hidden;font-weight:400}
+.sp-saas-root .sp-ed:focus-within{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.sp-saas-root .sp-ed-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:3px;padding:6px 8px;border-bottom:1px solid #e4e9f1;background:#f8fafc;position:sticky;top:0;z-index:2}
+.sp-saas-root .sp-ed-btn{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 6px;border:1px solid transparent;border-radius:6px;background:transparent;color:#344054;font-size:14px;line-height:1;cursor:pointer}
+.sp-saas-root .sp-ed-btn:hover{background:#eef2f7;border-color:#d0d5dd}
+.sp-saas-root .sp-ed-btn.is-on{background:#e0ecff;border-color:#93b4f5;color:#1d4ed8}
+.sp-saas-root .sp-ed-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sp-saas-root .sp-ed-btn svg circle,.sp-saas-root .sp-ed-btn svg text{fill:currentColor;stroke:none}
+.sp-saas-root .sp-ed-btn sup{font-size:9px}
+.sp-saas-root .sp-ed-sep{width:1px;height:20px;background:#d0d5dd;margin:0 4px}
+.sp-saas-root .sp-ed-spacer{flex:1}
+.sp-saas-root .sp-ed-toolbar select{height:30px;padding:0 6px!important;border:1px solid #d0d5dd!important;border-radius:6px!important;background:#fff;font-size:13px;max-width:190px}
+.sp-saas-root .sp-ed-area{padding:12px 14px;max-height:520px;overflow:auto;outline:none;font-size:14px;line-height:1.55;color:#101828;resize:vertical}
+.sp-saas-root .sp-ed-area p{margin:0 0 8px}
+.sp-saas-root .sp-ed-area h3{font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:2px;margin:12px 0 6px}
+.sp-saas-root .sp-ed-area h4{font-size:15px;font-weight:700;margin:12px 0 6px}
+.sp-saas-root .sp-ed-area ul{list-style:square;margin:0 0 8px;padding-left:26px}
+.sp-saas-root .sp-ed-area ol{margin:0 0 8px;padding-left:26px}
+.sp-saas-root .sp-ed-area li{margin:0 0 2px}
+.sp-saas-root .sp-ed-area a{color:#2563eb;text-decoration:underline}
+.sp-saas-root .sp-ed-area sup{font-size:70%}
+.sp-saas-root .sp-ed .sp-ed-source{border:0!important;border-radius:0!important;width:100%;min-height:220px;padding:12px 14px!important;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-size:13px!important;line-height:1.5;outline:none;resize:vertical}
+.sp-saas-root .sp-ed.is-source .sp-ed-toolbar>*:not([data-cmd="source"]):not(.sp-ed-spacer):not(.sp-ed-var){opacity:.35;pointer-events:none}
+.sp-saas-root .sp-oi-body .sp-ed{margin-top:8px}
+.sp-saas-root .sp-od.is-preview .sp-od-toolbar{display:none}
+.sp-saas-root .sp-od.is-preview{padding-top:14px}
+
+/* ===== Variables card ===== */
+.sp-saas-root .sp-var-builtin{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px;margin:0 0 14px;padding:12px 14px;background:#f8fafc;border:1px solid #eef1f5;border-radius:10px;font-size:13px}
+.sp-saas-root .sp-var-builtin>div{display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:baseline}
+.sp-saas-root .sp-var-builtin code{grid-row:span 2;background:#eef2f7;border-radius:5px;padding:1px 6px;color:#101828}
+.sp-saas-root .sp-var-builtin span{color:#667085;font-size:12px}
+.sp-saas-root .sp-var-builtin strong{font-weight:600;color:#101828;overflow-wrap:anywhere}
+.sp-saas-root .sp-var-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.sp-saas-root .sp-var-row{display:grid;grid-template-columns:auto minmax(120px,220px) auto 1fr auto;gap:6px;align-items:start}
+.sp-saas-root .sp-var-brace{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;color:#98a2b3;padding-top:6px}
+.sp-saas-root .sp-var-key,.sp-saas-root .sp-var-value{padding:8px 9px;border:1px solid #c9d1dc;border-radius:7px;font-size:14px;width:100%;min-width:0}
+.sp-saas-root .sp-var-key{font-family:ui-monospace,Menlo,Consolas,monospace}
+.sp-saas-root .sp-var-value{resize:vertical;min-height:38px;font-family:inherit}
+@media(max-width:700px){.sp-saas-root .sp-var-row{grid-template-columns:auto 1fr auto auto}.sp-saas-root .sp-var-value{grid-column:1/-1}}
+
+/* ===== Preview dialog ===== */
+.sp-saas-root .sp-preview{width:min(1000px,96vw);height:94vh;max-height:94vh;padding:0;border:0;border-radius:14px;box-shadow:0 30px 80px rgba(16,24,40,.35);overflow:hidden}
+.sp-saas-root .sp-preview[open]{display:flex;flex-direction:column}
+.sp-saas-root .sp-preview::backdrop{background:rgba(16,24,40,.55)}
+.sp-saas-root .sp-preview-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid #e4e9f1;background:#fff}
+.sp-saas-root .sp-preview-bar strong{display:block;font-size:15px}
+.sp-saas-root .sp-preview-bar span{font-size:12.5px;color:#667085}
+.sp-saas-root .sp-preview-actions{display:flex;gap:8px;align-items:center}
+.sp-saas-root .sp-preview-close{border:0;background:transparent;font-size:26px;line-height:1;color:#475467;cursor:pointer;padding:0 4px}
+.sp-saas-root .sp-preview-body{position:relative;flex:1;background:#e9ecf1}
+.sp-saas-root .sp-preview-body iframe{width:100%;height:100%;border:0;display:block}
+.sp-saas-root .sp-preview-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#475467;font-weight:600;background:#e9ecf1}
+.sp-saas-root .sp-preview-loading[hidden]{display:none}
+
+/* ===== Offer fields (variables) ===== */
+.sp-saas-root .sp-offer-fields{margin-top:18px;padding-top:16px;border-top:1px solid #eef1f5}
+.sp-saas-root .sp-offer-fields-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.sp-saas-root .sp-offer-fields-head h3{margin:0;font-size:16px}
+.sp-saas-root .sp-offer-fields-manage{font-size:13px;font-weight:600}
+.sp-saas-root .sp-offer-field-label{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.sp-saas-root .sp-offer-field-label code{font-size:11.5px;font-weight:400;background:#eef2f7;color:#475467;border-radius:5px;padding:1px 5px}
+.sp-saas-root .sp-offer-field-label small{font-weight:400;color:#b54708}
+.sp-saas-root .sp-offer-field.is-orphan input,.sp-saas-root .sp-offer-field.is-orphan textarea{border-style:dashed!important}
+.sp-saas-root .sp-builtin-hint{margin-top:10px}
+.sp-saas-root .sp-builtin-hint code{font-size:12px}
+.sp-saas-root .sp-field-rows{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.sp-saas-root .sp-field-row{display:grid;grid-template-columns:auto minmax(160px,1fr) minmax(160px,1fr) 150px minmax(160px,1.2fr) auto;gap:10px;align-items:end;padding:12px 14px;border:1px solid #e4e9f1;border-radius:12px;background:#fff}
+.sp-saas-root .sp-field-row select{padding:8px 9px;border:1px solid #c9d1dc;border-radius:7px;font-size:14px;font-weight:400;width:100%}
+.sp-saas-root .sp-field-key{display:flex;align-items:center;gap:3px;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:400;color:#98a2b3}
+.sp-saas-root .sp-field-key input{font-family:ui-monospace,Menlo,Consolas,monospace}
+.sp-saas-root .sp-undefined-vars{border-color:#fedf89!important;background:#fffcf5!important}
+.sp-saas-root .sp-undefined-list{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:1000px){.sp-saas-root .sp-field-row{grid-template-columns:auto 1fr 1fr}.sp-saas-root .sp-field-row>label:nth-of-type(3),.sp-saas-root .sp-field-row>label:nth-of-type(4){grid-column:span 1}}
+
+/* v1.3.1 – handles and icon buttons in offer rows */
+.sp-saas-root .sp-oi-head{grid-template-columns:auto minmax(150px,1.3fr) minmax(150px,1.3fr) 110px 110px 110px auto}
+.sp-saas-root .sp-oi-head .sp-grip,.sp-saas-root .sp-field-row .sp-grip{align-self:end;margin-bottom:3px}
+.sp-saas-root .sp-icon-btn.sp-oi-remove{width:30px;height:30px;font-size:inherit;color:#667085;border-color:transparent;align-self:end;margin-bottom:4px}
+.sp-saas-root .sp-oi-flags{margin-left:34px}
+.sp-saas-root .sp-field-row{grid-template-columns:auto minmax(160px,1fr) minmax(160px,1fr) 150px minmax(160px,1.2fr) auto}
+.sp-saas-root .sp-field-row .sp-icon-btn{align-self:end;margin-bottom:4px}
+.sp-saas-root .sp-field-rows+.sp-add-btn{margin-bottom:6px}
+.sp-saas-root .sp-template-services td{vertical-align:middle}
+
+/* v1.4.0 – page layout controls and two-column lists */
+.sp-saas-root .sp-oi-layout{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sp-saas-root .sp-oi-layout select{padding:5px 8px;border:1px solid #c9d1dc;border-radius:7px;font-size:13px;background:#fff}
+.sp-saas-root .sp-oi-space{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:5px!important;font-size:13px;font-weight:500!important;color:#475467}
+.sp-saas-root .sp-oi-space[hidden]{display:none!important}
+.sp-saas-root .sp-oi-space input{width:62px;padding:5px 7px;border:1px solid #c9d1dc;border-radius:7px;font-size:13px;text-align:right}
+.sp-saas-root .sp-oi-layout.is-disabled{opacity:.4;pointer-events:none}
+.sp-saas-root .sp-od .sp-o-cols{column-count:2;column-gap:10mm}
+.sp-saas-root .sp-od .sp-o-cols li{break-inside:avoid}
+.sp-saas-root .sp-ed-area [data-cols="2"]{column-count:2;column-gap:28px;background:linear-gradient(#e4e9f1,#e4e9f1) no-repeat center/1px 100%}
+.sp-saas-root .sp-ed-area [data-cols="2"] li{break-inside:avoid}
+.sp-saas-root .sp-ed-btn{position:relative}
+.sp-saas-root .sp-ed-flash{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#101828;color:#fff;font-size:12px;padding:5px 9px;border-radius:6px;z-index:5;pointer-events:none}
+.sp-saas-root .sp-ed-area ol:not([data-cols]):has(> li:nth-child(10)){column-count:2;column-gap:28px;background:linear-gradient(#e4e9f1,#e4e9f1) no-repeat center/1px 100%}
+
+/* v1.5.0 – page header (all pages except the cover) */
+.sp-saas-root .sp-od-header{position:absolute;left:18mm;right:18mm;top:8mm;height:10mm;display:flex;align-items:center;justify-content:space-between;gap:8mm;border-bottom:1px solid #111;padding-bottom:1.6mm}
+.sp-saas-root .sp-od-header-logo{display:block;max-height:7.5mm;max-width:42mm;width:auto;height:auto}
+.sp-saas-root .sp-od-header-brand{font-size:9pt;font-weight:700;color:var(--od-accent)}
+.sp-saas-root .sp-od-header-text{font-size:8.6pt;line-height:1.25;color:#344054;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-saas-root .sp-od-page.has-header{padding-top:24mm}
+.sp-saas-root .sp-od-page.has-header .sp-od-body{height:247mm}
+@media print{.sp-saas-root .sp-od-header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* v1.5.1 – financial summary and bank cards (same look as the support reports) */
+.sp-saas-root .sp-od-card{width:100%;border-collapse:separate;border-spacing:0;margin:2mm 0 5mm;font-size:9.8pt;line-height:1.35;border-radius:9px;overflow:hidden;break-inside:auto}
+.sp-saas-root .sp-od-card th,.sp-saas-root .sp-od-card td{padding:2.1mm 3.6mm;text-align:left;vertical-align:top;border:0}
+.sp-saas-root .sp-od-card th:not(:first-child),.sp-saas-root .sp-od-card td:not(:first-child){text-align:right;white-space:nowrap;width:1%}
+.sp-saas-root .sp-od-card-title th{font-weight:700;text-align:left!important;background:var(--od-accent);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sp-saas-root .sp-od-card-head th{font-weight:700;font-size:8.8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* financial summary: accent frame, warm rows, highlighted total */
+.sp-saas-root .sp-od-fin{border:1.5px solid var(--od-accent);background:#fffaf2;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sp-saas-root .sp-od-fin .sp-od-card-title th{font-size:12.5pt;color:var(--od-on-accent);padding-top:2.6mm;padding-bottom:2.6mm}
+.sp-saas-root .sp-od-fin .sp-od-card-head th{background:#fff;border-bottom:1px solid #e7eaf0;color:#344054}
+.sp-saas-root .sp-od-fin tbody td{border-bottom:1px solid #e7eaf0;font-size:10.2pt}
+.sp-saas-root .sp-od-fin .sp-od-card-total td{background:#fff3df;font-weight:800;font-size:11pt;border-bottom:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* banks: neutral frame, accent title bar */
+.sp-saas-root .sp-od-bank{border:1px solid #d9dee7;background:#fff}
+.sp-saas-root .sp-od-bank .sp-od-card-title th{font-size:9.6pt;color:var(--od-on-accent);padding-top:2mm;padding-bottom:2mm}
+.sp-saas-root .sp-od-bank .sp-od-card-head th{background:#f4f6f9;border-bottom:1px solid #d9dee7;text-align:left!important;width:auto}
+.sp-saas-root .sp-od-bank th,.sp-saas-root .sp-od-bank td{text-align:left!important;width:auto;font-size:8.8pt}
+.sp-saas-root .sp-od-bank tbody td{border-bottom:1px solid #e7eaf0}
+.sp-saas-root .sp-od-bank tbody tr:last-child td{border-bottom:0}
+.sp-saas-root .sp-od-bank td:first-child{width:24%}
+.sp-saas-root .sp-od-bank td:nth-child(2){width:44%}
+
+/* Geom everywhere in the document, whatever the site template sets */
+.sp-saas-root .sp-od,.sp-saas-root .sp-od *{font-family:'Geom',Arial,Helvetica,sans-serif!important}
+
+/* cover: offer number / date / customer rows span the full content width */
+.sp-saas-root .sp-od-meta{width:auto!important;margin-left:0!important}
+
+/* v1.5.2 – layout picker for payment / terms sections */
+.sp-saas-root .sp-section-layout{display:flex;flex-direction:column;gap:5px;align-self:end}
+.sp-saas-root .sp-section-layout .sp-field-label{font-weight:600}
+.sp-saas-root .sp-section-layout select{padding:8px 9px!important}
+.sp-saas-root .sp-section-layout .sp-field-label{font-size:13px;color:#344054}
+.sp-saas-root .sp-section-layout{grid-column:span 2;min-width:0}
+.sp-saas-root .sp-section-layout .sp-oi-layout{flex-wrap:wrap;row-gap:6px}
+@media(max-width:700px){.sp-saas-root .sp-section-layout{grid-column:1/-1}}
+.sp-saas-root .sp-section-layout .sp-oi-space{white-space:nowrap}
+
+/* v1.5.4 – adjustable header logo size and content gap */
+.sp-saas-root .sp-od-header{height:auto!important;align-items:flex-end!important}
+.sp-saas-root .sp-od-header-logo{max-height:none!important;height:var(--od-header-logo,28px)!important;width:auto!important;max-width:80mm!important}
+.sp-saas-root .sp-od-page.has-header{padding-top:var(--od-content-top,24mm)!important}
+.sp-saas-root .sp-od-page.has-header .sp-od-body{height:var(--od-content-height,247mm)!important}
+
+/* v1.6.0 – structured lists: editor */
+.sp-saas-root .sp-lists-wrap{flex:1 1 100%;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.sp-saas-root .sp-lists{display:flex;flex-direction:column;gap:10px;width:100%}
+.sp-saas-root .sp-lists:empty{display:none}
+.sp-saas-root .sp-list-block{width:100%;border:1px solid #e4e9f1;border-radius:10px;background:#f8fafc;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.sp-saas-root .sp-list-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sp-saas-root .sp-list-title{flex:1 1 220px;padding:7px 9px;border:1px solid #c9d1dc;border-radius:7px;font-size:14px;font-weight:600;background:#fff}
+.sp-saas-root .sp-list-block textarea{width:100%;padding:9px 10px;border:1px solid #c9d1dc;border-radius:7px;font-size:13.5px;line-height:1.5;background:#fff;resize:vertical}
+.sp-saas-root .sp-seg{display:inline-flex;border:1px solid #c9d1dc;border-radius:8px;overflow:hidden;background:#fff}
+.sp-saas-root .sp-seg label{display:inline-flex!important;flex-direction:row!important;margin:0;cursor:pointer;font-weight:600!important}
+.sp-saas-root .sp-seg input{position:absolute;opacity:0;pointer-events:none}
+.sp-saas-root .sp-seg span{padding:6px 11px;font-size:12.5px;color:#475467;white-space:nowrap}
+.sp-saas-root .sp-seg label+label span{border-left:1px solid #c9d1dc}
+.sp-saas-root .sp-seg input:checked+span{background:#2563eb;color:#fff}
+.sp-saas-root .sp-seg input:focus-visible+span{outline:2px solid #93b4f5;outline-offset:-2px}
+.sp-saas-root .sp-list-add{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border:1px dashed #b9c7dc;border-radius:7px;background:#fff;color:#1d4ed8;font-size:12.5px;font-weight:600;cursor:pointer}
+.sp-saas-root .sp-list-add svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sp-saas-root .sp-list-add:hover{background:#eef4ff;border-style:solid}
+
+/* structured lists: PDF card (same look as the bank accounts card) */
+.sp-saas-root .sp-od-list{border:1px solid #d9dee7;background:#fff;table-layout:fixed}
+.sp-saas-root .sp-od-list .sp-od-card-title th{font-size:9.6pt;color:var(--od-on-accent);padding-top:2mm;padding-bottom:2mm}
+.sp-saas-root .sp-od-list td{text-align:left!important;white-space:normal!important;width:auto!important;font-size:9.6pt;border-bottom:1px solid #e7eaf0;padding:1.7mm 3.6mm}
+.sp-saas-root .sp-od-list tbody tr:last-child td{border-bottom:0}
+.sp-saas-root .sp-od-list-2 td:first-child{border-right:1px solid #e7eaf0}
+
+/* v1.6.1 – blocks: list + text, inline editors */
+.sp-saas-root .sp-ed.is-inline .sp-ed-block,
+.sp-saas-root .sp-ed.is-inline [data-cmd="insertUnorderedList"],
+.sp-saas-root .sp-ed.is-inline [data-cmd="insertOrderedList"],
+.sp-saas-root .sp-ed.is-inline [data-cmd="columns"],
+.sp-saas-root .sp-ed.is-inline .sp-ed-toolbar>.sp-ed-sep:nth-of-type(1),
+.sp-saas-root .sp-ed.is-inline .sp-ed-toolbar>.sp-ed-sep:nth-of-type(2){display:none!important}
+.sp-saas-root .sp-ed.is-inline .sp-ed-toolbar{padding:4px 6px}
+.sp-saas-root .sp-ed.is-inline .sp-ed-area{padding:8px 10px;font-size:13.5px}
+.sp-saas-root .sp-ed.is-inline .sp-ed-area p{margin:0 0 3px}
+.sp-saas-root .sp-list-field{display:flex;flex-direction:column;gap:4px}
+.sp-saas-root .sp-list-field>span{font-size:12px;font-weight:600;color:#475467}
+.sp-saas-root .sp-block-kind{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#667085;background:#eef2f7;border-radius:5px;padding:2px 7px}
+.sp-saas-root .sp-list-block.is-text .sp-block-kind{background:#eef4ff;color:#1d4ed8}
+.sp-saas-root .sp-block-spacer{flex:1}
+.sp-saas-root .sp-block-add{display:flex;gap:8px}
+.sp-saas-root .sp-list-head .sp-grip{height:28px}
+/* PDF: list description under the title bar */
+.sp-saas-root .sp-od-list .sp-od-card-desc th{font-weight:400!important;font-size:9pt;color:#475467;background:#f4f6f9;text-align:left!important;white-space:normal!important;line-height:1.45;border-bottom:1px solid #e7eaf0;padding-top:1.8mm;padding-bottom:1.8mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* v1.6.2 – striped list cards and a little more room around extra blocks */
+.sp-saas-root .sp-od-list tbody tr:nth-child(even) td{background:#f6f7f9;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sp-saas-root .sp-od-body .sp-od-list,.sp-saas-root .sp-od-flow .sp-od-list{margin:5mm 0 6mm!important}
+.sp-saas-root .sp-od-body .sp-o-blockstart,.sp-saas-root .sp-od-flow .sp-o-blockstart{margin-top:5mm!important}
+.sp-saas-root .sp-od-body>.sp-od-list:first-child,.sp-saas-root .sp-od-body>.sp-o-blockstart:first-child{margin-top:0!important}
+
+/* v1.6.3 – header never in capitals; bold cover title */
+.sp-saas-root .sp-od-header-text,.sp-saas-root .sp-od-header-brand{text-transform:none!important;letter-spacing:0!important}
+.sp-saas-root .sp-od-title{font-weight:700!important}
+
+/* v1.8.0 — Υπηρεσίες / Περιγραφές and accordion rows in the offer editor. */
+.sp-saas-root .sp-kind-badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.5;white-space:nowrap;background:#e8effd;color:#1d4ed8}
+.sp-saas-root .sp-kind-badge.is-description{background:#f2ecfd;color:#6d28d9}
+.sp-saas-root .sp-head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.sp-saas-root .sp-primary-action.is-secondary{background:#fff!important;color:var(--sp-ui-primary,#2563eb)!important;border:1px solid #c7d4f5;box-shadow:none!important}
+.sp-saas-root #sp-svc-grid:not([data-kind="service"]) .sp-svc-only,.sp-saas-root .sp-oi:not([data-kind="service"]) .sp-svc-only{display:none!important}
+.sp-saas-root #sp-svc-grid[data-kind="pricing"] .sp-notpricing,.sp-saas-root .sp-oi[data-kind="pricing"] .sp-notpricing{display:none!important}
+.sp-saas-root .sp-pricing-only{display:none!important}
+.sp-saas-root #sp-svc-grid[data-kind="pricing"] .sp-pricing-only,.sp-saas-root .sp-oi[data-kind="pricing"] .sp-pricing-only{display:block!important}
+.sp-saas-root .sp-kind-badge.is-pricing{background:#e7f6ec;color:#15803d}
+.sp-saas-root .sp-kind-hint{margin:0;padding:9px 12px;border-radius:9px;background:#f0f9f3;border:1px solid #cdebd7;color:#1f5130;font-size:13px;line-height:1.5;flex:1 1 100%}
+.sp-saas-root .sp-oi-all{display:flex;gap:6px}
+.sp-saas-root .sp-oi{padding:0;overflow:hidden}
+.sp-saas-root .sp-oi-bar{display:flex;align-items:center;gap:6px;padding:6px 8px 6px 10px}
+.sp-saas-root .sp-oi-bar .sp-grip{margin:0!important;align-self:center!important}
+.sp-saas-root .sp-oi-bar .sp-icon-btn.sp-oi-remove{align-self:center;margin:0}
+.sp-saas-root .sp-oi-toggle{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:6px 4px;font:inherit;color:#101828;text-align:left;cursor:pointer;border-radius:8px}
+.sp-saas-root .sp-oi-toggle:hover{background:#f5f7fb}
+.sp-saas-root .sp-oi-toggle:focus-visible{outline:2px solid #93b4f5;outline-offset:1px}
+.sp-saas-root .sp-oi-sum-title{flex:1 1 auto;min-width:0;font-weight:650;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp-saas-root .sp-oi-sum-tags{flex:0 0 auto;font-size:12px;color:#98a2b3;white-space:nowrap}
+.sp-saas-root .sp-oi-sum-net{flex:0 0 auto;min-width:90px;text-align:right;font-size:14px;font-weight:700}
+.sp-saas-root .sp-oi-chevron{flex:0 0 18px;width:18px;height:18px;fill:none;stroke:#667085;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+.sp-saas-root .sp-oi:not(.is-collapsed) .sp-oi-chevron{transform:rotate(180deg)}
+.sp-saas-root .sp-oi:not(.is-collapsed){border-color:#c7d4f5;box-shadow:0 4px 14px rgba(37,99,235,.07)}
+.sp-saas-root .sp-oi:not(.is-collapsed) .sp-oi-bar{border-bottom:1px solid #edf0f5;background:#fafbfe}
+.sp-saas-root .sp-oi-panel{padding:12px 14px 14px}
+.sp-saas-root .sp-oi.is-collapsed .sp-oi-panel{display:none}
+.sp-saas-root .sp-oi .sp-oi-head{grid-template-columns:140px minmax(160px,1.3fr) minmax(160px,1.3fr) 110px 110px}
+.sp-saas-root .sp-oi:not([data-kind="service"]) .sp-oi-head{grid-template-columns:140px minmax(160px,1fr)}
+.sp-saas-root .sp-oi-kind select{padding:8px 9px;border:1px solid #c9d1dc;border-radius:7px;font-size:14px;font-weight:400;background:#fff}
+.sp-saas-root .sp-oi .sp-oi-flags{margin-left:0}
+.sp-saas-root .sp-oi.is-excluded .sp-oi-sum-net{opacity:.45}
+.sp-saas-root .sp-oi.is-hidden-text .sp-oi-sum-title{color:#98a2b3}
+@media (max-width:900px){.sp-saas-root .sp-oi .sp-oi-head,.sp-saas-root .sp-oi:not([data-kind="service"]) .sp-oi-head{grid-template-columns:1fr 1fr}.sp-saas-root .sp-oi-sum-tags{display:none}}
+/* v1.9.0 — price summary with the discount columns: tighter cells so the description keeps its width. */
+.sp-saas-root .sp-od-fin.has-discount th,.sp-saas-root .sp-od-fin.has-discount td{padding-left:2.3mm;padding-right:2.3mm}
+.sp-saas-root .sp-od-fin.has-discount tbody td{font-size:9.6pt}
+.sp-saas-root .sp-od-fin.has-discount .sp-od-card-head th{font-size:8.4pt}
+.sp-saas-root .sp-od-fin.has-discount .sp-od-card-total td{font-size:10.2pt}
+.sp-saas-root .sp-od-fin.has-discount tbody td:first-child{min-width:52mm}
+
+/* ---- notify.css (Dashboard 1.40.6, scoped to .sp-saas-root) ---- */
+/* Πελάτες & Ειδοποιήσεις (v1.12.0) — builds on supportplans.css and offers.css. */
+.sp-saas-root .sp-inline-form{display:inline}
+.sp-saas-root .sp-n-preview{display:block;width:100%;max-width:760px;height:640px;border:1px solid #dfe3e7;border-radius:10px;background:#fff}
+.sp-saas-root .sp-offer-status.sp-n-warn{background:#fef3c7;color:#92400e}
+.sp-saas-root .sp-n-filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.sp-saas-root .sp-n-filters input,.sp-saas-root .sp-n-filters select{padding:7px 9px;border:1px solid #c9ced6;border-radius:6px}
+.sp-saas-root .sp-n-help{color:#667085;font-size:.9rem;margin:6px 0 0}
+.sp-saas-root .sp-n-help code{font-size:.85em}
+.sp-saas-root .sp-n-actions{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.sp-saas-root .sp-n-meta{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;margin:0 0 16px}
+.sp-saas-root .sp-n-meta dt{font-weight:600;color:#475467}.sp-saas-root .sp-n-meta dd{margin:0}
+.sp-saas-root .sp-n-audience label{display:flex!important;flex-direction:row!important;gap:8px!important;align-items:center;font-weight:600}
+.sp-saas-root .sp-n-audience .sp-n-sub{margin:4px 0 12px 26px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.sp-saas-root .sp-n-audience .sp-n-sub label{font-weight:400}
+.sp-saas-root .sp-n-audience select[multiple]{min-width:min(460px,100%);min-height:180px}
+.sp-saas-root .sp-n-warning{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px 16px;margin:0 0 18px;color:#9a3412}
+.sp-saas-root .sp-n-pages{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.sp-saas-root .sp-n-pages a,.sp-saas-root .sp-n-pages span{padding:4px 10px;border:1px solid #dfe3e7;border-radius:6px;text-decoration:none}
+.sp-saas-root .sp-n-pages span{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+@media(min-width:1051px){.sp-saas-root .sp-kpis.sp-n-kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media (max-width:640px){.sp-saas-root .sp-n-meta{grid-template-columns:1fr}.sp-saas-root .sp-n-preview{height:520px}}
+.sp-saas-root .sp-n-group{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border:1px solid #e4e9f1;border-radius:10px;padding:12px 14px;margin:0 0 10px}
+.sp-saas-root .sp-n-group ul{margin:6px 0 0;padding-left:18px}.sp-saas-root .sp-n-group li{margin:3px 0}
+@media (max-width:640px){.sp-saas-root .sp-n-group{flex-direction:column}}
+.sp-saas-root .sp-n-checklist{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
+.sp-saas-root .sp-n-checklist .sp-check{align-items:center!important;font-weight:400;gap:10px!important}
+.sp-saas-root .sp-n-checklist .sp-check input{margin:0!important;flex:0 0 auto;width:16px!important;height:16px!important}
+.sp-saas-root .sp-n-checklist .sp-check>span{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px}
+.sp-saas-root .sp-n-logo-row{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.sp-saas-root .sp-n-logo-box{min-width:220px;min-height:70px;padding:12px 16px;border:1px dashed #cfd6e1;border-radius:10px;display:flex;align-items:center;justify-content:flex-end;background:#fff}
+.sp-saas-root .sp-n-logo-box img{height:44px;width:auto;max-width:220px}
+.sp-saas-root .sp-n-label-row{display:inline-flex;align-items:center;gap:6px}
+.sp-saas-root .sp-n-info{width:16px;height:16px;border-radius:50%;background:#e0e7ff;color:#1d4ed8;font-size:11px!important;font-weight:700;justify-content:center;font-style:normal;line-height:16px}
+.sp-saas-root .sp-n-info.is-warn{background:#fde68a;color:#92400e}
+.sp-saas-root .sp-n-info::after{max-width:260px!important}
+
+/* Tables and filters: the size of the description text (14px); links semibold in the same size. */
+.sp-saas-root .sp-offers-workspace .sp-offer-table td,.sp-saas-root .sp-offers-workspace .sp-offer-table td strong,.sp-saas-root .sp-offers-workspace .sp-n-filters input,.sp-saas-root .sp-offers-workspace .sp-n-filters select,.sp-saas-root .sp-offers-workspace .sp-n-filters .btn{font-size:14px!important}
+.sp-saas-root .sp-offers-workspace .sp-offer-table td small,.sp-saas-root .sp-offers-workspace .sp-offer-table td .text-muted{font-size:12.5px!important}
+.sp-saas-root .sp-offers-workspace .sp-offer-table td strong{font-weight:600}
+.sp-saas-root .sp-offers-workspace .sp-offer-table a:not(.btn){font-size:14px!important;font-weight:600;text-decoration:none;color:#1d4ed8}
+.sp-saas-root .sp-offers-workspace .sp-offer-table a:not(.btn) strong{font-weight:inherit}
+.sp-saas-root .sp-offers-workspace .sp-offer-table a:not(.btn):hover{text-decoration:underline}
+.sp-saas-root .sp-n-inline{display:inline-flex!important;align-items:center;gap:6px;font-weight:600;font-size:13px}
+.sp-saas-root .sp-n-nowrap{white-space:nowrap}
+
+.sp-saas-root .sp-doc-sender-title{font-size:15px!important;margin:18px 0 8px!important;padding-top:14px;border-top:1px solid #eef0f3}
+.sp-saas-root #sp-doc-senders .sp-doc-sender-title:first-of-type{border-top:0;padding-top:0}
+/* Renewals summary (v1.27.0) */
+.sp-saas-root .sp-n-summary .sp-title-row{flex-wrap:wrap;gap:10px}
+.sp-saas-root .sp-n-summary h2{margin:0}
+.sp-saas-root .sp-n-sumform{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sp-saas-root .sp-n-sumform select,.sp-saas-root .sp-n-sumform input[type=date]{padding:7px 10px;border:1px solid #d0d5dd;border-radius:8px;font-size:14px;background:#fff}
+.sp-saas-root .sp-n-sumdates{display:inline-flex;align-items:center;gap:6px}
+.sp-saas-root .sp-n-sumdates[hidden]{display:none}
+.sp-saas-root .sp-n-sumgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.sp-saas-root .sp-n-sum{border:1px solid #e4e7ec;border-radius:12px;padding:14px 16px;display:grid;gap:4px;background:#fff}
+.sp-saas-root .sp-n-sum span{font-size:13px;font-weight:600;color:#475467}
+.sp-saas-root .sp-n-sum strong{font-size:24px;font-weight:700;color:#101828;line-height:1.2}
+.sp-saas-root .sp-n-sum small{font-size:12.5px;color:#667085}
+.sp-saas-root .sp-n-sum.is-paid{border-top:4px solid #16a34a}
+.sp-saas-root .sp-n-sum.is-due{border-top:4px solid #2563eb}
+.sp-saas-root .sp-n-sum.is-overdue{border-top:4px solid #dc2626}
+.sp-saas-root .sp-n-sumby{margin-top:12px}
+.sp-saas-root .sp-n-sumby summary{cursor:pointer;font-size:14px;font-weight:600;color:#344054}
+.sp-saas-root .sp-n-sumby table{margin-top:8px}
+@media (max-width:860px){.sp-saas-root .sp-n-sumgrid{grid-template-columns:1fr}}
+/* "Πληρώθηκε" from the services tables (v1.29.2) */
+.sp-saas-root dialog.sp-n-paydlg{width:min(560px,96vw)!important;max-width:96vw!important;padding:0;border:0;border-radius:14px;box-shadow:0 30px 80px rgba(16,24,40,.35)}
+.sp-saas-root .sp-n-paydlg::backdrop{background:rgba(16,24,40,.55)}
+.sp-saas-root .sp-n-paydlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 22px 12px;border-bottom:1px solid #eef0f3}
+.sp-saas-root .sp-n-paydlg-head strong{display:block;font-size:17px;color:#101828}
+.sp-saas-root .sp-n-paydlg-head span{font-size:13px;color:#667085}
+.sp-saas-root .sp-n-paydlg-x{border:0;background:transparent;font-size:26px;line-height:1;color:#475467;cursor:pointer;padding:0 4px}
+.sp-saas-root .sp-n-paydlg-body{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 22px}
+.sp-saas-root .sp-n-paydlg-body label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:#344054;margin:0}
+.sp-saas-root .sp-n-paydlg-body input{padding:8px 10px;border:1px solid #d0d5dd;border-radius:8px;font-size:14px;font-weight:400}
+.sp-saas-root .sp-n-paydlg-wide{grid-column:1/-1}
+.sp-saas-root .sp-n-paydlg-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 22px 16px;border-top:1px solid #eef0f3}
+@media (max-width:520px){.sp-saas-root .sp-n-paydlg-body{grid-template-columns:1fr}}
+/* Activity log: one line per action, details in a window (v1.29.3) */
+.sp-saas-root .sp-n-activity.is-compact{table-layout:auto}
+.sp-saas-root .sp-n-activity.is-compact td,.sp-saas-root .sp-n-activity.is-compact th{padding-top:6px!important;padding-bottom:6px!important;vertical-align:middle}
+.sp-saas-root .sp-n-activity .sp-act-area{color:#667085;font-size:13px}
+.sp-saas-root .sp-n-activity .sp-act-what{max-width:0;width:100%}
+.sp-saas-root .sp-n-activity .sp-act-what>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-saas-root .sp-n-activity .sp-act-item{color:#475467}
+.sp-saas-root .sp-act-result{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#067647}
+.sp-saas-root .sp-act-result::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.sp-saas-root .sp-act-result.warning,.sp-saas-root .sp-act-result.sp-n-warn{color:#b54708}
+.sp-saas-root .sp-act-result.error,.sp-saas-root .sp-act-result.is-rejected{color:#b42318}
+.sp-saas-root .sp-act-info{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid #e4e7ec;border-radius:8px;background:#fff;color:#475467;cursor:pointer;padding:0}
+.sp-saas-root .sp-act-info svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sp-saas-root .sp-act-info:hover{border-color:#93b4f5;color:#1d4ed8}
+.sp-saas-root dialog.sp-act-dlg{width:min(620px,96vw)!important;max-width:96vw!important;padding:0;border:0;border-radius:14px;box-shadow:0 30px 80px rgba(16,24,40,.35)}
+.sp-saas-root .sp-act-dlg::backdrop{background:rgba(16,24,40,.55)}
+.sp-saas-root .sp-act-dlg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 22px 12px;border-bottom:1px solid #eef0f3}
+.sp-saas-root .sp-act-dlg-head strong{display:block;font-size:17px;color:#101828}
+.sp-saas-root .sp-act-dlg-head span{font-size:13px;color:#667085}
+.sp-saas-root .sp-act-dlg-x{border:0;background:transparent;font-size:26px;line-height:1;color:#475467;cursor:pointer;padding:0 4px}
+.sp-saas-root .sp-act-dlg-body{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:8px 18px;margin:0;padding:16px 22px 20px;max-height:70vh;overflow:auto}
+.sp-saas-root .sp-act-dlg-body dt{font-size:13px;font-weight:600;color:#667085;margin:0}
+.sp-saas-root .sp-act-dlg-body dd{font-size:14px;color:#101828;margin:0;word-break:break-word;white-space:pre-wrap}
+@media (max-width:520px){.sp-saas-root .sp-act-dlg-body{grid-template-columns:1fr}.sp-saas-root .sp-act-dlg-body dd{margin-bottom:6px}}
+.sp-saas-root .sp-act-dlg-body dd.sp-act-result{color:#067647;font-weight:600}
+.sp-saas-root .sp-act-dlg-body dd.sp-act-result.warning{color:#b54708}
+.sp-saas-root .sp-act-dlg-body dd.sp-act-result.error{color:#b42318}
+.sp-saas-root .sp-inv-start{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}.sp-saas-root .sp-inv-start .sp-check{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;font-weight:500}.sp-saas-root .sp-inv-start input[type=date]{padding:6px 8px;border:1px solid #d0d5dd;border-radius:7px}
+html body .sp-saas-root .sp-inv-start input[type=date]{padding:7px 10px!important;margin-left:4px;min-width:150px;height:auto!important}
+/* Greetings: presets, card image, scheduling, name day (v1.32.0) */
+.sp-saas-root .sp-n-presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 16px;padding:12px 14px;border:1px dashed #d0d5dd;border-radius:12px;background:#fcfcfd}
+.sp-saas-root .sp-n-presets>span{font-size:13px;font-weight:600;color:#344054;margin-right:4px}
+.sp-saas-root .sp-n-presets small{font-weight:500;color:#667085}
+.sp-saas-root .sp-n-card-row{display:flex;gap:16px;align-items:flex-start}
+.sp-saas-root .sp-n-card-row>div{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.sp-saas-root .sp-n-card-row img{width:220px;max-width:40%;height:auto;border-radius:10px;border:1px solid #e4e7ec;box-shadow:0 2px 8px rgba(16,24,40,.06)}
+.sp-saas-root .sp-n-upload{display:flex!important;flex-direction:row!important;align-items:center;gap:10px;font-size:13px!important;font-weight:500!important;color:#475467}
+.sp-saas-root .sp-n-when{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp-saas-root .sp-n-when input,.sp-saas-root .sp-n-when select{width:auto!important;min-width:0;padding:8px 10px!important;border:1px solid #d0d5dd;border-radius:8px;font-size:14px;background:#fff}
+.sp-saas-root .sp-n-when select[name=nd_movable]{max-width:100%}
+.sp-saas-root .sp-n-or{font-size:13px;color:#667085}
+.sp-saas-root .sp-n-namedays{margin-top:20px!important}
+@media (max-width:620px){.sp-saas-root .sp-n-card-row{flex-direction:column}.sp-saas-root .sp-n-card-row img{max-width:100%}}
+.sp-saas-root .sp-n-nameday-preview{margin-top:16px}.sp-saas-root #sp-nameday-template .sp-n-actions{margin-top:12px}
+/* {banner} colours (v1.32.2) */
+.sp-saas-root .sp-n-banner{border:1px solid #e4e7ec!important;border-radius:12px;padding:12px 16px 14px!important;margin:16px 0 0!important}
+.sp-saas-root .sp-n-banner legend{float:none;width:auto;font-size:14px;font-weight:600;color:#344054;padding:0 6px;margin:0}
+.sp-saas-root .sp-n-banner-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:center}
+.sp-saas-root .sp-n-banner-fields{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.sp-saas-root .sp-n-colors{display:flex;flex-wrap:wrap;gap:12px 16px}
+.sp-saas-root .sp-n-colors label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:#344054;margin:0}
+.sp-saas-root .sp-n-colors label span{display:inline-flex;align-items:center;gap:5px}
+.sp-saas-root .sp-n-colors input[type=color]{width:64px!important;height:38px!important;min-height:0!important;padding:3px!important;border:1px solid #d0d5dd;border-radius:8px;background:#fff;cursor:pointer}
+.sp-saas-root .sp-n-colors input[type=color]:disabled{opacity:.35;cursor:default}
+.sp-saas-root .sp-n-colors input[type=checkbox]{min-height:0!important;margin:0}
+.sp-saas-root .sp-n-banner.is-solid .sp-n-grad-only{display:none!important}
+.sp-saas-root .sp-n-banner-demo{border-radius:16px;padding:20px 14px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.sp-saas-root .sp-n-banner-demo div{font-size:24px;letter-spacing:3px}
+.sp-saas-root .sp-n-banner-demo strong{font-size:28px;line-height:36px;text-shadow:0 2px 6px rgba(0,0,0,.14)}
+.sp-saas-root .sp-n-banner-demo span{font-size:14px}
+@media (max-width:760px){.sp-saas-root .sp-n-banner-grid{grid-template-columns:1fr}}
+.sp-saas-root .sp-n-banner:not(.is-solid) .sp-n-solid-only{display:none}
+/* Ευχές & Αποστολές: presets gallery (v1.33.0) */
+.sp-saas-root .sp-n-gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
+.sp-saas-root .sp-n-preset{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid #e4e7ec;border-radius:14px;background:#fff;text-decoration:none!important;color:#101828!important;transition:border-color .15s,box-shadow .15s,transform .15s}
+.sp-saas-root .sp-n-preset:hover{border-color:#93b4f5;box-shadow:0 6px 18px rgba(16,24,40,.08);transform:translateY(-1px)}
+.sp-saas-root .sp-n-preset strong{font-size:15px}
+.sp-saas-root .sp-n-preset span{font-size:13px;color:#475467}
+.sp-saas-root .sp-n-preset small{font-size:12px;color:#667085;margin-top:auto;padding-top:6px}
+.sp-saas-root .sp-n-preset.is-blank{border-style:dashed;background:#fcfcfd}
+.sp-saas-root .sp-n-namedays tr.is-soon td:first-child strong{color:#1d4ed8}
+/* "Διακοπή…" of a client service (v1.33.1) */
+.sp-saas-root .sp-n-paydlg-body label.sp-n-endopt{flex-direction:row;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid #e4e7ec;border-radius:10px;cursor:pointer;font-weight:500}
+.sp-saas-root .sp-n-paydlg-body label.sp-n-endopt input{width:auto!important;min-height:0!important;margin:3px 0 0;padding:0}
+.sp-saas-root .sp-n-endopt span{display:flex;flex-direction:column;gap:3px;font-size:14px;color:#101828}
+.sp-saas-root .sp-n-endopt small{font-size:12.5px;color:#667085;font-weight:400;line-height:1.45}
+.sp-saas-root .sp-n-endopt:has(input:checked){border-color:#93b4f5;background:#f5f8ff}
+.sp-saas-root .sp-n-endopt[hidden],.sp-saas-root .sp-n-enddlg [data-end-note][hidden]{display:none!important}
+html body .sp-saas-root .sp-n-enddlg [data-end-submit].btn-danger,.sp-saas-root .sp-n-enddlg [data-end-submit].btn-danger{background:#d92d20!important;border-color:#d92d20!important;color:#fff!important}
+/* Συντήρηση sites (v1.34.0) */
+.sp-saas-root .sp-cms{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:600;margin-left:4px;vertical-align:1px;background:#f2f4f7;color:#475467}
+.sp-saas-root .sp-cms.is-joomla{background:#eff4ff;color:#1d4ed8}
+.sp-saas-root .sp-cms.is-wordpress{background:#f4f3ff;color:#5925dc}
+.sp-saas-root .sp-cms.is-core{background:#ecfdf3;color:#067647}
+.sp-saas-root td>.sp-cms:first-child{margin-left:0}
+.sp-saas-root .sp-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-size:13px!important}
+.sp-saas-root .sp-su-top{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin-bottom:14px}
+.sp-saas-root .sp-su-top label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:#344054;margin:0}
+.sp-saas-root .sp-su-top input[type=search],.sp-saas-root .sp-su-top input[name=title]{padding:8px 11px;border:1px solid #d0d5dd;border-radius:8px;min-width:240px;font-size:14px}
+.sp-saas-root .sp-su-cms{display:inline-flex;border:1px solid #d0d5dd;border-radius:9px;overflow:hidden}
+.sp-saas-root .sp-su-cms button{border:0;background:#fff;padding:8px 13px;font-size:13px;font-weight:600;color:#475467;cursor:pointer}
+.sp-saas-root .sp-su-cms button+button{border-left:1px solid #d0d5dd}
+.sp-saas-root .sp-su-cms button.is-active{background:#eff4ff;color:#1d4ed8}
+.sp-saas-root .sp-su-top .sp-su-only{flex-direction:row;align-items:center;gap:7px;font-weight:500;align-self:center}
+.sp-saas-root .sp-su-table td{vertical-align:middle}
+.sp-saas-root .sp-su-versions{max-width:340px}
+.sp-saas-root .sp-su-v{display:inline-flex;gap:4px;align-items:center;margin:2px 4px 2px 0;padding:2px 9px;border:1px solid #e4e7ec;border-radius:999px;background:#fff;font-size:12.5px;color:#344054;cursor:pointer}
+.sp-saas-root .sp-su-v b{font-weight:600;color:#667085}
+.sp-saas-root .sp-su-v:hover{border-color:#93b4f5;color:#1d4ed8}
+.sp-saas-root .sp-su-old,.sp-saas-root .sp-su-new{padding:6px 9px!important;border:1px solid #d0d5dd;border-radius:8px;font-size:13.5px;background:#fff;max-width:170px}
+.sp-saas-root .sp-su-new{width:120px}
+.sp-saas-root .sp-su-table tr.is-filled td{background:#f5fbf7}
+.sp-saas-root .sp-su-table tr.is-filled .sp-su-new{border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.12)}
+.sp-saas-root .sp-su-count b{color:#067647;font-size:15px}
+.sp-saas-root .sp-su-foot{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-top:12px;position:sticky;bottom:0;background:#fff;padding:12px 0 4px}
+.sp-saas-root .sp-su-title{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:#344054;max-width:420px;margin:6px 0 12px}
+.sp-saas-root .sp-su-title input{padding:8px 11px;border:1px solid #d0d5dd;border-radius:8px;font-size:14px}
+.sp-saas-root .sp-su-summary{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:8px 0 12px}
+.sp-saas-root .sp-su-summary>div{display:flex;flex-direction:column;gap:2px;padding:11px 14px;border:1px solid #e4e7ec;border-radius:12px;background:#fcfcfd}
+.sp-saas-root .sp-su-summary span{font-size:13px;color:#475467}
+.sp-saas-root .sp-su-summary b{font-size:13px;color:#067647}
+.sp-saas-root .sp-su-bulk{display:flex;gap:6px;justify-content:flex-end;margin-bottom:8px}
+.sp-saas-root .sp-su-ups{display:flex;flex-direction:column;gap:4px}
+.sp-saas-root .sp-su-ups .sp-check{display:flex;align-items:center;gap:7px;font-size:13.5px;margin:0;font-weight:400}
+.sp-saas-root .sp-su-ups input,.sp-saas-root .sp-su-plan .sp-su-mail{min-height:0!important;width:auto!important;margin:0}
+.sp-saas-root .sp-su-plan tr.is-previewed td{background:#f5f8ff}
+.sp-saas-root .sp-su-preview-row td{background:#f9fafb}
+.sp-saas-root .sp-sd-sites>div{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;padding:3px 0}
+.sp-saas-root .sp-sd-sites>div+div{border-top:1px dashed #e4e7ec;padding-top:6px;margin-top:3px}
+.sp-saas-root .sp-sd-sites>div>a{margin-right:4px}
+.sp-saas-root .sp-sd-up{display:inline-block;padding:1px 8px;border-radius:999px;background:#ecfdf3;color:#067647;font-size:12.5px}
+.sp-saas-root .sp-sd-up small{color:#667085}
+.sp-saas-root .sp-sd-test{margin:-6px 0 20px}
+.sp-saas-root .sp-n-info{background:#eff4ff!important;border-color:#bcd0fb!important;color:#1d4ed8}
+.sp-saas-root .sp-su-more{position:relative;display:inline-block}
+.sp-saas-root .sp-su-more>summary{list-style:none;cursor:pointer}
+.sp-saas-root .sp-su-more>summary::-webkit-details-marker{display:none}
+.sp-saas-root .sp-su-more>div{position:absolute;z-index:20;top:calc(100% + 6px);left:0;display:flex;flex-direction:column;gap:6px;padding:10px;background:#fff;border:1px solid #e4e7ec;border-radius:12px;box-shadow:0 12px 28px rgba(16,24,40,.14);min-width:280px}
+.sp-saas-root .sp-su-more>div .btn{text-align:left;white-space:nowrap}
+.sp-saas-root .sp-sd-plan input,.sp-saas-root .sp-sd-one,.sp-saas-root .sp-sd-all{min-height:0!important;width:auto!important;margin:0}
+.sp-saas-root .sp-su-info{margin:0 0 16px;padding:12px 16px;border:1px solid #bcd0fb;border-radius:12px;background:#eff4ff;color:#1d4ed8;font-size:14px;line-height:1.5}
+.sp-saas-root #sp-digest-freq [hidden]{display:none!important}
+/* Client card (v1.36.0) */
+.sp-saas-root .sp-cc-head{display:flex;flex-direction:column;gap:14px;margin:0 0 18px}
+.sp-saas-root .sp-cc-id{display:flex;align-items:center;gap:14px}
+.sp-saas-root .sp-cc-avatar{width:52px;height:52px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;background:#eff4ff;color:#1d4ed8;font-size:22px;font-weight:700;flex:0 0 auto}
+.sp-saas-root .sp-cc-id h1{margin:0;font-size:26px;line-height:1.2}
+.sp-saas-root .sp-cc-id p{margin:3px 0 0;color:#667085;font-size:14px}
+.sp-saas-root .sp-cc-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.sp-saas-root .sp-cc-kpis>a{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border:1px solid #e4e7ec;border-radius:14px;background:#fff;text-decoration:none!important;color:#101828!important;box-sizing:border-box;min-width:0}
+.sp-saas-root .sp-cc-kpis>a:hover{border-color:#93b4f5;box-shadow:0 4px 14px rgba(16,24,40,.06)}
+.sp-saas-root .sp-cc-kpis span{font-size:12.5px;color:#667085;font-weight:600}
+.sp-saas-root .sp-cc-kpis strong{font-size:22px;line-height:1.25}
+.sp-saas-root .sp-cc-kpis small{font-size:12px;color:#667085}
+.sp-saas-root .sp-cc-nav{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:0;z-index:5;background:#f7f8fa;padding:8px 0}
+.sp-saas-root .sp-cc-nav a{padding:5px 12px;border:1px solid #e4e7ec;border-radius:999px;background:#fff;color:#344054!important;text-decoration:none!important;font-size:13px;font-weight:500}
+.sp-saas-root .sp-cc-nav a:hover{border-color:#93b4f5;color:#1d4ed8!important}
+.sp-saas-root [id^="sp-c-"],.sp-saas-root #sp-n-payments,.sp-saas-root #sp-n-remind{scroll-margin-top:60px}
+.sp-saas-root .sp-cc-ended{margin-top:12px}
+.sp-saas-root .sp-cc-ended>summary{cursor:pointer;font-size:14px;font-weight:600;color:#475467}
+.sp-saas-root .sp-cc-link{margin-top:12px}
+.sp-saas-root .sp-cc-link select{max-width:520px}
+.sp-saas-root .sp-cc-sub{font-size:15px;margin:18px 0 6px}
+.sp-saas-root .sp-cc-archive{margin-top:14px;padding:12px 14px;border:1px dashed #bcd0fb;border-radius:12px;background:#f5f8ff}
+.sp-saas-root .sp-cc-archive label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:#344054;max-width:420px;margin:0}
+.sp-saas-root .sp-offer-status.is-paused{background:#fff7e6;color:#b45309}
+.sp-saas-root tr:has(.is-paused) td{background:#fffcf5}
+@media (max-width:1100px){.sp-saas-root .sp-cc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Actions menu of a client service */
+.sp-saas-root .sp-n-act{position:relative;display:inline-block;text-align:left}
+.sp-saas-root .sp-n-act>summary{list-style:none;cursor:pointer;display:inline-flex}
+.sp-saas-root .sp-n-act>summary::-webkit-details-marker{display:none}
+.sp-saas-root .sp-n-act>div{position:absolute;right:0;top:calc(100% + 4px);z-index:30;min-width:190px;display:flex;flex-direction:column;padding:6px;background:#fff;border:1px solid #e4e7ec;border-radius:10px;box-shadow:0 12px 28px rgba(16,24,40,.14)}
+.sp-saas-root .sp-n-act>div>button{border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:7px;font-size:13.5px;color:#344054;cursor:pointer;white-space:nowrap}
+.sp-saas-root .sp-n-act>div>button:hover{background:#f2f4f7}
+.sp-saas-root .sp-n-act>div>button.is-danger{color:#d92d20}
+.sp-saas-root .sp-n-act>div>button.is-danger:hover{background:#fef3f2}
+.sp-saas-root .sp-n-endinfo{margin:0;font-size:13.5px;color:#475467;line-height:1.5;background:#f9fafb;border-radius:10px;padding:10px 12px}
+.sp-saas-root .sp-n-enddlg [hidden]{display:none!important}
+html body .sp-saas-root .sp-n-enddlg [data-end-submit].btn-warning,.sp-saas-root .sp-n-enddlg [data-end-submit].btn-warning{background:#f59e0b!important;border-color:#f59e0b!important;color:#fff!important}
+html body .sp-saas-root .sp-n-enddlg [data-end-submit].btn-primary,.sp-saas-root .sp-n-enddlg [data-end-submit].btn-primary{background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
+/* Section switcher + actions on one row (v1.37.0) */
+html body .sp-saas-root .sp-workspace>.sp-n-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 22px}
+.sp-saas-root .sp-n-switch{position:relative}
+.sp-saas-root .sp-n-switch>summary{list-style:none;display:inline-flex;align-items:center;gap:10px;padding:8px 12px 8px 14px;border:1px solid #d6dce8;border-radius:12px;background:#fff;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.05);user-select:none;transition:border-color .15s,box-shadow .15s}
+.sp-saas-root .sp-n-switch>summary::-webkit-details-marker{display:none}
+.sp-saas-root .sp-n-switch>summary:hover,.sp-saas-root .sp-n-switch[open]>summary{border-color:#93b4f5;box-shadow:0 0 0 3px rgba(37,99,235,.10)}
+.sp-saas-root .sp-n-switch-k{font-size:12px;font-weight:600;color:#667085;padding-right:10px;border-right:1px solid #e4e7ec}
+.sp-saas-root .sp-n-switch>summary strong{font-size:15px;color:#101828}
+.sp-saas-root .sp-n-switch>summary svg{width:16px;height:16px;fill:none;stroke:#667085;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.sp-saas-root .sp-n-switch[open]>summary svg{transform:rotate(180deg)}
+.sp-saas-root .sp-n-switch-menu{position:absolute;z-index:40;top:calc(100% + 6px);left:0;min-width:270px;padding:8px;background:#fff;border:1px solid #e4e7ec;border-radius:14px;box-shadow:0 18px 40px rgba(16,24,40,.16);display:flex;flex-direction:column;gap:4px}
+.sp-saas-root .sp-n-switch-group{display:flex;flex-direction:column;gap:1px}
+.sp-saas-root .sp-n-switch-group+.sp-n-switch-group{border-top:1px solid #f0f2f5;padding-top:6px;margin-top:2px}
+.sp-saas-root .sp-n-switch-group>span{padding:4px 10px 2px;font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#98a2b3}
+.sp-saas-root .sp-n-switch-group>a{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;color:#344054!important;text-decoration:none!important;font-size:14px;font-weight:500}
+.sp-saas-root .sp-n-switch-group>a:hover{background:#f5f7fa}
+.sp-saas-root .sp-n-switch-group>a.is-active{background:#eff4ff;color:#1d4ed8!important;font-weight:650}
+html body .sp-saas-root .sp-n-toolbar>.sp-standalone-actions.is-in-toolbar{width:auto!important;margin:0!important;padding:0!important;display:flex;flex-wrap:wrap;gap:8px;background:transparent!important;border:0!important;box-shadow:none!important;position:static!important}
+/* Client card v2: clean head + tabs (v1.37.0) */
+.sp-saas-root .sp-cc-tabbed [data-tab]:not(.is-shown){display:none!important}
+.sp-saas-root .sp-cc-head{gap:18px!important;margin:4px 0 20px!important}
+.sp-saas-root .sp-cc-id{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:6px!important}
+.sp-saas-root .sp-cc-id h1{font-size:30px!important;font-weight:750;letter-spacing:-.2px;color:#101828}
+.sp-saas-root .sp-cc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:14px;color:#475467}
+.sp-saas-root .sp-cc-meta>span:not(.sp-offer-status)+span:not(.sp-offer-status)::before,.sp-saas-root .sp-cc-meta>a+span:not(.sp-offer-status)::before{content:"·";margin-right:14px;color:#c0c6d1}
+.sp-saas-root .sp-cc-meta a{color:#1d4ed8!important;text-decoration:none!important}
+.sp-saas-root .sp-cc-kpis>a{padding:16px 18px!important;border-radius:16px!important;border-color:#e6eaf1!important;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.sp-saas-root .sp-cc-kpis strong{font-size:24px!important;font-weight:750;letter-spacing:-.3px}
+.sp-saas-root .sp-cc-tabs{display:flex;gap:4px;border-bottom:1px solid #e4e7ec;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:6;background:#f6f8fc;padding-top:4px}
+.sp-saas-root .sp-cc-tabs::-webkit-scrollbar{display:none}
+.sp-saas-root .sp-cc-tabs>button{position:relative;display:inline-flex;align-items:center;gap:7px;padding:11px 14px;border:0;background:transparent;color:#667085;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;border-radius:8px 8px 0 0;transition:color .15s,background .15s}
+.sp-saas-root .sp-cc-tabs>button:hover{color:#101828;background:rgba(255,255,255,.7)}
+.sp-saas-root .sp-cc-tabs>button.is-active{color:#1d4ed8}
+.sp-saas-root .sp-cc-tabs>button.is-active::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;border-radius:2px;background:#2563eb}
+.sp-saas-root .sp-cc-tabs i{font-style:normal;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:#eef1f6;color:#475467}
+.sp-saas-root .sp-cc-tabs button.is-active i{background:#dbe6fe;color:#1d4ed8}
+.sp-saas-root .sp-cc-tabbed [data-tab].sp-card{margin-top:18px}
+.sp-saas-root .sp-cc-tabbed [data-tab].sp-card+[data-tab].sp-card{margin-top:18px}
+html body .sp-saas-root .sp-n-toolbar .is-in-toolbar .btn,html body .sp-saas-root .sp-n-toolbar .is-in-toolbar a.btn{display:inline-flex;align-items:center;min-height:40px;padding:8px 15px!important;border-radius:11px!important;font-size:14px!important;font-weight:600!important;text-decoration:none!important;border:1px solid #d6dce8!important;background:#fff!important;color:#344054!important;box-shadow:0 1px 2px rgba(16,24,40,.05)!important}
+html body .sp-saas-root .sp-n-toolbar .is-in-toolbar .btn:hover{border-color:#93b4f5!important;color:#1d4ed8!important}
+html body .sp-saas-root .sp-n-toolbar .is-in-toolbar .btn-primary{background:#2563eb!important;border-color:#2563eb!important;color:#fff!important}
+html body .sp-saas-root .sp-n-toolbar .is-in-toolbar .btn-primary:hover{background:#1d4ed8!important;color:#fff!important}
+html body .sp-saas-root .sp-n-toolbar .is-in-toolbar .btn-outline-primary{color:#1d4ed8!important}
+html body .sp-saas-root .sp-n-toolbar .is-in-toolbar .btn-outline-danger{color:#d92d20!important}
+html body .sp-saas-root .sp-n-toolbar .is-in-toolbar .btn-outline-danger:hover{border-color:#fda29b!important;background:#fef3f2!important}
+html body .sp-saas-root .sp-n-toolbar .is-in-toolbar form{margin:0;display:inline-flex}
+/* Row actions: "Πληρώθηκε…" + ⋯ menu (v1.37.1) */
+html body .sp-saas-root td.sp-n-rowact{white-space:nowrap;width:1%}
+.sp-saas-root td.sp-n-rowact>*{vertical-align:middle}
+.sp-saas-root .sp-n-more{display:inline-flex!important;align-items:center;justify-content:center;width:34px;height:32px;margin-left:4px;border:1px solid #d6dce8;border-radius:9px;background:#fff;cursor:pointer}
+.sp-saas-root .sp-n-more:hover,.sp-saas-root .sp-n-act[open]>.sp-n-more{border-color:#93b4f5;background:#f5f8ff}
+.sp-saas-root .sp-n-more svg{width:18px;height:18px;fill:#475467}
+.sp-saas-root .sp-n-act>div{min-width:230px!important;z-index:1000!important}
+.sp-saas-root .sp-n-act>div>a{display:block;padding:8px 10px;border-radius:7px;font-size:13.5px;color:#344054!important;text-decoration:none!important;white-space:nowrap;text-align:left}
+.sp-saas-root .sp-n-act>div>a:hover{background:#f2f4f7}
+.sp-saas-root .sp-n-act>div>hr{margin:5px 4px;border:0;border-top:1px solid #eef0f4}
+/* Compact services table (v1.37.1) */
+html body .sp-saas-root .sp-n-svctable th,html body .sp-saas-root .sp-n-svctable td{padding:10px 9px!important;font-size:13.5px}
+.sp-saas-root .sp-n-svctable th small{font-weight:500;color:#98a2b3}
+.sp-saas-root .sp-n-svctable td:first-child{min-width:120px}
+.sp-saas-root .sp-n-exp{display:inline-flex!important;flex-direction:column;align-items:flex-start;gap:0;line-height:1.25;padding:4px 10px!important;border-radius:10px!important;white-space:nowrap}
+.sp-saas-root .sp-n-exp b{font-weight:700}
+.sp-saas-root .sp-n-exp small{font-size:11.5px;font-weight:600;opacity:.85}
+.sp-saas-root .sp-n-svctable td:nth-last-child(2){min-width:100px}
+html body .sp-saas-root .sp-n-svctable td:first-child{max-width:190px;overflow-wrap:anywhere}
+html body .sp-saas-root .sp-n-svctable td:nth-child(2){max-width:230px}
+html body .sp-saas-root .sp-n-act>div>a,html body .sp-saas-root .sp-n-act>div>button{font-weight:500!important;font-size:13.5px!important;color:#344054!important;line-height:1.3}html body .sp-saas-root .sp-n-act>div>button.is-danger{color:#d92d20!important}
+.sp-saas-root .sp-su-top .sp-su-date{padding:8px 11px;border:1px solid #d0d5dd;border-radius:8px;font-size:14px}
+.sp-saas-root .sp-assign{max-width:420px;padding:6px 9px;border:1px solid #d0d5dd;border-radius:8px;font-size:13.5px}
+.sp-saas-root .sp-sd-prev{width:130px;padding:6px 9px!important;border:1px solid #d0d5dd;border-radius:8px;font-size:13.5px}.sp-saas-root .sp-sd-missing{border-color:#fedf89!important;background:#fffcf5!important}
+/* v1.39.0 — English versions of the texts */
+.sp-saas-root details.sp-n-en{border:1px solid #d6e4ff;background:#f5f8ff;border-radius:10px;padding:0 14px;margin:6px 0}
+.sp-saas-root details.sp-n-en>summary{cursor:pointer;padding:11px 0;font-weight:600;color:#1d4ed8;list-style-position:inside}
+.sp-saas-root details.sp-n-en[open]>summary{border-bottom:1px solid #d6e4ff;margin-bottom:10px}
+.sp-saas-root details.sp-n-en>.sp-grid,.sp-saas-root details.sp-n-en>.sp-field{padding-bottom:12px}
+/* v1.39.4 — check of the send time */
+.sp-saas-root .sp-n-diag-title{font-size:15px;margin:18px 0 8px}
+.sp-saas-root ul.sp-n-diag{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-direction:column;gap:6px}
+.sp-saas-root ul.sp-n-diag li{padding:9px 12px 9px 34px;border-radius:9px;position:relative;font-size:14px;line-height:1.5}
+.sp-saas-root ul.sp-n-diag li::before{position:absolute;left:11px;top:9px;font-weight:700}
+.sp-saas-root ul.sp-n-diag li.is-ok{background:#ecfdf3}.sp-saas-root ul.sp-n-diag li.is-ok::before{content:"✓";color:#067647}
+.sp-saas-root ul.sp-n-diag li.is-warn{background:#fffaeb}.sp-saas-root ul.sp-n-diag li.is-warn::before{content:"!";color:#b54708}
+
+/* v1.40.2: label with an (i) tooltip */
+.sp-saas-root .sp-n-labelrow{display:inline-flex;align-items:center;gap:4px}
+.sp-saas-root .sp-n-info .sp-info-btn{width:20px;height:20px}
+.sp-saas-root .sp-n-info .sp-info-btn svg{width:16px;height:16px}
+.sp-saas-root .sp-n-info .sp-info-pop{width:300px;min-width:220px}
+

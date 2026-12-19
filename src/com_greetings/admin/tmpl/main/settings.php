@@ -11,98 +11,127 @@ $e = [Ui::class, 'e'];
 $p = Greetings::params();
 $v = static fn($k) => (string) $p->get($k, '');
 $s = static fn($k) => (string) Greetings::setting($k);
-$app = Factory::getApplication();
+[$fromName, $fromEmail] = Greetings::senderOf();
 $colors = Greetings::brandColors();
 $bc = static function (string $k): string { $x = strtolower(trim((string) Greetings::setting($k))); return preg_match('/^#[0-9a-f]{6}$/', $x) ? $x : (string) Greetings::defaults()[$k]; };
-$use3 = preg_match('/^#[0-9a-f]{6}$/i', trim((string) Greetings::setting('banner_bg3'))) === 1;
+$use3 = preg_match('/^#[0-9a-f]{6}$/i', trim($s('banner_bg3'))) === 1;
 $grad = (int) Greetings::setting('banner_gradient') === 1;
 $logo = Greetings::emailLogoUrl();
+$siteName = (string) Factory::getApplication()->get('sitename');
 ?>
-<div class="gr-app">
-<?php echo $this->loadTemplate('nav'); ?>
-<form method="post" action="<?php echo $e(Ui::url('', false)); ?>" id="adminForm" name="adminForm" enctype="multipart/form-data">
-<div class="alert alert-light border">Ο <b>αποστολέας</b>, ο <b>ρυθμός</b> και η <b>ώρα αποστολής</b> ρυθμίζονται στις <a href="<?php echo $e(Ui::optionsUrl()); ?>">Επιλογές αποστολής</a>. Εδώ είναι μόνο τα κείμενα και η εμφάνιση.</div>
-
-<div class="card" id="gr-nameday"><div class="card-header"><h2>Ευχές ονομαστικής εορτής</h2></div><div class="card-body">
- <div class="form-check mb-3"><input type="hidden" name="nameday_enabled" value="0"><input class="form-check-input" type="checkbox" id="gr-nd-on" name="nameday_enabled" value="1"<?php echo (int) Greetings::setting('nameday_enabled') ? ' checked' : ''; ?>>
-  <label class="form-check-label" for="gr-nd-on">Αυτόματη αποστολή ευχών την ημέρα της ονομαστικής εορτής κάθε επαφής (στην ώρα αποστολής)</label></div>
- <div class="mb-3"><label class="form-label" for="gr-nd-subject">Θέμα</label><input class="form-control" id="gr-nd-subject" name="nameday_subject" value="<?php echo $e($s('nameday_subject')); ?>"></div>
- <div class="mb-3"><label class="form-label" for="gr-nd-body">Κείμενο</label><textarea class="form-control" id="gr-nd-body" name="nameday_body" rows="10"><?php echo $e($s('nameday_body')); ?></textarea>
-  <?php echo Ui::variablesHelp(['{banner}' => 'χρωματιστό πλαίσιο «Χρόνια Πολλά!» με emojis, σε δική του γραμμή']); ?></div>
- <?php echo Ui::englishFields(['nameday_subject' => ['Subject'], 'nameday_body' => ['Text', 'textarea', 10]], 'Το πλαίσιο «Χρόνια Πολλά!» γίνεται αυτόματα «Happy Name Day!».'); ?>
- <div class="my-3"><span class="form-label d-block">Κάρτα (προαιρετικά)</span>
-  <div class="gr-card-row">
-   <?php if ($s('nameday_image') !== ''): ?><img src="<?php echo $e(Greetings::absUrl($s('nameday_image'))); ?>" alt=""><?php endif; ?>
-   <div><input class="form-control mb-2" name="nameday_image" value="<?php echo $e($s('nameday_image')); ?>" placeholder="images/greetings/cards/xronia-polla.jpg ή URL">
-    <input class="form-control" type="file" name="nameday_upload" accept="image/png,image/jpeg,image/gif" aria-label="Ανέβασμα κάρτας">
-    <div class="form-text">Εμφανίζεται σε όλο το πλάτος του email πάνω από το κείμενο. Για αφαίρεση αδειάστε το πεδίο.</div></div>
+<?php echo $this->loadTemplate('top'); ?>
+<section class="sp-dashboard-head">
+  <div><span class="sp-eyebrow">Ευχές &amp; Αποστολές</span><h1>Ρυθμίσεις ευχών &amp; αποστολής</h1><p>Αποστολέας και ρυθμός των αποστολών, μήνυμα ονομαστικής εορτής, χρώματα του πλαισίου «Χρόνια Πολλά!» και εμφάνιση των email.</p></div>
+</section>
+<div class="sp-standalone-actions sp-offer-actions">
+ <button type="button" class="btn btn-primary" onclick="spSubmit('settings.save')">Αποθήκευση</button>
+ <a class="btn btn-outline-secondary" href="<?php echo $e(Ui::optionsUrl()); ?>">Προχωρημένες επιλογές</a>
+</div>
+<form action="<?php echo $e(Ui::url('', false)); ?>" method="post" id="adminForm" name="adminForm" enctype="multipart/form-data">
+ <div class="sp-card" id="sp-greeting-sender">
+  <h2>Αποστολέας ευχών &amp; αποστολών</h2>
+  <div class="sp-grid">
+   <label>Όνομα αποστολέα<input name="from_name" value="<?php echo $e($v('from_name')); ?>" placeholder="<?php echo $e(Greetings::brandName()); ?>"></label>
+   <label>Email αποστολέα<input type="email" name="from_email" value="<?php echo $e($v('from_email')); ?>" placeholder="π.χ. info@<?php echo $e(preg_replace('/^.*@/', '', $fromEmail) ?: 'example.gr'); ?>"></label>
+   <label>Απαντήσεις (Reply-To)<input type="email" name="reply_to" value="<?php echo $e($v('reply_to')); ?>" placeholder="προαιρετικό"></label>
   </div>
+  <p class="sp-n-help">Ισχύει για τις ευχές ονομαστικής εορτής, τις μαζικές αποστολές και τα δοκιμαστικά τους. Αν μείνει κενό, χρησιμοποιείται ο αποστολέας του Joomla (Σύστημα → Γενικές ρυθμίσεις → Διακομιστής). Τώρα φεύγουν από: <b><?php echo $e($fromName . ' <' . $fromEmail . '>'); ?></b>. Το email πρέπει να επιτρέπεται από τον SMTP server σας (ίδιο domain, SPF/DKIM).</p>
+  <div class="sp-n-actions"><button type="button" class="btn btn-sm btn-outline-secondary" onclick="spSubmit('connection.test')">Δοκιμαστικό στο email μου</button></div>
  </div>
- <fieldset class="gr-banner border rounded p-3<?php echo $grad ? '' : ' is-solid'; ?>" id="gr-banner">
-  <legend class="fs-6 fw-semibold float-none w-auto px-1 mb-0">Χρώματα πλαισίου <code>{banner}</code></legend>
-  <div class="gr-banner-grid">
-   <div>
-    <div class="form-check"><input type="hidden" name="banner_gradient" value="0"><input class="form-check-input" type="checkbox" id="gr-b-grad" name="banner_gradient" value="1" data-b="grad"<?php echo $grad ? ' checked' : ''; ?>><label class="form-check-label" for="gr-b-grad">Διαβάθμιση (gradient)</label></div>
-    <div class="gr-colors">
-     <label><span class="gr-solid-only">Φόντο</span><span class="gr-grad-only">Χρώμα 1</span><input type="color" name="banner_bg1" data-b="bg1" value="<?php echo $e($bc('banner_bg1')); ?>"></label>
-     <label class="gr-grad-only">Χρώμα 2<input type="color" name="banner_bg2" data-b="bg2" value="<?php echo $e($bc('banner_bg2')); ?>"></label>
-     <label class="gr-grad-only"><span><input type="checkbox" name="banner_use3" value="1" data-b="use3"<?php echo $use3 ? ' checked' : ''; ?>> Χρώμα 3</span><input type="color" name="banner_bg3" data-b="bg3" value="<?php echo $e($use3 ? strtolower(trim($s('banner_bg3'))) : '#ffc93c'); ?>"></label>
-     <label>Γράμματα<input type="color" name="banner_text" data-b="text" value="<?php echo $e($bc('banner_text')); ?>"></label>
+ <div class="sp-card" id="sp-bulk-rate">
+  <h2>Ρυθμός μαζικών αποστολών</h2>
+  <div class="sp-grid">
+   <label>Μηνύματα<input type="number" min="0" max="1000" name="bulk_rate_count" value="<?php echo (int) Greetings::setting('bulk_rate_count'); ?>"></label>
+   <label>ανά (λεπτά)<input type="number" min="1" max="1440" name="bulk_rate_minutes" value="<?php echo max(1, (int) Greetings::setting('bulk_rate_minutes')); ?>"></label>
+   <label>Ώρα ευχών εορτής<input type="time" name="send_time" value="<?php echo $e(Greetings::sendTimeLabel() ?: '09:30'); ?>"></label>
+  </div>
+  <p class="sp-n-help">Πόσα μηνύματα των μαζικών αποστολών φεύγουν το πολύ μέσα στα λεπτά που ορίζετε, π.χ. <b>30 ανά 60</b>. Τα μηνύματα μοιράζονται ομοιόμορφα (30 ανά 60 = περίπου 1 κάθε 2 λεπτά), όχι όλα μαζί. Οι ευχές ονομαστικής εορτής και τα δοκιμαστικά δεν επηρεάζονται και φεύγουν πρώτα. <b>0 = χωρίς όριο</b> (<?php echo (int) Greetings::setting('batch_size'); ?> ανά εκτέλεση της εργασίας).
+  <?php if (Greetings::bulkRate()): ?>Με τη ρύθμιση αυτή, 100 παραλήπτες θέλουν <?php echo $e(Greetings::bulkDuration(100)); ?>.<?php endif; ?> Οι ευχές εορτής στέλνονται από την ώρα αυτή και μετά (<?php echo $e(Greetings::tz()->getName()); ?>).</p>
+ </div>
+ <div class="sp-card" id="sp-nameday-template">
+  <h2>Πρότυπο: Ευχές ονομαστικής εορτής</h2>
+  <label class="sp-check"><input type="hidden" name="nameday_enabled" value="0"><input type="checkbox" name="nameday_enabled" value="1"<?php echo (int) Greetings::setting('nameday_enabled') ? ' checked' : ''; ?>> Αυτόματη αποστολή ευχών την ημέρα της ονομαστικής εορτής της επαφής (στην ώρα αποστολής)</label>
+  <div class="sp-grid">
+   <label class="sp-wide">Θέμα<input name="nameday_subject" value="<?php echo $e($s('nameday_subject')); ?>"></label>
+   <div class="sp-wide sp-field"><span class="sp-field-label">Κείμενο</span><textarea name="nameday_body" rows="8" data-sp-editor><?php echo $e($s('nameday_body')); ?></textarea></div>
+   <?php echo Ui::englishFields(['nameday_subject' => ['Θέμα'], 'nameday_body' => ['Κείμενο', 'editor', 8]], 'Το πανό «Χρόνια Πολλά!» γίνεται αυτόματα «Happy Name Day!».'); ?>
+   <div class="sp-wide sp-field sp-n-card">
+    <span class="sp-field-label">Κάρτα (προαιρετικά)</span>
+    <div class="sp-n-card-row">
+     <?php if ($s('nameday_image') !== ''): ?><img src="<?php echo $e(Greetings::absUrl($s('nameday_image'))); ?>" alt=""><?php endif; ?>
+     <div><input name="nameday_image" value="<?php echo $e($s('nameday_image')); ?>" placeholder="images/greetings/cards/xronia-polla.jpg ή URL">
+      <label class="sp-n-upload">ή ανεβάστε εικόνα <input type="file" name="nameday_upload" accept="image/png,image/jpeg,image/gif"></label>
+      <small class="sp-n-help">Εμφανίζεται σε όλο το πλάτος του email πάνω από το κείμενο. Για αφαίρεση αδειάστε το πεδίο.</small></div>
     </div>
-    <button type="button" class="btn btn-sm btn-outline-secondary" data-b="reset">Επαναφορά αρχικών χρωμάτων</button>
    </div>
-   <div class="gr-banner-demo" data-b="demo"><div>🎈🎉🎂🎁🎊</div><strong>Χρόνια Πολλά!</strong><span>Χαρούμενη γιορτή, γεμάτη χαμόγελα! 🌟</span></div>
   </div>
-  <div class="form-text">Στο Outlook για Windows η διαβάθμιση εμφανίζεται ως ένα χρώμα (το μεσαίο). Διαλέξτε γράμματα με αρκετή αντίθεση ώστε να διαβάζονται.</div>
- </fieldset>
- <script>(function(){var r=document.getElementById('gr-banner');if(!r)return;var q=function(k){return r.querySelector('[data-b="'+k+'"]');};
- var paint=function(){var g=q('grad').checked,u=q('use3').checked;r.classList.toggle('is-solid',!g);q('bg3').disabled=!u;
-  var bg=g?'linear-gradient(135deg,'+q('bg1').value+' 0%,'+q('bg2').value+(u?' 55%,'+q('bg3').value+' 100%':' 100%')+')':q('bg1').value;
-  var d=q('demo');d.style.background=bg;d.style.color=q('text').value;};
- r.addEventListener('input',paint);r.addEventListener('change',paint);
- q('reset').addEventListener('click',function(){q('grad').checked=true;q('use3').checked=true;q('bg1').value='#ff5f8f';q('bg2').value='#ff9a3c';q('bg3').value='#ffc93c';q('text').value='#ffffff';paint();});
- paint();})();</script>
- <div class="gr-actions mt-3">
-  <button class="btn btn-outline-primary" type="submit" name="task" value="settings.save" onclick="this.form.after.value='nameday_preview'">Αποθήκευση &amp; προεπισκόπηση</button>
-  <button class="btn btn-outline-secondary" type="submit" name="task" value="settings.save" onclick="this.form.after.value='nameday_test'">Αποθήκευση &amp; δοκιμή στο email μου</button>
+  <p class="sp-n-help">Μεταβλητές: <code>{banner}</code> (χρωματιστό πλαίσιο «Χρόνια Πολλά!» με emojis, σε δική του γραμμή) <code>{greeting}</code> <code>{client_name}</code> <code>{client_company}</code> <code>{company}</code>. Emojis μπορείτε να γράψετε απευθείας στο κείμενο (Windows: <kbd>Win</kbd>+<kbd>.</kbd>, Mac: <kbd>Ctrl</kbd>+<kbd>⌘</kbd>+<kbd>Space</kbd>). Η ημερομηνία ορίζεται στην καρτέλα κάθε επαφής· στέλνεται μία φορά τον χρόνο και όχι σε όσους έχουν διαγραφεί από τις ενημερώσεις.</p>
+  <fieldset class="sp-n-banner<?php echo $grad ? '' : ' is-solid'; ?>" id="sp-n-banner">
+   <legend>Χρώματα πλαισίου <code>{banner}</code></legend>
+   <div class="sp-n-banner-grid">
+    <div class="sp-n-banner-fields">
+     <label class="sp-check"><input type="hidden" name="banner_gradient" value="0"><input type="checkbox" name="banner_gradient" value="1" data-b="grad"<?php echo $grad ? ' checked' : ''; ?>> Διαβάθμιση (gradient)</label>
+     <div class="sp-n-colors">
+      <label><span class="sp-n-solid-only">Φόντο</span><span class="sp-n-grad-only">Χρώμα 1</span><input type="color" name="banner_bg1" data-b="bg1" value="<?php echo $e($bc('banner_bg1')); ?>"></label>
+      <label class="sp-n-grad-only">Χρώμα 2<input type="color" name="banner_bg2" data-b="bg2" value="<?php echo $e($bc('banner_bg2')); ?>"></label>
+      <label class="sp-n-grad-only"><span><input type="checkbox" name="banner_use3" value="1" data-b="use3"<?php echo $use3 ? ' checked' : ''; ?>> Χρώμα 3</span><input type="color" name="banner_bg3" data-b="bg3" value="<?php echo $e($use3 ? strtolower(trim($s('banner_bg3'))) : '#ffc93c'); ?>"></label>
+      <label>Γράμματα<input type="color" name="banner_text" data-b="text" value="<?php echo $e($bc('banner_text')); ?>"></label>
+     </div>
+     <button type="button" class="btn btn-sm btn-outline-secondary" data-b="reset">Επαναφορά αρχικών χρωμάτων</button>
+    </div>
+    <div class="sp-n-banner-demo" data-b="demo"><div>🎈🎉🎂🎁🎊</div><strong>Χρόνια Πολλά!</strong><span>Χαρούμενη γιορτή, γεμάτη χαμόγελα! 🌟</span></div>
+   </div>
+   <small class="sp-n-help">Στο Outlook για Windows η διαβάθμιση εμφανίζεται ως ένα χρώμα (το μεσαίο). Διαλέξτε γράμματα με αρκετή αντίθεση ώστε να διαβάζονται.</small>
+  </fieldset>
+  <script>(function(){var r=document.getElementById('sp-n-banner');if(!r)return;var q=function(k){return r.querySelector('[data-b="'+k+'"]');};
+  var paint=function(){var g=q('grad').checked,u=q('use3').checked;r.classList.toggle('is-solid',!g);q('bg3').disabled=!u;
+   var bg=g?'linear-gradient(135deg,'+q('bg1').value+' 0%,'+q('bg2').value+(u?' 55%,'+q('bg3').value+' 100%':' 100%')+')':q('bg1').value;
+   var d=q('demo');d.style.background=bg;d.style.color=q('text').value;};
+  r.addEventListener('input',paint);r.addEventListener('change',paint);
+  q('reset').addEventListener('click',function(){q('grad').checked=true;q('use3').checked=true;q('bg1').value='#ff5f8f';q('bg2').value='#ff9a3c';q('bg3').value='#ffc93c';q('text').value='#ffffff';paint();});
+  paint();})();</script>
+  <div class="sp-n-actions">
+   <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('adminForm').after.value='nameday_preview';spSubmit('settings.save')">Αποθήκευση &amp; προεπισκόπηση</button>
+   <button type="button" class="btn btn-outline-secondary" onclick="document.getElementById('adminForm').after.value='nameday_test';spSubmit('settings.save')">Αποθήκευση &amp; δοκιμή στο email μου</button>
+  </div>
+  <?php if ($this->preview): ?>
+  <div class="sp-n-nameday-preview"><p class="sp-n-help">Όπως θα τη λάβει ο επόμενος που γιορτάζει (αποθηκευμένο κείμενο).</p><dl class="sp-n-meta"><dt>Προς</dt><dd><?php echo $e($this->preview['to']); ?></dd><dt>Θέμα</dt><dd><?php echo $e($this->preview['subject']); ?></dd></dl>
+  <?php echo Ui::preview($this->preview['body']); ?>
+  <?php if ($this->previewEn): ?><details class="sp-n-en"><summary>🇬🇧 Προεπισκόπηση στα αγγλικά — <?php echo $e($this->previewEn['subject']); ?></summary><?php echo Ui::preview($this->previewEn['body']); ?></details><?php endif; ?></div>
+  <?php endif; ?>
  </div>
- <?php if ($this->preview): ?>
- <div class="mt-3"><h3 class="fs-6 fw-semibold">Προεπισκόπηση — όπως θα τη λάβει ο επόμενος που γιορτάζει (αποθηκευμένο κείμενο)</h3><dl class="gr-meta"><dt>Προς</dt><dd><?php echo $e($this->preview['to']); ?></dd><dt>Θέμα</dt><dd><?php echo $e($this->preview['subject']); ?></dd></dl>
- <?php echo Ui::preview($this->preview['body']); ?></div>
- <?php if ($this->previewEn): ?><details class="mt-3"><summary>🇬🇧 Προεπισκόπηση στα αγγλικά — <?php echo $e($this->previewEn['subject']); ?></summary><?php echo Ui::preview($this->previewEn['body']); ?></details><?php endif; ?>
- <?php endif; ?>
-</div></div>
-
-<div class="card"><div class="card-header"><h2>Προσφώνηση</h2></div><div class="card-body"><div class="row g-3">
- <div class="col-md-6"><label class="form-label" for="gr-greeting">Γενική προσφώνηση</label><input class="form-control" id="gr-greeting" name="greeting" value="<?php echo $e($s('greeting')); ?>">
-  <div class="form-text">Το {greeting} όταν η επαφή δεν έχει δική της προσφώνηση. Χωρίς κόμμα.</div></div>
- <div class="col-12"><?php echo Ui::englishFields(['greeting' => ['Salutation']]); ?></div>
-</div></div></div>
-
-<div class="card"><div class="card-header"><h2>Επιχείρηση &amp; εμφάνιση email</h2></div><div class="card-body"><div class="row g-3">
- <div class="col-md-6"><label class="form-label" for="gr-brand">Επωνυμία ({company})</label><input class="form-control" id="gr-brand" name="brand_name" value="<?php echo $e($v('brand_name')); ?>" placeholder="<?php echo $e((string) $app->get('sitename')); ?>"></div>
- <div class="col-md-6"><label class="form-label" for="gr-web">Website</label><input class="form-control" id="gr-web" name="brand_website" value="<?php echo $e($v('brand_website')); ?>"></div>
- <div class="col-md-6"><label class="form-label" for="gr-addr">Διεύθυνση</label><input class="form-control" id="gr-addr" name="brand_address" value="<?php echo $e($v('brand_address')); ?>"></div>
- <div class="col-md-3"><label class="form-label" for="gr-phone">Τηλέφωνο</label><input class="form-control" id="gr-phone" name="brand_phone" value="<?php echo $e($v('brand_phone')); ?>"></div>
- <div class="col-md-3"><label class="form-label" for="gr-bemail">Email επικοινωνίας</label><input class="form-control" type="email" id="gr-bemail" name="brand_email" value="<?php echo $e($v('brand_email')); ?>"></div>
- <div class="col-md-12"><span class="form-label d-block">Λογότυπο email</span>
-  <div class="gr-card-row">
-   <?php if ($logo !== ''): ?><img src="<?php echo $e($logo); ?>" alt="" style="height:44px;width:auto"><?php endif; ?>
-   <div><input class="form-control mb-2" name="email_logo" value="<?php echo $e($v('email_logo')); ?>" placeholder="images/logo.png">
-    <input class="form-control" type="file" name="email_logo_upload" accept="image/png,image/jpeg,image/gif" aria-label="Ανέβασμα λογοτύπου">
-    <div class="form-text">PNG, JPG ή GIF (τα προγράμματα email δεν δείχνουν SVG), έως 1 MB. Εμφανίζεται πάνω δεξιά, ύψος 44 px. Χωρίς λογότυπο εμφανίζεται η επωνυμία.</div></div>
-  </div></div>
- <div class="col-md-3"><label class="form-label" for="gr-accent">Χρώμα (γραμμή, σύνδεσμοι)</label><input class="form-control form-control-color" type="color" id="gr-accent" name="accent_color" value="<?php echo $e($colors['accent']); ?>"></div>
- <div class="col-md-3"><label class="form-label" for="gr-secondary">Γράμματα επικεφαλίδων πινάκων</label><input class="form-control form-control-color" type="color" id="gr-secondary" name="secondary_color" value="<?php echo $e($colors['secondary']); ?>"></div>
- <div class="col-md-3"><label class="form-label" for="gr-font">Γραμματοσειρά</label><?php echo Ui::select('font', array_map(static fn($f) => $f['label'], Greetings::FONTS), $s('font'), null, 'class="form-select" id="gr-font"'); ?></div>
- <div class="col-md-3"><label class="form-label" for="gr-font-ol">Γραμματοσειρά Outlook (Windows)</label><?php echo Ui::select('font_outlook', array_map(static fn($f) => $f['label'], Greetings::OUTLOOK_FONTS), $s('font_outlook'), null, 'class="form-select" id="gr-font-ol"'); ?></div>
- <div class="col-12"><label class="form-label" for="gr-footer">Υποσέλιδο</label><textarea class="form-control" id="gr-footer" name="footer" rows="4" placeholder="Κενό = επωνυμία, διεύθυνση, τηλέφωνο, email, website"><?php echo $e($v('footer')); ?></textarea></div>
-</div></div></div>
-
-<div class="gr-actions mb-4">
- <button class="btn btn-success" type="submit" name="task" value="settings.save">Αποθήκευση ρυθμίσεων</button>
-</div>
-<input type="hidden" name="after" value="">
-<?php echo HTMLHelper::_('form.token'); ?>
+ <div class="sp-card" id="sp-greeting">
+  <h2>Προσφώνηση</h2>
+  <div class="sp-grid">
+   <label class="sp-wide">Γενική προσφώνηση<input name="greeting" value="<?php echo $e($s('greeting')); ?>"><small class="sp-n-help">Το <code>{greeting}</code> όταν η επαφή δεν έχει δική της προσφώνηση. Χωρίς κόμμα.</small></label>
+   <?php echo Ui::englishFields(['greeting' => ['Salutation']]); ?>
+  </div>
+ </div>
+ <div class="sp-card" id="sp-brand">
+  <h2>Επιχείρηση &amp; εμφάνιση email</h2>
+  <div class="sp-grid">
+   <label>Επωνυμία (<code>{company}</code>)<input name="brand_name" value="<?php echo $e($v('brand_name')); ?>" placeholder="<?php echo $e($siteName); ?>"></label>
+   <label>Website<input name="brand_website" value="<?php echo $e($v('brand_website')); ?>"></label>
+   <label>Διεύθυνση<input name="brand_address" value="<?php echo $e($v('brand_address')); ?>"></label>
+   <label>Τηλέφωνο<input name="brand_phone" value="<?php echo $e($v('brand_phone')); ?>"></label>
+   <label>Email επικοινωνίας<input type="email" name="brand_email" value="<?php echo $e($v('brand_email')); ?>"></label>
+   <div class="sp-wide sp-field sp-n-card">
+    <span class="sp-field-label">Λογότυπο email</span>
+    <div class="sp-n-card-row">
+     <?php if ($logo !== ''): ?><img src="<?php echo $e($logo); ?>" alt="" style="height:44px;width:auto"><?php endif; ?>
+     <div><input name="email_logo" value="<?php echo $e($v('email_logo')); ?>" placeholder="images/logo.png">
+      <label class="sp-n-upload">ή ανεβάστε εικόνα <input type="file" name="email_logo_upload" accept="image/png,image/jpeg,image/gif"></label>
+      <small class="sp-n-help">PNG, JPG ή GIF (τα προγράμματα email δεν δείχνουν SVG), έως 1 MB. Εμφανίζεται πάνω δεξιά, ύψος 44 px. Χωρίς λογότυπο εμφανίζεται η επωνυμία.</small></div>
+    </div>
+   </div>
+   <label>Χρώμα (γραμμή, σύνδεσμοι)<input type="color" name="accent_color" value="<?php echo $e($colors['accent']); ?>"></label>
+   <label>Γράμματα επικεφαλίδων<input type="color" name="secondary_color" value="<?php echo $e($colors['secondary']); ?>"></label>
+   <label>Γραμματοσειρά<?php echo Ui::select('font', array_map(static fn($f) => $f['label'], Greetings::FONTS), $s('font')); ?></label>
+   <label>Γραμματοσειρά Outlook (Windows)<?php echo Ui::select('font_outlook', array_map(static fn($f) => $f['label'], Greetings::OUTLOOK_FONTS), $s('font_outlook')); ?></label>
+   <label class="sp-wide">Υποσέλιδο<textarea name="footer" rows="4" placeholder="Κενό = επωνυμία, διεύθυνση, τηλέφωνο, email, website"><?php echo $e($v('footer')); ?></textarea></label>
+  </div>
+ </div>
+ <input type="hidden" name="after" value=""><input type="hidden" name="task" value="settings.save">
+ <?php echo HTMLHelper::_('form.token'); ?>
 </form>
-</div>
+<?php echo $this->loadTemplate('bottom'); ?>

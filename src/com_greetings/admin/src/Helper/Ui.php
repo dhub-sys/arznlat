@@ -41,9 +41,10 @@ final class Ui
 
     public static function status(string $status, array $labels): string
     {
-        $map = ['active' => 'success', 'sent' => 'success', 'queued' => 'info', 'sending' => 'info', 'scheduled' => 'warning', 'failed' => 'danger',
-            'cancelled' => 'secondary', 'inactive' => 'secondary', 'draft' => 'secondary'];
-        return '<span class="badge bg-' . ($map[$status] ?? 'secondary') . '">' . self::e($labels[$status] ?? $status) . '</span>';
+        // The status pills of the Dashboard.
+        $map = ['active' => 'accepted', 'sent' => 'accepted', 'queued' => 'sent', 'sending' => 'sent', 'failed' => 'rejected', 'inactive' => 'rejected', 'draft' => 'draft',
+            'scheduled' => 'draft', 'cancelled' => 'rejected'];
+        return '<span class="sp-offer-status is-' . ($map[$status] ?? 'draft') . '">' . self::e($labels[$status] ?? $status) . '</span>';
     }
 
     /** Joomla's Options of the component (connection, sender, scheduling), back here after saving. */
@@ -55,10 +56,10 @@ final class Ui
     /** Sandboxed preview of an e-mail (no scripts, no access to the administrator). */
     public static function preview(string $html): string
     {
-        return '<iframe class="gr-preview" sandbox="" srcdoc="' . self::e($html) . '" title="Προεπισκόπηση email"></iframe>';
+        return '<iframe class="sp-n-preview" sandbox="" srcdoc="' . self::e($html) . '" title="Προεπισκόπηση email"></iframe>';
     }
 
-    public static function select(string $name, array $options, $current, ?string $placeholder = null, string $attrs = 'class="form-select"'): string
+    public static function select(string $name, array $options, $current, ?string $placeholder = null, string $attrs = ''): string
     {
         $html = '<select name="' . self::e($name) . '" ' . $attrs . '>';
         if ($placeholder !== null) {
@@ -78,11 +79,11 @@ final class Ui
             '{client_name}' => 'όνομα', '{client_company}' => 'εταιρεία', '{client_email}' => 'email',
             '{company}' => 'η επωνυμία σας',
         ];
-        $html = '<div class="form-text">Μεταβλητές: ';
+        $html = '<p class="sp-n-help">Μεταβλητές: ';
         foreach ($vars as $k => $l) {
             $html .= '<code>' . self::e($k) . '</code> ' . self::e($l) . ' · ';
         }
-        return rtrim($html, ' ·') . '<br>Μορφοποίηση: <code>**έντονα**</code> <code>*πλάγια*</code> <code>__υπογράμμιση__</code> <code>- λίστα</code> <code>## τίτλος</code> <code>[κείμενο](https://…)</code>. Κενή γραμμή = νέα παράγραφος. Emojis γράφονται απευθείας (Windows: Win+. · Mac: Ctrl+⌘+Space).</div>';
+        return rtrim($html, ' ·') . '. Η μορφοποίηση γίνεται με τα κουμπιά του επεξεργαστή. Emojis γράφονται απευθείας (Windows: <kbd>Win</kbd>+<kbd>.</kbd>, Mac: <kbd>Ctrl</kbd>+<kbd>⌘</kbd>+<kbd>Space</kbd>).</p>';
     }
 
     /**
@@ -92,22 +93,21 @@ final class Ui
     public static function englishFields(array $fields, string $intro = ''): string
     {
         $params = Greetings::params();
-        $html = '<details class="gr-en mt-3"><summary>🇬🇧 English — κείμενα για επαφές με «Επικοινωνία στα αγγλικά»</summary>'
-            . '<p class="form-text">' . ($intro !== '' ? self::e($intro) . ' ' : '') . 'Οι μεταβλητές είναι οι ίδιες με τα ελληνικά. Ό,τι μείνει κενό παίρνει την προεπιλεγμένη αγγλική μετάφραση.</p>';
+        $html = '<details class="sp-wide sp-n-en"><summary>🇬🇧 English — κείμενα για επαφές με «Επικοινωνία στα αγγλικά»</summary>'
+            . '<p class="sp-n-help">' . ($intro !== '' ? self::e($intro) . ' ' : '') . 'Οι μεταβλητές είναι οι ίδιες με τα ελληνικά. Ό,τι μείνει κενό παίρνει την προεπιλεγμένη αγγλική μετάφραση.</p><div class="sp-grid">';
         foreach ($fields as $key => $f) {
             [$label, $type] = [$f[0], $f[1] ?? 'input'];
             $saved = $params->get($key . '_en', null);
             $val = is_string($saved) && trim($saved) !== '' ? $saved : (Greetings::DEFAULTS_EN[$key] ?? '');
             $name = self::e($key . '_en');
-            $html .= '<div class="mb-3"><label class="form-label" for="gr-' . $name . '">' . self::e($label) . '</label>';
             if ($type === 'input') {
-                $html .= '<input class="form-control" id="gr-' . $name . '" name="' . $name . '" value="' . self::e($val) . '">';
+                $html .= '<label class="sp-wide">' . self::e($label) . '<input name="' . $name . '" value="' . self::e($val) . '"></label>';
             } else {
-                $html .= '<textarea class="form-control font-monospace" id="gr-' . $name . '" name="' . $name . '" rows="' . (int) ($f[2] ?? 10) . '">' . self::e($val) . '</textarea>';
+                $html .= '<div class="sp-wide sp-field"><span class="sp-field-label">' . self::e($label) . '</span><textarea name="' . $name . '" rows="' . (int) ($f[2] ?? 10) . '"'
+                    . ($type === 'editor' ? ' data-sp-editor' : '') . '>' . self::e($val) . '</textarea></div>';
             }
-            $html .= '</div>';
         }
-        return $html . '</details>';
+        return $html . '</div></details>';
     }
 
     /** Pagination links of a list. */
@@ -117,14 +117,14 @@ final class Ui
         if ($pages <= 1) {
             return '';
         }
-        $html = '<nav><ul class="pagination flex-wrap">';
+        $html = '<div class="sp-n-pages">';
         for ($i = 1; $i <= $pages; $i++) {
             if ($pages > 12 && $i > 2 && $i < $pages - 1 && abs($i - $page) > 2) {
-                if ($i === 3 || $i === $pages - 2) $html .= '<li class="page-item disabled"><span class="page-link">…</span></li>';
+                if ($i === 3 || $i === $pages - 2) $html .= ' … ';
                 continue;
             }
-            $html .= '<li class="page-item' . ($i === $page ? ' active' : '') . '"><a class="page-link" href="' . self::url($query . '&p=' . $i) . '">' . $i . '</a></li>';
+            $html .= $i === $page ? '<span>' . $i . '</span>' : '<a href="' . self::url($query . '&p=' . $i) . '">' . $i . '</a>';
         }
-        return $html . '</ul></nav>';
+        return $html . '</div>';
     }
 }
