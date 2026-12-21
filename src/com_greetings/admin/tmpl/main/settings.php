@@ -43,10 +43,13 @@ $siteName = (string) Factory::getApplication()->get('sitename');
   <div class="sp-grid">
    <label>Μηνύματα<input type="number" min="0" max="1000" name="bulk_rate_count" value="<?php echo (int) Greetings::setting('bulk_rate_count'); ?>"></label>
    <label>ανά (λεπτά)<input type="number" min="1" max="1440" name="bulk_rate_minutes" value="<?php echo max(1, (int) Greetings::setting('bulk_rate_minutes')); ?>"></label>
+   <label>Αποστολή από<input type="time" name="bulk_hours_from" value="<?php echo $e(Greetings::setting('bulk_hours_from')); ?>"></label>
+   <label>έως<input type="time" name="bulk_hours_to" value="<?php echo $e(Greetings::setting('bulk_hours_to')); ?>"></label>
    <label>Ώρα ευχών εορτής<input type="time" name="send_time" value="<?php echo $e(Greetings::sendTimeLabel() ?: '09:30'); ?>"></label>
   </div>
   <p class="sp-n-help">Πόσα μηνύματα των μαζικών αποστολών φεύγουν το πολύ μέσα στα λεπτά που ορίζετε, π.χ. <b>30 ανά 60</b>. Τα μηνύματα μοιράζονται ομοιόμορφα (30 ανά 60 = περίπου 1 κάθε 2 λεπτά), όχι όλα μαζί. Οι ευχές ονομαστικής εορτής και τα δοκιμαστικά δεν επηρεάζονται και φεύγουν πρώτα. <b>0 = χωρίς όριο</b> (<?php echo (int) Greetings::setting('batch_size'); ?> ανά εκτέλεση της εργασίας).
-  <?php if (Greetings::bulkRate()): ?>Με τη ρύθμιση αυτή, 100 παραλήπτες θέλουν <?php echo $e(Greetings::bulkDuration(100)); ?>.<?php endif; ?> Οι ευχές εορτής στέλνονται από την ώρα αυτή και μετά (<?php echo $e(Greetings::tz()->getName()); ?>).</p>
+  <b>Ώρες αποστολής</b>: οι μαζικές αποστολές φεύγουν μόνο μέσα στο ωράριο αυτό (π.χ. 08:00 έως 21:00)· εκτός ωραρίου η ουρά σταματά και συνεχίζει αυτόματα την επόμενη ημέρα από την ώρα έναρξης. Κενά = όλο το 24ωρο.
+  <?php if (Greetings::bulkRate()): ?>Με τις ρυθμίσεις αυτές, 1200 παραλήπτες που ξεκινούν τώρα θέλουν <?php echo $e(Greetings::bulkDuration(1200)); ?>.<?php endif; ?> Οι ευχές εορτής στέλνονται από την ώρα αυτή και μετά (<?php echo $e(Greetings::tz()->getName()); ?>).</p>
  </div>
  <div class="sp-card" id="sp-nameday-template">
   <h2>Πρότυπο: Ευχές ονομαστικής εορτής</h2>

@@ -34,6 +34,11 @@ class SettingsController extends AbstractTaskController
             'bulk_rate_count' => max(0, min(1000, $post->getInt('bulk_rate_count', 0))),
             'bulk_rate_minutes' => max(1, min(1440, $post->getInt('bulk_rate_minutes', 60))),
         ] + Greetings::englishValues(['greeting', 'nameday_subject', 'nameday_body']);
+        // Hours of the mailings: both empty = all day.
+        foreach (['bulk_hours_from', 'bulk_hours_to'] as $k) {
+            $h = trim((string) $post->getString($k, ''));
+            $values[$k] = preg_match('/^([01]?\d|2[0-3]):([0-5]\d)$/', $h, $hm) ? sprintf('%02d:%02d', (int) $hm[1], (int) $hm[2]) : '';
+        }
         $time = trim((string) $post->getString('send_time', ''));
         if (preg_match('/^([01]?\d|2[0-3]):([0-5]\d)$/', $time, $tm)) {
             $values['send_time'] = sprintf('%02d:%02d', (int) $tm[1], (int) $tm[2]);

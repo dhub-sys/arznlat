@@ -91,13 +91,36 @@ $do = static fn(string $task, string $confirm = '') => ($confirm !== '' ? 'if(co
     <?php if ($k): ?><p><strong><?php echo $locked && !$scheduled ? 'Παραλήπτες' : 'Παραλήπτες με τις αποθηκευμένες επιλογές'; ?>: <?php echo (int) $this->total; ?></strong> <small class="text-muted">(μαζί με τους επιπλέον παραλήπτες των επαφών· όσοι έχουν διαγραφεί από τις ενημερώσεις εξαιρούνται)</small></p><?php endif; ?>
    </fieldset>
   </div>
-  <?php if (!$locked): ?><p class="sp-n-help">Τα μηνύματα μπαίνουν σε ουρά και αποστέλλονται σταδιακά (<?php echo $rate ? $e(Greetings::bulkRateLabel()) : (int) Greetings::setting('batch_size') . ' ανά εκτέλεση της εργασίας'; ?>), ώστε να μη χαρακτηριστούν spam και να μην ξεπεραστούν τα όρια του server.<?php if ($rate && $k && $this->total > 1): ?> Διάρκεια για <?php echo (int) $this->total; ?> παραλήπτες: <b><?php echo $e(Greetings::bulkDuration((int) $this->total)); ?></b>.<?php endif; ?><?php if ($this->canAdmin): ?> <a href="<?php echo Ui::url('view=settings'); ?>#sp-bulk-rate">Ρυθμός αποστολής</a><?php endif; ?></p>
+  <?php if (!$locked): ?><p class="sp-n-help">Τα μηνύματα μπαίνουν σε ουρά και αποστέλλονται σταδιακά (<?php echo $rate ? $e(Greetings::bulkRateLabel()) : (int) Greetings::setting('batch_size') . ' ανά εκτέλεση της εργασίας' . (Greetings::bulkHoursLabel() !== '' ? ', ώρες ' . $e(Greetings::bulkHoursLabel()) : ''); ?>), ώστε να μη χαρακτηριστούν spam και να μην ξεπεραστούν τα όρια του server.<?php if ($rate && $k && $this->total > 1): ?> Διάρκεια για <?php echo (int) $this->total; ?> παραλήπτες: <b><?php echo $e(Greetings::bulkDuration((int) $this->total)); ?></b>.<?php endif; ?><?php if ($this->canAdmin): ?> <a href="<?php echo Ui::url('view=settings'); ?>#sp-bulk-rate">Ρυθμός αποστολής</a><?php endif; ?></p>
   <?php else: ?><p><a href="<?php echo Ui::url('view=messages&campaign_id=' . (int) $k->id); ?>">Δείτε τα μηνύματα αυτής της αποστολής</a><?php if (!$scheduled && $this->total > 1 && $rate): ?> · απομένουν περίπου <?php echo $e(Greetings::bulkDuration(max(0, (int) $k->recipients - (int) $k->sent_count - (int) $k->failed_count))); ?><?php endif; ?></p><?php endif; ?>
   <?php if ($k && in_array($k->status, ['draft', 'scheduled'], true)): ?><p class="sp-foot"><button type="button" class="btn btn-sm btn-outline-danger" onclick="<?php echo $do('delete', 'Διαγραφή της αποστολής;'); ?>">Διαγραφή αποστολής</button></p><?php endif; ?>
  </div>
  <input type="hidden" name="id" value="<?php echo (int) ($k->id ?? 0); ?>"><input type="hidden" name="task" value="campaign.save">
  <?php echo HTMLHelper::_('form.token'); ?>
 </form>
+<?php if ($k && $k->status === 'queued'): $cc = $this->campaignCounts; $all = array_sum($cc); $f = $this->filters;
+ $base = 'view=campaign&id=' . (int) $k->id . ($f['search'] !== '' ? '&mq=' . rawurlencode($f['search']) : '');
+ $pages = (int) ceil($this->messagesTotal / 50); ?>
+<div class="sp-card" id="sp-campaign-log">
+ <div class="sp-title-row"><h2>Σε ποιους στάλθηκε</h2>
+  <a class="btn btn-sm btn-outline-primary" href="<?php echo Ui::taskUrl('message.export', 'campaign_id=' . (int) $k->id); ?>">⭳ Λήψη σε Excel</a></div>
+ <p class="sp-n-help">Η καταγραφή της αποστολής: κάθε παραλήπτης (μαζί με τους επιπλέον παραλήπτες των επαφών), πότε του στάλθηκε το μήνυμα και αν απέτυχε. Εστάλησαν <b><?php echo (int) $cc['sent']; ?></b> από <b><?php echo $all; ?></b><?php if ($cc['queued'] + $cc['sending'] > 0): ?> · περιμένουν <?php echo (int) ($cc['queued'] + $cc['sending']); ?><?php echo Greetings::bulkRate() && $cc['queued'] > 1 ? ' (' . $e(Greetings::bulkDuration((int) $cc['queued'])) . ')' : ''; ?><?php endif; ?>. Η καταγραφή διατηρείται και αν διαγραφεί αργότερα μια επαφή.</p>
+ <div class="sp-n-filters">
+  <a class="btn btn-sm <?php echo $f['status'] === '' ? 'btn-primary' : 'btn-outline-secondary'; ?>" href="<?php echo Ui::url($base); ?>#sp-campaign-log">Όλα (<?php echo $all; ?>)</a>
+  <?php foreach (Greetings::MESSAGE_STATUSES as $st => $label): if (!$cc[$st]) continue; ?>
+  <a class="btn btn-sm <?php echo $f['status'] === $st ? 'btn-primary' : 'btn-outline-secondary'; ?>" href="<?php echo Ui::url($base . '&ms=' . $st); ?>#sp-campaign-log"><?php echo $e($label); ?> (<?php echo (int) $cc[$st]; ?>)</a>
+  <?php endforeach; ?>
+ </div>
+ <form class="sp-n-filters" method="get" action="index.php">
+  <input type="hidden" name="option" value="<?php echo Greetings::OPTION; ?>"><input type="hidden" name="view" value="campaign"><input type="hidden" name="id" value="<?php echo (int) $k->id; ?>">
+  <?php if ($f['status'] !== ''): ?><input type="hidden" name="ms" value="<?php echo $e($f['status']); ?>"><?php endif; ?>
+  <input type="search" name="mq" value="<?php echo $e($f['search']); ?>" placeholder="Αναζήτηση email ή ονόματος">
+  <button class="btn btn-outline-secondary">Αναζήτηση</button>
+ </form>
+ <?php echo $this->loadTemplate('logtable'); ?>
+ <?php if ($pages > 1): ?><div class="sp-n-pages"><?php for ($i = 1; $i <= $pages; $i++): ?><?php echo $i === $this->page ? '<span>' . $i . '</span>' : '<a href="' . Ui::url($base . ($f['status'] !== '' ? '&ms=' . $f['status'] : '') . '&mp=' . $i) . '#sp-campaign-log">' . $i . '</a>'; ?><?php endfor; ?></div><?php endif; ?>
+</div>
+<?php endif; ?>
 <?php if ($this->preview): ?>
 <div class="sp-card" id="sp-campaign-preview"><h2>Προεπισκόπηση</h2>
 <?php

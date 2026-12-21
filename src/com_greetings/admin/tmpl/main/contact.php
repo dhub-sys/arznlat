@@ -18,7 +18,7 @@ $ndMov = isset(Greetings::MOVABLE_NAMEDAYS[$nd]) ? $nd : '';
  <button type="button" class="btn btn-primary" onclick="spSubmit('contact.save')">Αποθήκευση</button>
  <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('adminForm').after.value='new';spSubmit('contact.save')">Αποθήκευση &amp; νέα</button>
  <a class="btn btn-outline-secondary" href="<?php echo Ui::url('view=contacts'); ?>">Κλείσιμο</a>
- <?php if ($c): ?><?php echo Ui::button('contact.delete', ['id' => $c->id], 'Διαγραφή επαφής', 'Οριστική διαγραφή της επαφής μαζί με το ιστορικό μηνυμάτων της;', 'btn btn-outline-danger'); ?><?php endif; ?>
+ <?php if ($c): ?><?php echo Ui::button('contact.delete', ['id' => $c->id], 'Διαγραφή επαφής', 'Οριστική διαγραφή της επαφής; Το ιστορικό των μηνυμάτων που της στάλθηκαν διατηρείται.', 'btn btn-outline-danger'); ?><?php endif; ?>
 </div>
 <?php if ($c): ?>
 <section class="sp-cc-head">

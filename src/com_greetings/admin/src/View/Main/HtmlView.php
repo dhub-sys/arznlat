@@ -35,6 +35,9 @@ class HtmlView extends BaseHtmlView
     public array $messages = [];
     public array $scheduler = [];
     public int $total = 0;
+    /** Messages of the mailing that match the filter of its page, and all of them by status. */
+    public int $messagesTotal = 0;
+    public array $campaignCounts = [];
     public int $page = 1;
     public bool $canAdmin = false;
     public bool $dashboardAvailable = false;
@@ -107,6 +110,13 @@ class HtmlView extends BaseHtmlView
                     $this->preview = ['to' => $as ? Greetings::contactLabel($as) . ' <' . $as->email . '>' : $me->email, 'subject' => $subject, 'body' => $body,
                         'pc' => $as ? (int) $as->id : 0, 'lang' => $as && ($as->lang ?? '') === 'en' ? 'en' : 'el'];
                     $this->total = $this->selected->status === 'queued' ? (int) $this->selected->recipients : Greetings::audienceCount($audIds);
+                    if ($this->selected->status === 'queued') {
+                        // The record of the sending: to whom each message went, page by page.
+                        $this->filters = ['campaign_id' => (int) $this->selected->id, 'status' => $in->getCmd('ms', ''), 'search' => trim($in->getString('mq', ''))];
+                        $this->page = max(1, $in->getInt('mp', 1));
+                        [$this->messages, $this->messagesTotal] = Greetings::messages($this->filters, $this->page, 50);
+                        $this->campaignCounts = Greetings::campaignCounts((int) $this->selected->id);
+                    }
                 }
                 break;
 

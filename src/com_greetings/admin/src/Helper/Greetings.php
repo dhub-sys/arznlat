@@ -52,6 +52,8 @@ final class Greetings
             'archive_email' => '',
             // Sending rate of the mailings: at most N messages per M minutes (0 = no limit).
             'bulk_rate_count' => 0, 'bulk_rate_minutes' => 60,
+            // Hours of the day in which the mailings go out ("08:00"–"21:00"; empty = all day).
+            'bulk_hours_from' => '', 'bulk_hours_to' => '',
             // Salutation of the e-mails when the contact has none of their own.
             'greeting' => 'Αγαπητέ/ή πελάτη',
             // Sending.
@@ -454,6 +456,18 @@ final class Greetings
         return [$rows, $total];
     }
 
+    /** Messages of a mailing by status (sent, queued, failed…), for its page. */
+    public static function campaignCounts(int $campaignId): array
+    {
+        $db = self::db();
+        $out = array_fill_keys(array_keys(self::MESSAGE_STATUSES), 0);
+        $q = self::query($db)->select('status, COUNT(*) AS n')->from($db->quoteName(self::T_MESSAGES))->where('campaign_id=' . $campaignId)->group('status');
+        foreach ($db->setQuery($q)->loadObjectList() as $r) {
+            $out[$r->status] = (int) $r->n;
+        }
+        return $out;
+    }
+
     public static function messageCounts(): array
     {
         $db = self::db();
@@ -465,11 +479,15 @@ final class Greetings
         return $out;
     }
 
-    /** Deletes a contact and its messages. */
+    /**
+     * Deletes a contact. Its messages stay in the history (the record of what was sent and where);
+     * the ones still waiting are cancelled.
+     */
     public static function deleteContact(int $id): void
     {
         $db = self::db();
-        $db->setQuery(self::query($db)->delete($db->quoteName(self::T_MESSAGES))->where('contact_id=' . $id))->execute();
+        $db->setQuery(self::query($db)->update($db->quoteName(self::T_MESSAGES))->set("status='cancelled'")
+            ->set('last_error=' . $db->quote('Η επαφή διαγράφηκε.'))->where('contact_id=' . $id)->where("status='queued'"))->execute();
         $db->setQuery(self::query($db)->delete($db->quoteName(self::T_CONTACTS))->where('id=' . $id))->execute();
     }
 
@@ -1348,23 +1366,88 @@ final class Greetings
         return max(0, min($left, $burst, $due));
     }
 
-    /** Estimated duration (text) of a mailing of $n messages; '' without a rate. */
+    /**
+     * Hours of the day in which the mailings go out: [from, to] in minutes after midnight (time zone
+     * of the settings), or null = all day. "to" is excluded; from > to is a window over midnight.
+     */
+    public static function bulkHours(): ?array
+    {
+        $parse = static fn(string $k): ?int => preg_match('/^([01]?\d|2[0-3]):([0-5]\d)$/', trim((string) self::setting($k)), $m) ? (int) $m[1] * 60 + (int) $m[2] : null;
+        [$from, $to] = [$parse('bulk_hours_from'), $parse('bulk_hours_to')];
+        if ($from === null && $to === null) return null;
+        $from ??= 0;
+        $to ??= 1440;
+        return $from === $to ? null : [$from, $to];
+    }
+
+    /** "08:00–21:00", or '' for all day. */
+    public static function bulkHoursLabel(): string
+    {
+        $h = self::bulkHours();
+        $f = static fn(int $m): string => sprintf('%02d:%02d', intdiv($m % 1440, 60), $m % 60);
+        return $h ? $f($h[0]) . '–' . ($h[1] === 1440 ? '24:00' : $f($h[1])) : '';
+    }
+
+    /** Whether the mailings may go out at $at (now by default). */
+    public static function bulkHoursOpen(?\DateTimeImmutable $at = null): bool
+    {
+        $h = self::bulkHours();
+        if (!$h) return true;
+        $at = ($at ?? new \DateTimeImmutable('now'))->setTimezone(self::tz());
+        $t = (int) $at->format('G') * 60 + (int) $at->format('i');
+        return $h[0] < $h[1] ? $t >= $h[0] && $t < $h[1] : $t >= $h[0] || $t < $h[1];
+    }
+
+    /** Estimated duration (text) of a mailing of $n messages from now, with the hours of sending; '' without a rate. */
     public static function bulkDuration(int $n): string
     {
         $rate = self::bulkRate();
         if (!$rate || $n <= 1) return '';
-        $mins = (int) ceil(($n - 1) * $rate[1] / $rate[0]);
+        $need = (int) ceil(($n - 1) * $rate[1] / $rate[0]); // minutes of sending
+        $hours = self::bulkHours();
+        if (!$hours) return self::minutesLabel($need);
+        // Walk through the days: send within the hours, wait outside them.
+        $start = (new \DateTimeImmutable('now'))->setTimezone(self::tz());
+        $t = $start;
+        for ($guard = 0; $need > 0 && $guard < 1000; $guard++) {
+            $mins = (int) $t->format('G') * 60 + (int) $t->format('i');
+            $dayStart = $t->setTime(0, 0);
+            if (self::bulkHoursOpen($t)) {
+                // Minutes until the window closes.
+                $close = $hours[1] > $mins ? $hours[1] : $hours[1] + 1440;
+                $take = min($need, $close - $mins);
+                $need -= $take;
+                $t = $t->modify('+' . $take . ' minutes');
+            } else {
+                $open = $hours[0] > $mins ? $hours[0] : $hours[0] + 1440;
+                $t = $dayStart->modify('+' . $open . ' minutes');
+            }
+        }
+        $total = (int) round(($t->getTimestamp() - $start->getTimestamp()) / 60);
+        return self::minutesLabel($total) . ', ολοκλήρωση ' . self::DAYS_SHORT[(int) $t->format('w')] . ' ' . $t->format('d/m H:i');
+    }
+
+    private const DAYS_SHORT = ['Κυρ', 'Δευ', 'Τρί', 'Τετ', 'Πέμ', 'Παρ', 'Σάβ'];
+
+    private static function minutesLabel(int $mins): string
+    {
         if ($mins < 60) return '~' . max(1, $mins) . ' λεπτά';
+        if ($mins >= 1440) {
+            $d = intdiv($mins, 1440);
+            $h = intdiv($mins % 1440, 60);
+            return '~' . $d . ($d === 1 ? ' ημέρα' : ' ημέρες') . ($h ? ' και ' . $h . ($h === 1 ? ' ώρα' : ' ώρες') : '');
+        }
         $h = intdiv($mins, 60);
         $m = $mins % 60;
         return '~' . $h . ($h === 1 ? ' ώρα' : ' ώρες') . ($m ? ' και ' . $m . ' λεπτά' : '');
     }
 
-    /** "30 μηνύματα ανά 60 λεπτά" or "χωρίς όριο". */
+    /** "30 μηνύματα ανά 60 λεπτά, 08:00–21:00" or "χωρίς όριο". */
     public static function bulkRateLabel(): string
     {
         $rate = self::bulkRate();
-        return $rate ? $rate[0] . ' μηνύματα ανά ' . $rate[1] . ' λεπτά' : 'χωρίς όριο';
+        $hours = self::bulkHoursLabel();
+        return ($rate ? $rate[0] . ' μηνύματα ανά ' . $rate[1] . ' λεπτά' : 'χωρίς όριο') . ($hours !== '' ? ', ώρες ' . $hours : '');
     }
 
     /** Sends the next batch of due messages. Returns [sent, failed]. */
@@ -1377,7 +1460,8 @@ final class Greetings
         $limit = $limit ?: max(1, min(200, (int) self::setting('batch_size')));
         $due = static fn() => self::query($db)->select('id')->from($db->quoteName(self::T_MESSAGES))
             ->where("status='queued'")->where('scheduled<=' . $db->quote(self::now()))->order('scheduled ASC, id ASC');
-        $bulk = self::bulkAllowance();
+        // Outside the hours of sending the mailings wait (the rest goes out as usual).
+        $bulk = self::bulkHoursOpen() ? self::bulkAllowance() : 0;
         if ($bulk === null) {
             $ids = $db->setQuery($due(), 0, $limit)->loadColumn();
         } else {

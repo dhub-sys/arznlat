@@ -42,7 +42,7 @@ $groupNames = array_keys($this->groups);
         <td><?php echo $c->unsubscribed_at ? '<span class="sp-offer-status" title="' . $e(Greetings::datetimeGr($c->unsubscribed_at)) . '">Διαγράφηκε</span>' : '<span class="sp-offer-status is-accepted">Ναι</span>'; ?></td>
         <td class="sp-num sp-row-actions">
           <a class="btn btn-sm btn-outline-primary" href="<?php echo Ui::url('view=contact&id=' . (int) $c->id); ?>">Άνοιγμα</a>
-          <?php echo Ui::button('contact.delete', ['id' => $c->id], 'Διαγραφή', 'Οριστική διαγραφή της επαφής ' . Greetings::contactLabel($c) . ' και του ιστορικού της;', 'btn btn-sm btn-outline-danger'); ?>
+          <?php echo Ui::button('contact.delete', ['id' => $c->id], 'Διαγραφή', 'Οριστική διαγραφή της επαφής ' . Greetings::contactLabel($c) . '; Το ιστορικό των μηνυμάτων που της στάλθηκαν διατηρείται.', 'btn btn-sm btn-outline-danger'); ?>
         </td>
       </tr>
     <?php endforeach; ?>
@@ -50,7 +50,7 @@ $groupNames = array_keys($this->groups);
     </tbody>
   </table></div>
   <div class="sp-n-actions"><span class="sp-n-help" style="align-self:center"><?php echo count($this->rows); ?> επαφές</span>
-   <button type="submit" form="gr-bulk" class="btn btn-sm btn-outline-danger" onclick="if(!document.querySelector('.gr-cid:checked')){alert('Επιλέξτε επαφές.');return false;}return confirm('Διαγραφή των επιλεγμένων επαφών και του ιστορικού τους;');">Διαγραφή επιλεγμένων</button></div>
+   <button type="submit" form="gr-bulk" class="btn btn-sm btn-outline-danger" onclick="if(!document.querySelector('.gr-cid:checked')){alert('Επιλέξτε επαφές.');return false;}return confirm('Διαγραφή των επιλεγμένων επαφών; Το ιστορικό των μηνυμάτων τους διατηρείται.');">Διαγραφή επιλεγμένων</button></div>
 </div>
 <div class="sp-card">
   <h2>Εισαγωγή από Excel</h2>

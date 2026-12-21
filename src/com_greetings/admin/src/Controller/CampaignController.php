@@ -114,7 +114,9 @@ class CampaignController extends AbstractTaskController
                 if ($n >= 0) {
                     // The first batch goes out now; the rest with the scheduled task.
                     [$sent] = Greetings::processQueue();
-                    $this->msg($n . ' μηνύματα μπήκαν σε ουρά· ' . $sent . ' εστάλησαν ήδη, τα υπόλοιπα αποστέλλονται σταδιακά από τη χρονοπρογραμματισμένη εργασία.');
+                    $this->msg(Greetings::bulkHoursOpen()
+                        ? $n . ' μηνύματα μπήκαν σε ουρά· ' . $sent . ' εστάλησαν ήδη, τα υπόλοιπα αποστέλλονται σταδιακά από τη χρονοπρογραμματισμένη εργασία.'
+                        : $n . ' μηνύματα μπήκαν σε ουρά. Τώρα είναι εκτός ωραρίου αποστολής (' . Greetings::bulkHoursLabel() . '): η αποστολή θα ξεκινήσει αυτόματα στην ώρα έναρξης.');
                 }
             }
         } elseif ($do === 'preview') {

@@ -70,6 +70,7 @@ $pending = array_filter($steps, static fn($st) => !$st['done']);
   <article><span>Σε αναμονή</span><strong><?php echo $queued; ?></strong><small><?php echo $queued > 1 && Greetings::bulkRate() ? 'διάρκεια ' . $e(Greetings::bulkDuration($queued)) : (int) $this->counts['sent'] . ' εστάλησαν συνολικά'; ?></small></article>
   <article><span>Απέτυχαν</span><strong><?php echo (int) $this->counts['failed']; ?></strong><small><?php if ($this->counts['failed']): ?><a href="<?php echo Ui::url('view=messages&status=failed'); ?>">Δείτε τα μηνύματα</a><?php else: ?>τελευταία εκτέλεση: <?php echo $e(Greetings::datetimeGr($lastRun ?: null)); ?><?php endif; ?></small></article>
 </section>
+<?php if (!Greetings::bulkHoursOpen() && $queued > 0): ?><div class="sp-n-warning"><strong>Εκτός ωραρίου μαζικών αποστολών (<?php echo $e(Greetings::bulkHoursLabel()); ?>).</strong> Τα μηνύματα των αποστολών περιμένουν και συνεχίζουν αυτόματα στην ώρα έναρξης· οι ευχές ονομαστικής εορτής δεν επηρεάζονται.</div><?php endif; ?>
 <div class="sp-n-actions"><?php echo Ui::button('message.run', ['back' => 'view=dashboard'], 'Αποστολή ουράς τώρα', '', 'btn btn-outline-primary'); ?>
 <span class="sp-n-help" style="align-self:center">Στέλνει τις σημερινές ευχές, τις προγραμματισμένες αποστολές που έφτασε η ώρα τους και την επόμενη παρτίδα της ουράς<?php echo Greetings::bulkRate() ? ' (' . $e(Greetings::bulkRateLabel()) . ')' : ''; ?>.</span></div>
 <div class="sp-card">

@@ -29,6 +29,7 @@ $contact = $f['contact_id'] ? Greetings::contact((int) $f['contact_id']) : null;
     <?php echo Ui::select('kind', Greetings::KINDS, $f['kind'], 'Όλοι οι τύποι'); ?>
     <?php echo Ui::select('status', Greetings::MESSAGE_STATUSES, $f['status'], 'Όλες οι καταστάσεις'); ?>
     <button class="btn btn-outline-secondary">Φιλτράρισμα</button>
+    <a class="btn btn-outline-primary" href="<?php echo Ui::taskUrl('message.export', ltrim(substr($query, strlen('view=messages')), '&')); ?>">⭳ Excel</a>
     <span class="text-muted">Σε αναμονή: <?php echo (int) $this->counts['queued']; ?> · Απέτυχαν: <?php echo (int) $this->counts['failed']; ?></span>
   </form>
   <form method="post" action="<?php echo $e(Ui::url('', false)); ?>" id="gr-bulk"><input type="hidden" name="task" value="message.cancel"><?php echo HTMLHelper::_('form.token'); ?></form>

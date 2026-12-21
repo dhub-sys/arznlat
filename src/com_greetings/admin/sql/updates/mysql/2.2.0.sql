@@ -1,0 +1,1 @@
+-- 2.2.0: no schema changes (hours of sending, record of each mailing).
