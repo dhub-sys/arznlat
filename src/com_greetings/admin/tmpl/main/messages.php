@@ -18,7 +18,7 @@ $contact = $f['contact_id'] ? Greetings::contact((int) $f['contact_id']) : null;
   <div><span class="sp-eyebrow">Ευχές &amp; Αποστολές</span><h1>Ιστορικό μηνυμάτων</h1><p>Κάθε μήνυμα με το ακριβές περιεχόμενο που στάλθηκε. Τα αποτυχημένα ξαναδοκιμάζονται αυτόματα έως <?php echo Greetings::MAX_ATTEMPTS; ?> φορές.</p></div>
   <?php echo Ui::button('message.run', ['back' => 'view=messages'], 'Αποστολή ουράς τώρα', '', 'sp-primary-action'); ?>
 </section>
-<?php if ($campaign): ?><div class="sp-n-warning">Μηνύματα της αποστολής <a href="<?php echo Ui::url('view=campaign&id=' . (int) $campaign->id); ?>"><b><?php echo $e($campaign->subject); ?></b></a> · <a href="<?php echo Ui::url('view=messages'); ?>">όλα τα μηνύματα</a></div><?php endif; ?>
+<?php if ($campaign): ?><div class="sp-n-warning">Μηνύματα της αποστολής <a href="<?php echo Ui::url('view=campaign&id=' . (int) $campaign->id); ?>"><b><?php echo $e(Greetings::campaignTitle($campaign)); ?></b></a> · <a href="<?php echo Ui::url('view=messages'); ?>">όλα τα μηνύματα</a></div><?php endif; ?>
 <?php if ($contact): ?><div class="sp-n-warning">Μηνύματα προς <a href="<?php echo Ui::url('view=contact&id=' . (int) $contact->id); ?>"><b><?php echo $e(Greetings::contactLabel($contact)); ?></b></a> · <a href="<?php echo Ui::url('view=messages'); ?>">όλα τα μηνύματα</a></div><?php endif; ?>
 <div class="sp-card">
   <form class="sp-n-filters" method="get" action="index.php">

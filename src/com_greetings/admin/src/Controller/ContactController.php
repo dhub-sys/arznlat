@@ -193,7 +193,7 @@ class ContactController extends AbstractTaskController
                 $cid = $this->store(Greetings::T_CONTACTS, $fields, (int) $contact->id);
                 if (!isset($seen[$cid])) $r['updated']++;
             } else {
-                $cid = $this->store(Greetings::T_CONTACTS, $fields + ['status' => 'active', 'lang' => 'el'], 0);
+                $cid = $this->store(Greetings::T_CONTACTS, $fields + ['status' => 'active', 'lang' => Greetings::defaultLang()], 0);
                 $r['new']++;
             }
             $seen[$cid] = true;

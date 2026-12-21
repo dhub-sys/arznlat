@@ -38,6 +38,14 @@ $siteName = (string) Factory::getApplication()->get('sitename');
   <p class="sp-n-help">Ισχύει για τις ευχές ονομαστικής εορτής, τις μαζικές αποστολές και τα δοκιμαστικά τους. Αν μείνει κενό, χρησιμοποιείται ο αποστολέας του Joomla (Σύστημα → Γενικές ρυθμίσεις → Διακομιστής). Τώρα φεύγουν από: <b><?php echo $e($fromName . ' <' . $fromEmail . '>'); ?></b>. Το email πρέπει να επιτρέπεται από τον SMTP server σας (ίδιο domain, SPF/DKIM).</p>
   <div class="sp-n-actions"><button type="button" class="btn btn-sm btn-outline-secondary" onclick="spSubmit('connection.test')">Δοκιμαστικό στο email μου</button></div>
  </div>
+ <div class="sp-card" id="sp-default-lang">
+  <h2>Προεπιλεγμένη γλώσσα</h2>
+  <div class="sp-grid">
+   <label>Γλώσσα<?php echo Ui::select('default_lang', ['el' => '🇬🇷 Ελληνικά', 'en' => '🇬🇧 English'], Greetings::defaultLang()); ?></label>
+   <div class="sp-wide sp-check-row"><label class="sp-check"><input type="checkbox" name="lang_all" value="1"> Αλλαγή και όλων των υπαρχουσών επαφών σε αυτή τη γλώσσα</label></div>
+  </div>
+  <p class="sp-n-help">Με <b>English</b>: οι νέες επαφές (και όσες εισάγονται από Excel χωρίς γλώσσα) είναι αγγλόφωνες, και στη νέα αποστολή το αγγλικό κείμενο είναι το κύριο, με τα ελληνικά προαιρετικά από κάτω. Οι αγγλόφωνες επαφές λαμβάνουν και την προσφώνηση, τον σύνδεσμο διαγραφής και τις ευχές εορτής στα αγγλικά. Μια αποστολή γραμμένη μόνο σε μία γλώσσα στέλνεται σε όλους σε αυτή τη γλώσσα. Η γλώσσα κάθε επαφής αλλάζει και από την καρτέλα της («Επικοινωνία στα αγγλικά»).</p>
+ </div>
  <div class="sp-card" id="sp-bulk-rate">
   <h2>Ρυθμός μαζικών αποστολών</h2>
   <div class="sp-grid">

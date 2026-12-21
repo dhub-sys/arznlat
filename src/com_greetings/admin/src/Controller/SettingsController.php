@@ -34,6 +34,7 @@ class SettingsController extends AbstractTaskController
             'bulk_rate_count' => max(0, min(1000, $post->getInt('bulk_rate_count', 0))),
             'bulk_rate_minutes' => max(1, min(1440, $post->getInt('bulk_rate_minutes', 60))),
         ] + Greetings::englishValues(['greeting', 'nameday_subject', 'nameday_body']);
+        $values['default_lang'] = $post->getCmd('default_lang', 'el') === 'en' ? 'en' : 'el';
         // Hours of the mailings: both empty = all day.
         foreach (['bulk_hours_from', 'bulk_hours_to'] as $k) {
             $h = trim((string) $post->getString($k, ''));
@@ -48,6 +49,13 @@ class SettingsController extends AbstractTaskController
         $values['email_logo'] = $logo ?? mb_substr(trim((string) $post->getString('email_logo', '')), 0, 500);
         Markup::saveParams($values);
         $this->msg('Οι ρυθμίσεις αποθηκεύτηκαν.');
+        if ($post->getInt('lang_all', 0)) {
+            // Asked: every existing contact in the default language too.
+            $db = \Joomla\CMS\Factory::getContainer()->get('DatabaseDriver');
+            $db->setQuery(Greetings::query($db)->update($db->quoteName(Greetings::T_CONTACTS))->set('lang=' . $db->quote($values['default_lang']))
+                ->where('lang<>' . $db->quote($values['default_lang'])))->execute();
+            $this->msg('Όλες οι επαφές ορίστηκαν σε ' . ($values['default_lang'] === 'en' ? 'English' : 'Ελληνικά') . ' (' . $db->getAffectedRows() . ' άλλαξαν).');
+        }
 
         $after = $post->getCmd('after', '');
         if ($after === 'nameday_test') {

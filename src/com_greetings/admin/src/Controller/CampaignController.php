@@ -77,15 +77,16 @@ class CampaignController extends AbstractTaskController
                 $this->go('view=campaign&id=' . $id);
                 return;
             }
-            [$subject, $body] = Greetings::buildCampaign($campaign, $me);
-            $ok = Greetings::sendTest($me->email, $subject, $body);
-            if ($ok && trim((string) $campaign->subject_en) !== '' && trim((string) $campaign->body_en) !== '') {
-                [$subject, $body] = Greetings::buildCampaign($campaign, (object) (['lang' => 'en'] + (array) $me));
-                Greetings::sendTest($me->email, $subject, $body);
+            // One test for each language the mailing is written in (the default language first).
+            $langs = array_values(array_filter(Greetings::defaultLang() === 'en' ? ['en', 'el'] : ['el', 'en'], static fn($l) => Greetings::campaignHas($campaign, $l)));
+            $ok = true;
+            foreach ($langs ?: [Greetings::defaultLang()] as $l) {
+                [$subject, $body] = Greetings::buildCampaign($campaign, (object) (['lang' => $l] + (array) $me));
+                $ok = Greetings::sendTest($me->email, $subject, $body) && $ok;
             }
             $this->msg($ok ? 'Δοκιμαστικό εστάλη στο ' . $me->email . '.' : 'Η δοκιμαστική αποστολή απέτυχε — δείτε το Ιστορικό.', $ok ? 'message' : 'error');
         } elseif ($do === 'send' || $do === 'schedule') {
-            if (trim((string) $campaign->subject) === '' || trim((string) $campaign->body) === '') {
+            if (!Greetings::campaignHas($campaign, 'el') && !Greetings::campaignHas($campaign, 'en')) {
                 $this->msg('Συμπληρώστε θέμα και κείμενο.', 'error');
                 $this->go('view=campaign&id=' . $id);
                 return;

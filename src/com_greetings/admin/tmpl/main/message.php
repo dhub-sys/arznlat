@@ -21,7 +21,7 @@ $current = $contact && $contact->email !== '' ? (string) $contact->email : (stri
   <dl class="sp-n-meta">
     <dt>Προς</dt><dd><?php echo $e($m->to_email); ?><?php if ($contact): ?> · <a href="<?php echo Ui::url('view=contact&id=' . (int) $contact->id); ?>"><?php echo $e(Greetings::contactLabel($contact)); ?></a><?php endif; ?></dd>
     <dt>Θέμα</dt><dd><?php echo $e($m->subject); ?></dd>
-    <dt>Τύπος</dt><dd><?php echo $e(Greetings::KINDS[$m->kind] ?? $m->kind); ?><?php if ($campaign): ?> · <a href="<?php echo Ui::url('view=campaign&id=' . (int) $campaign->id); ?>"><?php echo $e($campaign->subject); ?></a><?php endif; ?><?php echo (int) $m->manual ? ' · χειροκίνητα' : ''; ?></dd>
+    <dt>Τύπος</dt><dd><?php echo $e(Greetings::KINDS[$m->kind] ?? $m->kind); ?><?php if ($campaign): ?> · <a href="<?php echo Ui::url('view=campaign&id=' . (int) $campaign->id); ?>"><?php echo $e(Greetings::campaignTitle($campaign)); ?></a><?php endif; ?><?php echo (int) $m->manual ? ' · χειροκίνητα' : ''; ?></dd>
     <dt>Κατάσταση</dt><dd><?php echo Ui::status($m->status, Greetings::MESSAGE_STATUSES); ?> <?php echo $m->last_error ? '<small class="text-muted">' . $e($m->last_error) . '</small>' : ''; ?></dd>
     <dt>Προσπάθειες</dt><dd><?php echo (int) $m->attempts; ?></dd>
     <dt>Δημιουργία / Αποστολή</dt><dd><?php echo $e(Greetings::datetimeGr($m->created)); ?> / <?php echo $m->sent ? $e(Greetings::datetimeGr($m->sent)) : ($m->status === 'queued' ? 'σε αναμονή από ' . $e(Greetings::datetimeGr($m->scheduled)) : '—'); ?></dd>

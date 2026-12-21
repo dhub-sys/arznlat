@@ -24,7 +24,6 @@ if ($k && $k->send_at) {
     [$sendDate, $sendTime] = [$local->format('Y-m-d'), $local->format('H:i')];
 }
 $card = (string) ($k->card_image ?? '');
-$hasEn = trim((string) ($src->subject_en ?? '')) !== '' || trim((string) ($src->body_en ?? '')) !== '';
 $rate = Greetings::bulkRate();
 $do = static fn(string $task, string $confirm = '') => ($confirm !== '' ? 'if(confirm(' . Ui::e(json_encode($confirm, JSON_UNESCAPED_UNICODE)) . '))' : '') . "spSubmit('campaign." . $task . "')";
 ?>
@@ -54,16 +53,30 @@ $do = static fn(string $task, string $confirm = '') => ($confirm !== '' ? 'if(co
   </div>
   <?php endif; ?>
   <div class="sp-grid">
-   <label class="sp-wide">Θέμα *<input name="subject" required value="<?php echo $e($src->subject ?? ''); ?>"<?php echo $dis; ?>></label>
-   <div class="sp-wide sp-field"><span class="sp-field-label">Κείμενο</span><textarea name="body" rows="14"<?php echo $locked ? ' disabled' : ' data-sp-editor'; ?>><?php echo $e($src->body ?? ''); ?></textarea>
-   <p class="sp-n-help">Μεταβλητές: <code>{photo}</code> (η φωτογραφία, σε δική της γραμμή) <code>{greeting}</code> (προσφώνηση) <code>{client_name}</code> <code>{client_company}</code> <code>{client_email}</code> <code>{company}</code>. Ο σύνδεσμος διαγραφής από τις ενημερώσεις μπαίνει αυτόματα στο τέλος.</p></div>
-   <details class="sp-wide sp-n-en"<?php echo $hasEn ? ' open' : ''; ?>><summary>🇬🇧 English — για επαφές με «Επικοινωνία στα αγγλικά» (προαιρετικά)</summary>
-    <p class="sp-n-help">Αν συμπληρωθούν και τα δύο, οι επαφές με «Επικοινωνία στα αγγλικά» λαμβάνουν αυτό το κείμενο· αλλιώς λαμβάνουν το ελληνικό. Ίδιες μεταβλητές.</p>
-    <div class="sp-grid">
-     <label class="sp-wide">Subject<input name="subject_en" value="<?php echo $e($src->subject_en ?? ''); ?>"<?php echo $dis; ?>></label>
-     <div class="sp-wide sp-field"><span class="sp-field-label">Text</span><textarea name="body_en" rows="12"<?php echo $locked ? ' disabled' : ' data-sp-editor'; ?>><?php echo $e($src->body_en ?? ''); ?></textarea></div>
-    </div>
+   <?php
+   // The text of the default language is the main one; the other language is optional, below.
+   $mainEn = Greetings::defaultLang() === 'en';
+   $vars = '<p class="sp-n-help">Μεταβλητές: <code>{photo}</code> (η φωτογραφία, σε δική της γραμμή) <code>{greeting}</code> (προσφώνηση) <code>{client_name}</code> <code>{client_company}</code> <code>{client_email}</code> <code>{company}</code>. Ο σύνδεσμος διαγραφής από τις ενημερώσεις μπαίνει αυτόματα στο τέλος.</p>';
+   $fields = static function (string $sfx, string $subjectLabel, string $textLabel, int $rows, bool $required) use ($src, $e, $dis, $locked): string {
+       return '<label class="sp-wide">' . $subjectLabel . ($required ? ' *' : '') . '<input name="subject' . $sfx . '"' . ($required ? ' required' : '') . ' value="' . $e($src->{'subject' . $sfx} ?? '') . '"' . $dis . '></label>'
+           . '<div class="sp-wide sp-field"><span class="sp-field-label">' . $textLabel . '</span><textarea name="body' . $sfx . '" rows="' . $rows . '"' . ($locked ? ' disabled' : ' data-sp-editor') . '>' . $e($src->{'body' . $sfx} ?? '') . '</textarea>';
+   };
+   $other = $mainEn ? '' : '_en';
+   $hasOther = trim((string) ($src->{'subject' . $other} ?? '')) !== '' || trim((string) ($src->{'body' . $other} ?? '')) !== '';
+   ?>
+   <?php if ($mainEn): ?>
+   <?php echo $fields('_en', '🇬🇧 Subject', '🇬🇧 Text', 14, true) . $vars . '</div>'; ?>
+   <details class="sp-wide sp-n-en"<?php echo $hasOther ? ' open' : ''; ?>><summary>🇬🇷 Ελληνικά — για επαφές με ελληνική επικοινωνία (προαιρετικά)</summary>
+    <p class="sp-n-help">Αν συμπληρωθούν θέμα και κείμενο, οι επαφές χωρίς «Επικοινωνία στα αγγλικά» λαμβάνουν αυτό· αλλιώς λαμβάνουν το αγγλικό (με αγγλική προσφώνηση και υποσέλιδο). Ίδιες μεταβλητές.</p>
+    <div class="sp-grid"><?php echo $fields('', 'Θέμα', 'Κείμενο', 12, false) . '</div>'; ?></div>
    </details>
+   <?php else: ?>
+   <?php echo $fields('', 'Θέμα', 'Κείμενο', 14, true) . $vars . '</div>'; ?>
+   <details class="sp-wide sp-n-en"<?php echo $hasOther ? ' open' : ''; ?>><summary>🇬🇧 English — για επαφές με «Επικοινωνία στα αγγλικά» (προαιρετικά)</summary>
+    <p class="sp-n-help">Αν συμπληρωθούν θέμα και κείμενο, οι επαφές με «Επικοινωνία στα αγγλικά» λαμβάνουν αυτό το κείμενο· αλλιώς λαμβάνουν το ελληνικό. Ίδιες μεταβλητές.</p>
+    <div class="sp-grid"><?php echo $fields('_en', 'Subject', 'Text', 12, false) . '</div>'; ?></div>
+   </details>
+   <?php endif; ?>
    <div class="sp-wide sp-field sp-n-card">
     <span class="sp-field-label">Φωτογραφία / κάρτα (προαιρετικά)</span>
     <div class="sp-n-card-row">

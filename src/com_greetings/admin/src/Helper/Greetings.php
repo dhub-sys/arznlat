@@ -54,6 +54,8 @@ final class Greetings
             'bulk_rate_count' => 0, 'bulk_rate_minutes' => 60,
             // Hours of the day in which the mailings go out ("08:00"–"21:00"; empty = all day).
             'bulk_hours_from' => '', 'bulk_hours_to' => '',
+            // Language of new contacts and main text of new mailings: 'el' or 'en'.
+            'default_lang' => 'el',
             // Salutation of the e-mails when the contact has none of their own.
             'greeting' => 'Αγαπητέ/ή πελάτη',
             // Sending.
@@ -820,18 +822,44 @@ final class Greetings
     {
         $prev = self::useLang($contact);
         try {
-            // English contacts: the English version of the campaign when it has one.
-            if (self::en() && trim((string) ($campaign->subject_en ?? '')) !== '' && trim((string) ($campaign->body_en ?? '')) !== '') {
+            // Each contact gets the text of its language; a mailing written in one language only
+            // goes to everybody in that language (with the salutation and footer in it too).
+            $hasEn = self::campaignHas($campaign, 'en');
+            $hasEl = self::campaignHas($campaign, 'el');
+            $useEn = self::en() ? ($hasEn || !$hasEl) : (!$hasEl && $hasEn);
+            if ($useEn) {
+                self::useLang('en');
                 $campaign = clone $campaign;
                 $campaign->subject = $campaign->subject_en;
                 $campaign->body = $campaign->body_en;
-            } elseif (self::en()) {
+            } else {
                 self::useLang('el');
             }
             return self::buildCampaignIn($campaign, $contact);
         } finally {
             self::useLang($prev);
         }
+    }
+
+    /** Whether the mailing has subject and text in $lang ('el' = the main fields, 'en' = the English ones). */
+    public static function campaignHas(object $campaign, string $lang): bool
+    {
+        $sfx = $lang === 'en' ? '_en' : '';
+        return trim((string) ($campaign->{'subject' . $sfx} ?? '')) !== '' && trim((string) ($campaign->{'body' . $sfx} ?? '')) !== '';
+    }
+
+    /** Title of a mailing in the lists: its subject in the default language, else the other one. */
+    public static function campaignTitle(object $campaign): string
+    {
+        $el = trim((string) ($campaign->subject ?? ''));
+        $en = trim((string) ($campaign->subject_en ?? ''));
+        return (self::defaultLang() === 'en' ? ($en ?: $el) : ($el ?: $en)) ?: '(χωρίς θέμα)';
+    }
+
+    /** Language of new contacts and the main text of new mailings: 'el' or 'en'. */
+    public static function defaultLang(): string
+    {
+        return self::setting('default_lang') === 'en' ? 'en' : 'el';
     }
 
     private static function buildCampaignIn(object $campaign, object $contact): array

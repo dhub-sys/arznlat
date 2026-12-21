@@ -79,7 +79,7 @@ $pending = array_filter($steps, static fn($st) => !$st['done']);
     <thead><tr><th>Θέμα</th><th>Κατάσταση</th><th>Πρόοδος</th><th></th></tr></thead>
     <tbody>
     <?php foreach ($this->rows as $k): $left = max(0, (int) $k->recipients - (int) $k->sent_count - (int) $k->failed_count); ?>
-     <tr><td><a href="<?php echo Ui::url('view=campaign&id=' . (int) $k->id); ?>"><strong><?php echo $e($k->subject ?: '(χωρίς θέμα)'); ?></strong></a></td>
+     <tr><td><a href="<?php echo Ui::url('view=campaign&id=' . (int) $k->id); ?>"><strong><?php echo $e(Greetings::campaignTitle($k)); ?></strong></a></td>
       <td><?php echo Ui::status($k->status, Greetings::CAMPAIGN_STATUSES); ?></td>
       <td><?php if ($k->status === 'scheduled'): ?>Αποστολή: <b><?php echo $e(Greetings::datetimeGr($k->send_at)); ?></b>
        <?php elseif ($k->status === 'queued'): ?><?php echo (int) $k->sent_count . ' / ' . (int) $k->recipients; ?> εστάλησαν<?php echo $left > 1 && Greetings::bulkRate() ? '<br><small class="text-muted">απομένουν ' . $e(Greetings::bulkDuration($left)) . '</small>' : ''; ?>

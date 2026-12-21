@@ -108,7 +108,7 @@ class HtmlView extends BaseHtmlView
                     $as = $pc ? Greetings::contact($pc) : null;
                     [$subject, $body] = Greetings::buildCampaign($this->selected, $as ?: $me);
                     $this->preview = ['to' => $as ? Greetings::contactLabel($as) . ' <' . $as->email . '>' : $me->email, 'subject' => $subject, 'body' => $body,
-                        'pc' => $as ? (int) $as->id : 0, 'lang' => $as && ($as->lang ?? '') === 'en' ? 'en' : 'el'];
+                        'pc' => $as ? (int) $as->id : 0, 'lang' => $as ? (($as->lang ?? '') === 'en' ? 'en' : 'el') : Greetings::defaultLang()];
                     $this->total = $this->selected->status === 'queued' ? (int) $this->selected->recipients : Greetings::audienceCount($audIds);
                     if ($this->selected->status === 'queued') {
                         // The record of the sending: to whom each message went, page by page.
@@ -179,7 +179,7 @@ class HtmlView extends BaseHtmlView
     private function me(): object
     {
         $u = Factory::getApplication()->getIdentity();
-        return (object) ['id' => 0, 'name' => (string) $u->name, 'company' => '', 'email' => (string) $u->email, 'salutation' => '', 'status' => 'active', 'lang' => 'el', 'unsubscribed_at' => null];
+        return (object) ['id' => 0, 'name' => (string) $u->name, 'company' => '', 'email' => (string) $u->email, 'salutation' => '', 'status' => 'active', 'lang' => Greetings::defaultLang(), 'unsubscribed_at' => null];
     }
 
     private function hasDashboard(): bool

@@ -33,7 +33,7 @@ $e = [Ui::class, 'e'];
     <tbody>
     <?php foreach ($this->rows as $k): $left = max(0, (int) $k->recipients - (int) $k->sent_count - (int) $k->failed_count); ?>
       <tr>
-        <td><a href="<?php echo Ui::url('view=campaign&id=' . (int) $k->id); ?>"><strong><?php echo $e($k->subject ?: '(χωρίς θέμα)'); ?></strong></a></td>
+        <td><a href="<?php echo Ui::url('view=campaign&id=' . (int) $k->id); ?>"><strong><?php echo $e(Greetings::campaignTitle($k)); ?></strong></a></td>
         <td><?php echo Ui::status($k->status, Greetings::CAMPAIGN_STATUSES); ?></td>
         <td class="sp-center"><?php echo $k->status === 'queued' ? (int) $k->recipients : '—'; ?></td>
         <td class="sp-center"><?php echo (int) $k->sent_count; ?><?php if ($k->status === 'queued' && $left > 0): ?><br><small class="text-muted">απομένουν <?php echo $left; ?><?php echo $left > 1 && Greetings::bulkRate() ? ', ' . $e(Greetings::bulkDuration($left)) : ''; ?></small><?php endif; ?></td>
