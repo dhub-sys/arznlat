@@ -1,0 +1,1 @@
+-- 2.4.0: no schema changes (unsubscribe of extra recipients, notices, test address).

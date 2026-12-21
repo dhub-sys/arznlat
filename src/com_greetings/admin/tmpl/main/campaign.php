@@ -32,7 +32,7 @@ $do = static fn(string $task, string $confirm = '') => ($confirm !== '' ? 'if(co
 <?php if (!$locked): ?>
  <button type="button" class="btn btn-primary" onclick="<?php echo $do('save'); ?>">Αποθήκευση</button>
  <button type="button" class="btn btn-outline-secondary" onclick="<?php echo $do('preview'); ?>">Αποθήκευση &amp; προεπισκόπηση</button>
- <button type="button" class="btn btn-outline-secondary" onclick="<?php echo $do('test'); ?>">Αποθήκευση &amp; δοκιμή στο email μου</button>
+ <button type="button" class="btn btn-outline-secondary" onclick="<?php echo $do('test'); ?>">Αποθήκευση &amp; δοκιμαστικό email</button>
  <button type="button" class="btn btn-outline-primary" onclick="var d=document.querySelector('input[name=send_date]').value;if(!d){alert('Ορίστε ημερομηνία και ώρα αποστολής στο πεδίο «Προγραμματισμός».');document.querySelector('input[name=send_date]').focus();return;}<?php echo $do('schedule', 'Προγραμματισμός της αποστολής; Μέχρι τότε μπορείτε να τον ακυρώσετε.'); ?>">Προγραμματισμός αποστολής</button>
  <button type="button" class="btn btn-outline-primary" onclick="<?php echo $do('send', 'Έναρξη αποστολής σε όλους τους παραλήπτες τώρα; Δεν αναιρείται.'); ?>">Αποθήκευση &amp; αποστολή τώρα</button>
 <?php elseif ($scheduled): ?>

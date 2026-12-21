@@ -32,7 +32,7 @@ final class Greetings
     public const MAX_ATTEMPTS = 3;
 
     public const CONTACT_STATUSES = ['active' => 'Ενεργή', 'inactive' => 'Ανενεργή'];
-    public const KINDS = ['campaign' => 'Αποστολή', 'greeting' => 'Ευχές ονομαστικής εορτής', 'test' => 'Δοκιμαστικό'];
+    public const KINDS = ['campaign' => 'Αποστολή', 'greeting' => 'Ευχές ονομαστικής εορτής', 'test' => 'Δοκιμαστικό', 'notice' => 'Ειδοποίηση διαχειριστή'];
     public const MESSAGE_STATUSES = ['queued' => 'Σε αναμονή', 'sending' => 'Αποστέλλεται', 'sent' => 'Εστάλη', 'failed' => 'Απέτυχε', 'cancelled' => 'Ακυρώθηκε'];
     public const CAMPAIGN_STATUSES = ['draft' => 'Πρόχειρη', 'scheduled' => 'Προγραμματισμένη', 'queued' => 'Σε αποστολή'];
 
@@ -56,6 +56,9 @@ final class Greetings
             'bulk_hours_from' => '', 'bulk_hours_to' => '',
             // Language of new contacts and main text of new mailings: 'el' or 'en'.
             'default_lang' => 'el',
+            // Where the tests go (empty = the e-mail of the administrator who sends them) and who is
+            // told when someone unsubscribes (empty = nobody). Comma separated lists.
+            'test_email' => '', 'unsub_notify' => '',
             // Salutation of the e-mails when the contact has none of their own.
             'greeting' => 'Αγαπητέ/ή πελάτη',
             // Sending.
@@ -458,6 +461,14 @@ final class Greetings
         return [$rows, $total];
     }
 
+    /** Contacts that unsubscribed in the last $days days. */
+    public static function recentUnsubscribes(int $days = 30): int
+    {
+        $db = self::db();
+        return (int) $db->setQuery(self::query($db)->select('COUNT(*)')->from($db->quoteName(self::T_CONTACTS))
+            ->where('unsubscribed_at>=' . $db->quote(self::now(-$days * 86400))))->loadResult();
+    }
+
     /** Messages of a mailing by status (sent, queued, failed…), for its page. */
     public static function campaignCounts(int $campaignId): array
     {
@@ -495,15 +506,59 @@ final class Greetings
 
     /* ================================================================ unsubscribe */
 
-    public static function unsubscribeToken(object $contact): string
+    /**
+     * Token of the unsubscribe link: of the contact, or ($extra) of one of its extra recipients,
+     * whose link takes only that address off the list.
+     */
+    public static function unsubscribeToken(object $contact, string $extra = ''): string
     {
         $secret = (string) Factory::getApplication()->get('secret', '');
-        return substr(hash_hmac('sha256', 'greetings-unsub|' . (int) $contact->id . '|' . strtolower((string) $contact->email), $secret), 0, 40);
+        $data = $extra !== '' ? 'greetings-unsub-x|' . (int) $contact->id . '|' . strtolower($extra) : 'greetings-unsub|' . (int) $contact->id . '|' . strtolower((string) $contact->email);
+        return substr(hash_hmac('sha256', $data, $secret), 0, 40);
     }
 
-    public static function verifyUnsubscribe(?object $contact, string $token): bool
+    public static function verifyUnsubscribe(?object $contact, string $token, string $extra = ''): bool
     {
-        return $contact && preg_match('/^[a-f0-9]{40}$/', $token) && hash_equals(self::unsubscribeToken($contact), $token);
+        return $contact && preg_match('/^[a-f0-9]{40}$/', $token) && hash_equals(self::unsubscribeToken($contact, $extra), $token);
+    }
+
+    /** Short key of an extra recipient in its unsubscribe link. */
+    public static function extraKey(string $addr): string
+    {
+        return substr(md5(strtolower(trim($addr))), 0, 12);
+    }
+
+    /** Where the tests go: the addresses of the settings, else $fallback (the administrator). */
+    public static function testRecipients(string $fallback): string
+    {
+        $list = self::emails((string) self::setting('test_email'));
+        return $list ? implode(', ', $list) : $fallback;
+    }
+
+    /**
+     * Tells the addresses of the settings that someone unsubscribed ($extra: an extra recipient of
+     * the contact). Logged in the history as «Ειδοποίηση διαχειριστή».
+     */
+    public static function notifyUnsubscribe(object $contact, string $extra = ''): void
+    {
+        $to = self::emails((string) self::setting('unsub_notify'));
+        if (!$to) return;
+        $prev = self::useLang('el');
+        try {
+            $who = self::e(self::contactLabel($contact) . ' <' . $contact->email . '>');
+            $what = $extra !== ''
+                ? '<p>Ο επιπλέον παραλήπτης <b>' . self::e($extra) . '</b> της επαφής ' . $who . ' ζήτησε να μη λαμβάνει πλέον τις αποστολές. Αφαιρέθηκε από τους επιπλέον παραλήπτες· η επαφή συνεχίζει να λαμβάνει κανονικά.</p>'
+                : '<p>Η επαφή <b>' . $who . '</b> διαγράφηκε από τις ενημερώσεις: δεν θα λαμβάνει πλέον ευχές και αποστολές.</p>';
+            $link = rtrim(self::siteRoot(), '/') . '/administrator/index.php?option=' . self::OPTION . '&view=contact&id=' . (int) $contact->id;
+            $body = self::wrap($what . '<p>Ημερομηνία: ' . self::e(self::datetimeGr(self::now())) . '</p><p><a href="' . self::e($link) . '">Άνοιγμα της επαφής</a></p>');
+            $id = self::queue(['kind' => 'notice', 'contact_id' => (int) $contact->id, 'to_email' => implode(', ', $to),
+                'subject' => 'Διαγραφή από τις ενημερώσεις: ' . ($extra !== '' ? $extra : (string) $contact->email), 'body' => $body, 'ref' => 'notice:' . bin2hex(random_bytes(6))]);
+            if ($id > 0) self::sendNow($id);
+        } catch (\Throwable $e) {
+            // A failed notice must not stop the unsubscription.
+        } finally {
+            self::useLang($prev);
+        }
     }
 
     /**
@@ -538,6 +593,13 @@ final class Greetings
 
     public static function unsubscribeUrl(object $contact): string
     {
+        // An extra recipient (queueCampaign sets ->extra): a link that removes only its own address.
+        $extra = (string) ($contact->extra ?? '');
+        if ($extra !== '') {
+            $real = self::contact((int) $contact->id) ?: $contact;
+            return rtrim(self::siteRoot(), '/') . '/index.php?option=' . self::OPTION . '&task=unsubscribe.run&tmpl=component&c=' . (int) $contact->id
+                . '&x=' . self::extraKey($extra) . '&t=' . self::unsubscribeToken($real, $extra);
+        }
         return rtrim(self::siteRoot(), '/') . '/index.php?option=' . self::OPTION . '&task=unsubscribe.run&tmpl=component&c=' . (int) $contact->id . '&t=' . self::unsubscribeToken($contact);
     }
 
@@ -918,6 +980,7 @@ final class Greetings
                 $other->name = '';
                 $other->salutation = '';
                 $other->email = $addr;
+                $other->extra = $addr;
                 [$subject, $body, $unsub] = self::buildCampaign($campaign, $other);
                 $n += self::queue(['contact_id' => $cid, 'campaign_id' => $id, 'kind' => 'campaign', 'ref' => 'campaign:' . $id . ':' . $cid . ':x:' . substr(md5(strtolower($addr)), 0, 12),
                     'to_email' => $addr, 'subject' => $subject, 'body' => $body, 'unsub_url' => $unsub]) ? 1 : 0;
@@ -1257,7 +1320,7 @@ final class Greetings
         try {
             // Tests go to the administrator only; the name day wishes are copied to the archive, the
             // mailings are not (one copy per recipient is too much: they are in the history).
-            $mailer = self::senderMailer(!in_array($m->kind, ['test', 'campaign'], true));
+            $mailer = self::senderMailer(!in_array($m->kind, ['test', 'campaign', 'notice'], true));
             if (in_array($m->kind, ['campaign', 'greeting'], true) && (string) $m->unsub_url !== '') {
                 // One-click unsubscribe (RFC 8058): Gmail / Outlook show their own button.
                 $mailer->addCustomHeader('List-Unsubscribe', '<' . $m->unsub_url . '>');
@@ -1345,7 +1408,7 @@ final class Greetings
     /** Last checks before sending: a queued message may no longer be appropriate. */
     private static function skipReason(object $m, ?object $contact): string
     {
-        if ($m->kind === 'test') return '';
+        if ($m->kind === 'test' || $m->kind === 'notice') return '';
         // "Αποστολή ξανά": the address was chosen by hand, now.
         if (strpos((string) ($m->ref ?? ''), 'resend:') === 0) return '';
         if (!$contact) return 'Η επαφή δεν υπάρχει πλέον.';

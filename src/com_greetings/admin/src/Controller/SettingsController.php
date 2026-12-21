@@ -34,6 +34,14 @@ class SettingsController extends AbstractTaskController
             'bulk_rate_count' => max(0, min(1000, $post->getInt('bulk_rate_count', 0))),
             'bulk_rate_minutes' => max(1, min(1440, $post->getInt('bulk_rate_minutes', 60))),
         ] + Greetings::englishValues(['greeting', 'nameday_subject', 'nameday_body']);
+        // Tests and notices: lists of addresses (the invalid ones are left out).
+        $values['test_email'] = implode(', ', Greetings::emails((string) $post->getString('test_email', '')));
+        $values['unsub_notify'] = implode(', ', Greetings::emails((string) $post->getString('unsub_notify', '')));
+        foreach (['test_email' => 'Δοκιμαστικά προς', 'unsub_notify' => 'Ειδοποίηση για διαγραφές'] as $k => $label) {
+            if ($bad = Greetings::badEmails((string) $post->getString($k, ''))) {
+                $this->msg($label . ': αγνοήθηκαν τα μη έγκυρα «' . implode(', ', $bad) . '».', 'warning');
+            }
+        }
         $values['default_lang'] = $post->getCmd('default_lang', 'el') === 'en' ? 'en' : 'el';
         // Hours of the mailings: both empty = all day.
         foreach (['bulk_hours_from', 'bulk_hours_to'] as $k) {

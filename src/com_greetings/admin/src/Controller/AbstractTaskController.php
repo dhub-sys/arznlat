@@ -96,7 +96,7 @@ abstract class AbstractTaskController extends BaseController
     protected function me(): object
     {
         $u = $this->app->getIdentity();
-        return (object) ['id' => 0, 'name' => (string) $u->name, 'company' => '', 'email' => (string) $u->email, 'salutation' => '', 'status' => 'active', 'unsubscribed_at' => null, 'lang' => Greetings::defaultLang()];
+        return (object) ['id' => 0, 'name' => (string) $u->name, 'company' => '', 'email' => Greetings::testRecipients((string) $u->email), 'salutation' => '', 'status' => 'active', 'unsubscribed_at' => null, 'lang' => Greetings::defaultLang()];
     }
 
     /**

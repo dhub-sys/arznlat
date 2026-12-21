@@ -24,7 +24,7 @@ $steps = [
         'link' => $this->canAdmin ? [$settings . '#sp-greeting-sender', 'Ορισμός'] : null],
     ['done' => (string) $p->get('test_sent_at', '') !== '', 'title' => 'Δοκιμαστικό email',
         'text' => 'Ελέγχει ότι ο διακομιστής email του Joomla στέλνει σωστά και ότι το μήνυμα δεν πάει στα spam.',
-        'button' => $this->canAdmin ? ['connection.test', 'Δοκιμαστικό στο email μου'] : null],
+        'button' => $this->canAdmin ? ['connection.test', 'Δοκιμαστικό email'] : null],
     ['done' => (int) Greetings::setting('bulk_rate_count') > 0, 'title' => 'Ρυθμός μαζικών αποστολών',
         'text' => 'Πόσα μηνύματα επιτρέπει ο πάροχος hosting (π.χ. 30 ανά 60 λεπτά), για να μη μπλοκαριστούν οι αποστολές.',
         'link' => $this->canAdmin ? [$settings . '#sp-bulk-rate', 'Ορισμός'] : null],
@@ -65,7 +65,7 @@ $pending = array_filter($steps, static fn($st) => !$st['done']);
 </div>
 <?php endif; ?>
 <section class="sp-kpis sp-n-kpis">
-  <article><span>Ενεργές επαφές</span><strong><?php echo (int) $c['active']; ?></strong><small>από <?php echo (int) $c['total']; ?> · <a href="<?php echo Ui::url('view=contacts'); ?>">Επαφές</a></small></article>
+  <article><span>Ενεργές επαφές</span><strong><?php echo (int) $c['active']; ?></strong><small>από <?php echo (int) $c['total']; ?> · <a href="<?php echo Ui::url('view=contacts'); ?>">Επαφές</a><?php if ($unsub = Greetings::recentUnsubscribes(30)): ?><br><a href="<?php echo Ui::url('view=contacts&unsubscribed=1'); ?>"><?php echo $unsub; ?> <?php echo $unsub === 1 ? 'διαγραφή' : 'διαγραφές'; ?> σε 30 ημέρες</a><?php endif; ?></small></article>
   <article><span>Γιορτάζουν σε 30 ημέρες</span><strong><?php echo count($this->namedays); ?></strong><small><?php echo (int) $c['namedays']; ?> με ονομαστική εορτή · <a href="<?php echo Ui::url('view=namedays'); ?>">Εορτές</a></small></article>
   <article><span>Σε αναμονή</span><strong><?php echo $queued; ?></strong><small><?php echo $queued > 1 && Greetings::bulkRate() ? 'διάρκεια ' . $e(Greetings::bulkDuration($queued)) : (int) $this->counts['sent'] . ' εστάλησαν συνολικά'; ?></small></article>
   <article><span>Απέτυχαν</span><strong><?php echo (int) $this->counts['failed']; ?></strong><small><?php if ($this->counts['failed']): ?><a href="<?php echo Ui::url('view=messages&status=failed'); ?>">Δείτε τα μηνύματα</a><?php else: ?>τελευταία εκτέλεση: <?php echo $e(Greetings::datetimeGr($lastRun ?: null)); ?><?php endif; ?></small></article>
@@ -110,11 +110,13 @@ $pending = array_filter($steps, static fn($st) => !$st['done']);
   <div class="sp-title-row"><h2>Αποστολή email</h2><?php if ($this->canAdmin): ?><a class="btn btn-sm btn-outline-secondary" href="<?php echo $settings; ?>">Ρυθμίσεις</a><?php endif; ?></div>
   <dl class="sp-n-meta">
    <dt>Αποστολέας</dt><dd><?php echo $e($fromName . ' <' . $fromEmail . '>'); ?></dd>
+   <dt>Δοκιμαστικά προς</dt><dd><?php echo $e(Greetings::testRecipients((string) \Joomla\CMS\Factory::getApplication()->getIdentity()->email)); ?></dd>
+   <dt>Ειδοποίηση διαγραφών</dt><dd><?php echo Greetings::setting('unsub_notify') !== '' ? $e(Greetings::setting('unsub_notify')) : 'καμία'; ?></dd>
    <dt>Ρυθμός αποστολών</dt><dd><?php echo Greetings::bulkRate() ? $e(Greetings::bulkRateLabel()) : 'χωρίς όριο (' . (int) Greetings::setting('batch_size') . ' ανά εκτέλεση της εργασίας)'; ?></dd>
    <dt>Ώρα ευχών εορτής</dt><dd><?php echo Greetings::sendTimeLabel() !== '' ? $e(Greetings::sendTimeLabel()) . ' (' . $e(Greetings::tz()->getName()) . ')' : 'οποιαδήποτε ώρα'; ?></dd>
    <dt>Αυτόματη αποστολή</dt><dd><?php if ($taskOk): ?><span class="sp-offer-status is-accepted">Ενεργή</span> επόμενη <?php echo $e(Greetings::datetimeGr($s['task']->next_execution)); ?><?php else: ?><span class="sp-offer-status is-rejected">Ανενεργή</span><?php endif; ?></dd>
    <dt>Τελευταία εκτέλεση</dt><dd><?php echo $e(Greetings::datetimeGr($lastRun ?: null)); ?></dd>
   </dl>
-  <?php if ($this->canAdmin): ?><div class="sp-n-actions"><?php echo Ui::button('connection.test', [], 'Δοκιμαστικό στο email μου', '', 'btn btn-outline-secondary'); ?></div><?php endif; ?>
+  <?php if ($this->canAdmin): ?><div class="sp-n-actions"><?php echo Ui::button('connection.test', [], 'Δοκιμαστικό email', '', 'btn btn-outline-secondary'); ?></div><?php endif; ?>
 </div>
 <?php echo $this->loadTemplate('bottom'); ?>

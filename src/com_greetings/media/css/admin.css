@@ -12,3 +12,4 @@ html body .sp-saas-root.sp-gr > .sp-workspace{display:block;min-height:calc(100v
 .sp-saas-root.sp-gr form.d-inline{display:inline-flex!important;margin:0}
 .sp-saas-root.sp-gr .sp-n-diag .btn{margin-left:8px;vertical-align:middle}
 .sp-saas-root.sp-gr .sp-dashboard-head form.d-inline .sp-primary-action{border:0;cursor:pointer}
+.sp-saas-root.sp-gr .sp-grid label small.sp-n-help{font-weight:400}

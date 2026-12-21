@@ -35,8 +35,12 @@ $siteName = (string) Factory::getApplication()->get('sitename');
    <label>Email αποστολέα<input type="email" name="from_email" value="<?php echo $e($v('from_email')); ?>" placeholder="π.χ. info@<?php echo $e(preg_replace('/^.*@/', '', $fromEmail) ?: 'example.gr'); ?>"></label>
    <label>Απαντήσεις (Reply-To)<input type="email" name="reply_to" value="<?php echo $e($v('reply_to')); ?>" placeholder="προαιρετικό"></label>
   </div>
+  <div class="sp-grid">
+   <label>Δοκιμαστικά προς<input name="test_email" value="<?php echo $e($s('test_email')); ?>" placeholder="<?php echo $e((string) Factory::getApplication()->getIdentity()->email); ?>"><small class="sp-n-help">Όλα τα δοκιμαστικά (κουμπιά «Δοκιμαστικό email»). Κενό = το email του λογαριασμού σας στο Joomla. Πολλά email: χωρίστε με κόμμα.</small></label>
+   <label>Ειδοποίηση για διαγραφές<input name="unsub_notify" value="<?php echo $e($s('unsub_notify')); ?>" placeholder="π.χ. info@<?php echo $e(preg_replace('/^.*@/', '', $fromEmail) ?: 'example.gr'); ?>"><small class="sp-n-help">Λαμβάνει email κάθε φορά που κάποιος πατά «Διαγραφή από τις ενημερώσεις». Κενό = καμία ειδοποίηση.</small></label>
+  </div>
   <p class="sp-n-help">Ισχύει για τις ευχές ονομαστικής εορτής, τις μαζικές αποστολές και τα δοκιμαστικά τους. Αν μείνει κενό, χρησιμοποιείται ο αποστολέας του Joomla (Σύστημα → Γενικές ρυθμίσεις → Διακομιστής). Τώρα φεύγουν από: <b><?php echo $e($fromName . ' <' . $fromEmail . '>'); ?></b>. Το email πρέπει να επιτρέπεται από τον SMTP server σας (ίδιο domain, SPF/DKIM).</p>
-  <div class="sp-n-actions"><button type="button" class="btn btn-sm btn-outline-secondary" onclick="spSubmit('connection.test')">Δοκιμαστικό στο email μου</button></div>
+  <div class="sp-n-actions"><button type="button" class="btn btn-sm btn-outline-secondary" onclick="spSubmit('connection.test')">Δοκιμαστικό email</button></div>
  </div>
  <div class="sp-card" id="sp-default-lang">
   <h2>Προεπιλεγμένη γλώσσα</h2>
@@ -103,7 +107,7 @@ $siteName = (string) Factory::getApplication()->get('sitename');
   paint();})();</script>
   <div class="sp-n-actions">
    <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('adminForm').after.value='nameday_preview';spSubmit('settings.save')">Αποθήκευση &amp; προεπισκόπηση</button>
-   <button type="button" class="btn btn-outline-secondary" onclick="document.getElementById('adminForm').after.value='nameday_test';spSubmit('settings.save')">Αποθήκευση &amp; δοκιμή στο email μου</button>
+   <button type="button" class="btn btn-outline-secondary" onclick="document.getElementById('adminForm').after.value='nameday_test';spSubmit('settings.save')">Αποθήκευση &amp; δοκιμαστικό email</button>
   </div>
   <?php if ($this->preview): ?>
   <div class="sp-n-nameday-preview"><p class="sp-n-help">Όπως θα τη λάβει ο επόμενος που γιορτάζει (αποθηκευμένο κείμενο).</p><dl class="sp-n-meta"><dt>Προς</dt><dd><?php echo $e($this->preview['to']); ?></dd><dt>Θέμα</dt><dd><?php echo $e($this->preview['subject']); ?></dd></dl>

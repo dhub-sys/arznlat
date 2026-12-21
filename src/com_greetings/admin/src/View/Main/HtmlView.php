@@ -179,7 +179,7 @@ class HtmlView extends BaseHtmlView
     private function me(): object
     {
         $u = Factory::getApplication()->getIdentity();
-        return (object) ['id' => 0, 'name' => (string) $u->name, 'company' => '', 'email' => (string) $u->email, 'salutation' => '', 'status' => 'active', 'lang' => Greetings::defaultLang(), 'unsubscribed_at' => null];
+        return (object) ['id' => 0, 'name' => (string) $u->name, 'company' => '', 'email' => Greetings::testRecipients((string) $u->email), 'salutation' => '', 'status' => 'active', 'lang' => Greetings::defaultLang(), 'unsubscribed_at' => null];
     }
 
     private function hasDashboard(): bool
