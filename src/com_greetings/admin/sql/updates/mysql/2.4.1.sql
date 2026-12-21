@@ -1,0 +1,1 @@
+-- 2.4.1: no schema changes (demo unsubscribe page in the tests).

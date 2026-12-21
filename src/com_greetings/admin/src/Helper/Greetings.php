@@ -591,6 +591,15 @@ final class Greetings
         }
     }
 
+    /**
+     * Unsubscribe link of the tests and previews: the same page a recipient sees, in demo mode
+     * (nobody is unsubscribed).
+     */
+    public static function demoUnsubscribeUrl(string $lang = 'el'): string
+    {
+        return rtrim(self::siteRoot(), '/') . '/index.php?option=' . self::OPTION . '&task=unsubscribe.run&tmpl=component&demo=1&lang_demo=' . ($lang === 'en' ? 'en' : 'el');
+    }
+
     public static function unsubscribeUrl(object $contact): string
     {
         // An extra recipient (queueCampaign sets ->extra): a link that removes only its own address.
@@ -927,7 +936,7 @@ final class Greetings
     private static function buildCampaignIn(object $campaign, object $contact): array
     {
         $vars = self::contactVars($contact);
-        $unsub = (int) $contact->id > 0 ? self::unsubscribeUrl($contact) : self::siteRoot() . '#';
+        $unsub = (int) $contact->id > 0 ? self::unsubscribeUrl($contact) : self::demoUnsubscribeUrl((string) ($contact->lang ?? 'el'));
         $photo = self::absUrl((string) ($campaign->card_image ?? ''));
         // {photo} places the photo inside the text; without it, it goes on top, full width.
         $inline = $photo !== '' && strpos((string) $campaign->body, '{photo}') !== false;
@@ -1196,7 +1205,7 @@ final class Greetings
         $prev = self::useLang($contact);
         try {
             $vars = self::contactVars($contact);
-            $unsub = (int) $contact->id > 0 ? self::unsubscribeUrl($contact) : self::siteRoot() . '#';
+            $unsub = (int) $contact->id > 0 ? self::unsubscribeUrl($contact) : self::demoUnsubscribeUrl((string) ($contact->lang ?? 'el'));
             $html = self::renderText((string) self::setting('nameday_body'), $vars, ['banner' => self::namedayBanner(), 'banks' => '']);
             return [self::subject((string) self::setting('nameday_subject'), $vars), self::wrap($html, $unsub, self::absUrl((string) self::setting('nameday_image'))), (int) $contact->id > 0 ? $unsub : ''];
         } finally {

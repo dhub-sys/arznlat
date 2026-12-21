@@ -21,6 +21,23 @@ class UnsubscribeController extends BaseController
     public function run(): void
     {
         $app = Factory::getApplication();
+        // The link of the tests: the pages a recipient sees, without unsubscribing anybody.
+        if ($this->input->getInt('demo', 0)) {
+            $app->setHeader('X-Robots-Tag', 'noindex, nofollow', true);
+            $en = $this->input->getCmd('lang_demo', 'el') === 'en';
+            $site = htmlspecialchars(Greetings::brandName(), ENT_QUOTES, 'UTF-8');
+            $note = $en ? '<p style="background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:10px 12px;color:#9a3412;font-size:14px">Test e-mail: this is the page your recipients see. Nobody is unsubscribed.</p>'
+                : '<p style="background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:10px 12px;color:#9a3412;font-size:14px">Δοκιμαστικό email: αυτή τη σελίδα βλέπουν οι παραλήπτες σας. Δεν διαγράφεται κανείς.</p>';
+            $action = htmlspecialchars(Uri::getInstance()->toString(), ENT_QUOTES, 'UTF-8');
+            if (strtoupper($this->input->getMethod()) === 'POST') {
+                $en ? $this->page('You have been unsubscribed', $note . '<p>you@example.com will no longer receive greetings and updates from ' . $site . '.</p>', 200, 'en')
+                    : $this->page('Η διαγραφή ολοκληρώθηκε', $note . '<p>Το email του παραλήπτη δεν θα λαμβάνει πλέον ευχές και ενημερωτικά μηνύματα από ' . $site . '.</p>');
+                return;
+            }
+            $en ? $this->page('Unsubscribe', $note . '<p>Stop sending greetings and updates from ' . $site . ' to <strong>you@example.com</strong>?</p><form method="post" action="' . $action . '"><button type="submit">Yes, unsubscribe</button></form>', 200, 'en')
+                : $this->page('Διαγραφή από ενημερώσεις', $note . '<p>Να σταματήσει η αποστολή ευχών και ενημερωτικών μηνυμάτων από ' . $site . ' στο <strong>email του παραλήπτη</strong>;</p><form method="post" action="' . $action . '"><button type="submit">Ναι, διαγραφή</button></form>');
+            return;
+        }
         $contact = Greetings::contact($this->input->getInt('c', 0));
         $token = (string) $this->input->getAlnum('t', '');
         $app->setHeader('X-Robots-Tag', 'noindex, nofollow', true);
