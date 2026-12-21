@@ -5,7 +5,7 @@
     <creationDate>2026-12</creationDate>
     <copyright>(C) 2026 Dazzlink</copyright>
     <license>GPL-2.0-or-later</license>
-    <version>2.4.1</version>
+    <version>2.5.0</version>
     <description>PLG_TASK_GREETINGS_XML_DESCRIPTION</description>
     <namespace path="src">Dazzlink\Plugin\Task\Greetings</namespace>
     <files>

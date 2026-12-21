@@ -42,6 +42,7 @@ class SettingsController extends AbstractTaskController
                 $this->msg($label . ': αγνοήθηκαν τα μη έγκυρα «' . implode(', ', $bad) . '».', 'warning');
             }
         }
+        $values['email_header'] = in_array($post->getCmd('email_header', 'show'), ['show', 'line', 'none'], true) ? $post->getCmd('email_header', 'show') : 'show';
         $values['default_lang'] = $post->getCmd('default_lang', 'el') === 'en' ? 'en' : 'el';
         // Hours of the mailings: both empty = all day.
         foreach (['bulk_hours_from', 'bulk_hours_to'] as $k) {

@@ -139,6 +139,7 @@ $siteName = (string) Factory::getApplication()->get('sitename');
       <small class="sp-n-help">PNG, JPG ή GIF (τα προγράμματα email δεν δείχνουν SVG), έως 1 MB. Εμφανίζεται πάνω δεξιά, ύψος 44 px. Χωρίς λογότυπο εμφανίζεται η επωνυμία.</small></div>
     </div>
    </div>
+   <label class="sp-wide">Πάνω μέρος του email<?php echo Ui::select('email_header', ['show' => 'Λογότυπο (ή επωνυμία, αν δεν υπάρχει λογότυπο) με χρωματιστή γραμμή', 'line' => 'Μόνο η χρωματιστή γραμμή, χωρίς λογότυπο / επωνυμία', 'none' => 'Τίποτα: το email ξεκινά κατευθείαν από την κάρτα ή το κείμενο'], (string) Greetings::setting('email_header') ?: 'show'); ?><small class="sp-n-help">Ισχύει για όλα τα μηνύματα: αποστολές, ευχές εορτής και δοκιμαστικά. Με «Αποθήκευση» και ένα δοκιμαστικό email βλέπετε το αποτέλεσμα.</small></label>
    <label>Χρώμα (γραμμή, σύνδεσμοι)<input type="color" name="accent_color" value="<?php echo $e($colors['accent']); ?>"></label>
    <label>Γράμματα επικεφαλίδων<input type="color" name="secondary_color" value="<?php echo $e($colors['secondary']); ?>"></label>
    <label>Γραμματοσειρά<?php echo Ui::select('font', array_map(static fn($f) => $f['label'], Greetings::FONTS), $s('font')); ?></label>

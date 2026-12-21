@@ -59,6 +59,8 @@ final class Greetings
             // Where the tests go (empty = the e-mail of the administrator who sends them) and who is
             // told when someone unsubscribes (empty = nobody). Comma separated lists.
             'test_email' => '', 'unsub_notify' => '',
+            // Top bar of the e-mails: 'show' (logo or name), 'line' (only the coloured line), 'none'.
+            'email_header' => 'show',
             // Salutation of the e-mails when the contact has none of their own.
             'greeting' => 'Αγαπητέ/ή πελάτη',
             // Sending.
@@ -868,12 +870,25 @@ final class Greetings
             . '<table class="gr-n-outer" role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6;padding:24px 12px;"><tr><td align="center">'
             . '<!--[if mso]><table role="presentation" width="640" cellpadding="0" cellspacing="0"><tr><td><![endif]-->'
             . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;border-radius:10px;overflow:hidden;color:#1f2937;">'
-            . '<tr><td style="padding:18px 22px;border-bottom:4px solid ' . $accent . ';">' . $head . '</td></tr>'
+            . self::headerRow($head, $accent)
             . ($card !== '' ? '<tr><td style="padding:0;line-height:0;font-size:0;"><img src="' . self::e($card) . '" width="640" alt="" style="display:block;width:100%;max-width:640px;height:auto;border:0;"></td></tr>' : '')
             . '<tr><td class="gr-n-body" style="padding:24px 22px;font-size:15px;line-height:22px;mso-line-height-rule:exactly;">' . self::outlookCells(self::inlineBlocks($inner)) . '</td></tr>'
             . '<tr><td style="padding:16px 22px;background:#f9fafb;border-top:1px solid #e5e7eb;font-size:12px;color:#6b7280;line-height:18px;mso-line-height-rule:exactly;">' . $footerHtml . '</td></tr>'
             . '</table><!--[if mso]></td></tr></table><![endif]--></td></tr></table></body></html>';
         return self::cellFonts($html);
+    }
+
+    /** The top bar of the e-mails, as the settings say (logo/name, only the coloured line, or nothing). */
+    private static function headerRow(string $head, string $accent): string
+    {
+        switch ((string) self::setting('email_header')) {
+            case 'line':
+                return '<tr><td style="height:4px;line-height:4px;font-size:0;background:' . $accent . ';">&nbsp;</td></tr>';
+            case 'none':
+                return '';
+            default:
+                return '<tr><td style="padding:18px 22px;border-bottom:4px solid ' . $accent . ';">' . $head . '</td></tr>';
+        }
     }
 
     public static function toText(string $html): string

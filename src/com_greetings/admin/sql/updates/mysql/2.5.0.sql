@@ -1,0 +1,1 @@
+-- 2.5.0: setting for the top bar of the e-mails (stored in the settings table, no schema change).
