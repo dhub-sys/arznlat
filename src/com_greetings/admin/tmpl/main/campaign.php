@@ -44,7 +44,7 @@ $do = static fn(string $task, string $confirm = '') => ($confirm !== '' ? 'if(co
 </div>
 <form action="<?php echo $e(Ui::url('', false)); ?>" method="post" id="adminForm" name="adminForm" enctype="multipart/form-data">
  <div class="sp-card">
-  <h2><?php echo $k ? 'Αποστολή' : 'Νέα αποστολή'; ?><?php if ($scheduled): ?> <span class="sp-offer-status is-draft">Προγραμματισμένη για <?php echo $e(Greetings::datetimeGr($k->send_at)); ?></span><?php elseif ($locked): ?> <span class="sp-offer-status is-sent">Σε ουρά από <?php echo $e(Greetings::datetimeGr($k->queued)); ?></span><?php elseif ($k): ?> <span class="sp-offer-status">Πρόχειρη</span><?php endif; ?></h2>
+  <h2><?php echo $k ? 'Αποστολή' : 'Νέα αποστολή'; ?><?php if ($scheduled): ?> <span class="sp-offer-status is-paused">Προγραμματισμένη για <?php echo $e(Greetings::datetimeGr($k->send_at)); ?></span><?php elseif ($locked): ?> <span class="sp-offer-status is-sent">Σε ουρά από <?php echo $e(Greetings::datetimeGr($k->queued)); ?></span><?php elseif ($k): ?> <span class="sp-offer-status">Πρόχειρη</span><?php endif; ?></h2>
   <?php if (!$k): ?>
   <div class="sp-n-presets"><span>Έτοιμα πρότυπα ευχών:</span>
    <?php foreach (Greetings::campaignPresets() as $key => [$label, , , $date]): ?>
@@ -91,6 +91,7 @@ $do = static fn(string $task, string $confirm = '') => ($confirm !== '' ? 'if(co
    <div class="sp-wide sp-field">
     <span class="sp-field-label">Προγραμματισμός (προαιρετικά)</span>
     <div class="sp-n-when"><input type="date" name="send_date" value="<?php echo $e($sendDate); ?>"<?php echo $dis; ?>><input type="time" name="send_time" value="<?php echo $e($sendTime ?: '09:30'); ?>"<?php echo $dis; ?>></div>
+    <?php if (!$locked && $sendDate !== ''): ?><div class="sp-n-warning">Η ημερομηνία μόνη της δεν προγραμματίζει την αποστολή: πατήστε πάνω δεξιά <b>«Προγραμματισμός αποστολής»</b>. Με «Αποθήκευση» η αποστολή μένει <b>πρόχειρη</b> και δεν στέλνεται.</div><?php endif; ?>
     <small class="sp-n-help">Με «Προγραμματισμός αποστολής» τα μηνύματα μπαίνουν στην ουρά αυτόματα την ημερομηνία και ώρα αυτή (<?php echo $e(Greetings::tz()->getName()); ?>). Μέχρι τότε η αποστολή μπορεί να ακυρωθεί.</small>
    </div>
    <fieldset class="sp-wide sp-n-audience"<?php echo $dis; ?>>

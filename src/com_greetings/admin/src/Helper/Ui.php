@@ -43,7 +43,7 @@ final class Ui
     {
         // The status pills of the Dashboard.
         $map = ['active' => 'accepted', 'sent' => 'accepted', 'queued' => 'sent', 'sending' => 'sent', 'failed' => 'rejected', 'inactive' => 'rejected', 'draft' => 'draft',
-            'scheduled' => 'draft', 'cancelled' => 'rejected'];
+            'scheduled' => 'paused', 'cancelled' => 'rejected'];
         return '<span class="sp-offer-status is-' . ($map[$status] ?? 'draft') . '">' . self::e($labels[$status] ?? $status) . '</span>';
     }
 

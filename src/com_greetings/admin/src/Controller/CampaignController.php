@@ -125,7 +125,11 @@ class CampaignController extends AbstractTaskController
             $this->go('view=campaign&id=' . $id . '#sp-campaign-preview');
             return;
         } else {
-            $this->msg('Η αποστολή αποθηκεύτηκε ως πρόχειρη.');
+            if ($sendAt) {
+                $this->msg('Η αποστολή αποθηκεύτηκε ως πρόχειρη και δεν θα σταλεί στις ' . Greetings::datetimeGr($sendAt) . ' αν δεν την προγραμματίσετε: πατήστε «Προγραμματισμός αποστολής».', 'warning');
+            } else {
+                $this->msg('Η αποστολή αποθηκεύτηκε ως πρόχειρη.');
+            }
         }
         $this->go('view=campaign&id=' . $id);
     }
